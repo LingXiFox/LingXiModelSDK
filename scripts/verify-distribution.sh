@@ -175,6 +175,44 @@ for lang in "${LANGS[@]}"; do
   esac
 done
 
+echo "== downstream agent loop"
+# Two upstreams, because no single recorded session contains both a tool
+# roundtrip and a text-only final turn.
+AGENT_TS="$WORK/agent-ts"
+mkdir -p "$AGENT_TS"
+(cd "$ROOT/sdk/typescript" && npm pack --pack-destination "$AGENT_TS" >/dev/null)
+(cd "$AGENT_TS" && npm init -y >/dev/null && npm install ./lingxifox-model-sdk-*.tgz >/dev/null)
+cp "$CONSUMER/typescript/agent.mjs" "$AGENT_TS/agent.mjs"
+
+run_agent() {
+  local corpus="$1"
+  local agent_expect="$2"
+  local agent_protocol="$3"
+  local agent_model="$4"
+  local log="$WORK/agent-$agent_expect.log"
+  python3 "$ROOT/conformance/replay/server/replay_server.py" \
+    --corpus "$ROOT/conformance/replay/corpora/$corpus" --port 0 >"$log" 2>&1 &
+  local pid=$!
+  for _ in $(seq 1 100); do
+    grep -q '^base=' "$log" 2>/dev/null && break
+    sleep 0.1
+  done
+  local url
+  url="$(sed -n 's/^base=//p' "$log" | head -1)"
+  if (cd "$AGENT_TS" && LINGXI_CONSUMER_UPSTREAM="$url" LINGXI_AGENT_EXPECT="$agent_expect" \
+      LINGXI_AGENT_PROTOCOL="$agent_protocol" LINGXI_AGENT_MODEL="$agent_model" \
+      node agent.mjs >/dev/null); then
+    record "agent-$agent_expect" PASS
+  else
+    record "agent-$agent_expect" FAIL
+  fi
+  kill -TERM "$pid" 2>/dev/null || true
+  wait "$pid" 2>/dev/null || true
+}
+
+run_agent anthropic-claude-code-wire-stream tools anthropic_messages claude-opus-5-5
+run_agent openai-codex-session-stream final openai_responses gpt-6.1-sol
+
 echo
 echo "== distribution summary"
 FAILED=0

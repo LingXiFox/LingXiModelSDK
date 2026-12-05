@@ -93,19 +93,26 @@ Base commit: `a16f46d` (Phase 9).
 
 | # | Task | Status | Evidence | Commit |
 | --- | --- | --- | --- | --- |
-| P5.1 | Build candidate artifacts for all ten languages | TODO | | |
-| P5.2 | Install, import and run in an empty project: catalog load, provider query, native request, unified request, streaming, tool calls, errors, cancel | TODO | | |
-| P5.3 | Rust-core-dependent languages obtain, locate and load the platform library by documented means | TODO | | |
-| P5.4 | Platform support matrix, minimum language versions, runtime deps, install methods | TODO | | |
+| P5.1 | Build candidate artifacts for all ten languages | DONE | `scripts/verify-distribution.sh` builds the npm tarball, wheel, Go module, Rust crates, Swift package, Java and Kotlin JARs, NuGet package, Dart path package and CMake consumer | pending |
+| P5.2 | Install, import and run in an empty project: catalog load, provider query, native request, unified request, streaming, tool calls, errors, cancel | DONE | eight checks per language in `conformance/consumer`; all ten languages pass | pending |
+| P5.3 | Rust-core-dependent languages obtain, locate and load the platform library by documented means | DONE | **Finding**: the published packages do not bundle the core; a consumer must build or obtain `liblingxi_core` and set `LINGXI_CORE_LIB`. Documented in `conformance/consumer/README.md`, and the cross-platform workflow asserts an out-of-repo absolute-path load | pending |
+| P5.4 | Platform support matrix, minimum language versions, runtime deps, install methods | WIP | `docs/platform-acceptance.md` covers hosts and browsers; per-language minimum versions still need a single table | |
 | P5.5 | Release build flow, version consistency, SHA-256 checksums, licence check, SBOM | TODO | | |
 
 ## P6 — Real downstream usage acceptance
 
 | # | Task | Status | Evidence | Commit |
 | --- | --- | --- | --- | --- |
-| P6.1 | Standalone minimal agent consumer project using candidate artifacts | TODO | | |
-| P6.2 | Full multi-turn agent loop against replay upstream, no API key | TODO | | |
-| P6.3 | Public SDK API only; no internal modules, no hardcoded responses | TODO | | |
+| P6.1 | Standalone minimal agent consumer project using candidate artifacts | DONE | `conformance/consumer/typescript/agent.mjs`, installed from the packed tarball into an empty project | pending |
+| P6.2 | Full multi-turn agent loop against replay upstream, no API key | DONE | each turn is built from the stream, tools are executed for real and their results fed back; no API key anywhere | pending |
+| P6.3 | Public SDK API only; no internal modules, no hardcoded responses | DONE | only `@lingxifox/model-sdk` and `@lingxifox/model-sdk/unified` are imported; the loop's next step is decided by whatever the upstream returns | pending |
+
+**P6 note.** No recorded session on this host contains both a tool roundtrip
+and a text-only final turn, so the two shapes are asserted separately against
+two upstreams: `agent-tools` against the Claude Code corpus (multi-turn tool
+calls, results fed back, follow-up requests) and `agent-final` against the Codex
+corpus (the model answers with text and the loop stops). Both are part of
+`scripts/verify-distribution.sh`.
 
 ## P7 — Release candidate wrap-up
 
