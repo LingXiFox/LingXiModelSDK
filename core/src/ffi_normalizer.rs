@@ -159,7 +159,11 @@ pub extern "C" fn lingxi_lmp_normalizer_push(
     };
     let mut out = Vec::new();
     match normalizer.push(&event, &mut out) {
-        Ok(()) => to_c_json(json!({"ok": true, "events": out, "done": normalizer.is_finished()})),
+        Ok(()) => to_c_json(json!({
+            "ok": true,
+            "events": out,
+            "done": normalizer.is_finished() && !normalizer.expects_trailing_frames(),
+        })),
         Err(err) => error_envelope(err.code(), err.to_string()),
     }
 }

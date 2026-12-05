@@ -68,6 +68,11 @@ pub struct StreamNormalizer {
     anthropic_tools: HashMap<usize, (Option<String>, Option<String>)>,
     /// Last finish reason observed, applied to the final message_end event.
     finish_reason: Option<String>,
+    /// A protocol-level terminal frame arrived. Every supported protocol sends
+    /// one, so its absence means the upstream body ended early.
+    terminal_seen: bool,
+    /// Whether any usage frame has been emitted for this stream.
+    usage_emitted: bool,
     /// Gemini/Vertex send one part per frame, so the part offset is always 0;
     /// a monotonic counter keeps parallel tool calls distinguishable.
     gemini_tool_calls: usize,
@@ -82,13 +87,24 @@ impl StreamNormalizer {
             usage: Usage::default(),
             anthropic_tools: HashMap::new(),
             finish_reason: None,
+            terminal_seen: false,
+            usage_emitted: false,
             gemini_tool_calls: 0,
         }
     }
 
-    /// True once a terminal `message_end` has been produced.
+    /// True once a terminal event (`message_end` or `error`) has been produced.
     pub fn is_finished(&self) -> bool {
         self.ended
+    }
+
+    /// True when the protocol still sends frames after its terminal frame.
+    ///
+    /// Bedrock emits `messageStop` before the `metadata` frame that carries
+    /// usage, so a reader that stops at the terminal event loses the usage
+    /// totals. Callers must keep reading until the body ends for these.
+    pub fn expects_trailing_frames(&self) -> bool {
+        matches!(self.protocol, NativeProtocol::AwsBedrock)
     }
 
     /// Normalizes a single SSE event into zero or more LMP stream events.
@@ -98,7 +114,13 @@ impl StreamNormalizer {
         out: &mut Vec<LmpStreamEvent>,
     ) -> Result<(), LmpError> {
         let data = event.data.trim();
-        if data.is_empty() || data == "[DONE]" {
+        if data.is_empty() {
+            return Ok(());
+        }
+        if data == "[DONE]" {
+            // OpenAI-compatible streams end with a sentinel rather than a
+            // finish_reason frame; it still proves the stream completed.
+            self.terminal_seen = true;
             return Ok(());
         }
         let value: Value = serde_json::from_str(data).map_err(|e| LmpError::Decode(e.to_string()))?;
@@ -118,16 +140,30 @@ impl StreamNormalizer {
         Ok(())
     }
 
-    /// Flushes state once the upstream body ends: emits `message_end` for
-    /// protocols that never sent an explicit terminal frame.
+    /// Flushes state once the upstream body ends.
+    ///
+    /// A clean end emits `message_end`. If no protocol terminal frame ever
+    /// arrived, the body was cut short: emitting `message_end` there would let
+    /// a truncated stream look like a completed answer, so a terminal
+    /// `truncated_stream` error is emitted instead.
     pub fn finish(&mut self, out: &mut Vec<LmpStreamEvent>) {
         if self.ended {
             return;
         }
         self.ended = true;
-        out.push(LmpStreamEvent::MessageEnd {
-            finish_reason: self.finish_reason.clone(),
-        });
+        if self.terminal_seen {
+            out.push(LmpStreamEvent::MessageEnd {
+                finish_reason: self.finish_reason.clone(),
+            });
+        } else {
+            out.push(LmpStreamEvent::Error {
+                code: "truncated_stream".to_string(),
+                message: format!(
+                    "{} stream ended without a terminal frame",
+                    self.protocol.as_str()
+                ),
+            });
+        }
     }
 
     fn mark_started(&mut self, id: Option<String>, out: &mut Vec<LmpStreamEvent>) {
@@ -138,6 +174,7 @@ impl StreamNormalizer {
     }
 
     fn mark_ended(&mut self, finish_reason: Option<String>, out: &mut Vec<LmpStreamEvent>) {
+        self.terminal_seen = true;
         if finish_reason.is_some() {
             self.finish_reason = finish_reason.clone();
         }
@@ -147,10 +184,16 @@ impl StreamNormalizer {
         }
     }
 
+    /// Emits usage when the provider actually sent a usage object.
+    ///
+    /// Comparing against the previous value used to suppress an explicitly
+    /// reported all-zero usage because it matched the default, which erased the
+    /// difference between "the provider reported zero" and "no usage frame".
     fn emit_usage(&mut self, usage: Usage, out: &mut Vec<LmpStreamEvent>) {
-        let changed = self.usage != usage;
+        let changed = self.usage != usage || !self.usage_emitted;
         self.usage = usage.clone();
         if changed {
+            self.usage_emitted = true;
             out.push(LmpStreamEvent::Usage { usage });
         }
     }
@@ -432,6 +475,11 @@ impl StreamNormalizer {
                 }
             }
             if let Some(reason) = candidate["finishReason"].as_str() {
+                // Gemini carries finishReason and usageMetadata in the same
+                // frame, so the terminal marker is recorded without emitting
+                // message_end here: flush() emits it once the body ends, which
+                // keeps event order and still detects a cut-off stream.
+                self.terminal_seen = true;
                 self.finish_reason = Some(reason.to_string());
             }
         }
@@ -1478,10 +1526,17 @@ fn from_google_gemini(raw: &Value) -> Result<LmpResponse, LmpError> {
 }
 
 fn parse_openai_usage(u: &Value) -> Usage {
+    let input_tokens = u["prompt_tokens"].as_u64().unwrap_or(0);
+    let output_tokens = u["completion_tokens"].as_u64().unwrap_or(0);
     Usage {
-        input_tokens: u["prompt_tokens"].as_u64().unwrap_or(0),
-        output_tokens: u["completion_tokens"].as_u64().unwrap_or(0),
-        total_tokens: u["total_tokens"].as_u64().unwrap_or(0),
+        input_tokens,
+        output_tokens,
+        // Every other protocol falls back to input + output; Chat Completions
+        // reported 0 when the provider omitted total_tokens, which read as a
+        // measured zero.
+        total_tokens: u["total_tokens"]
+            .as_u64()
+            .unwrap_or(input_tokens + output_tokens),
         reasoning_tokens: u["completion_tokens_details"]["reasoning_tokens"].as_u64(),
         cache_read_tokens: u["prompt_tokens_details"]["cached_tokens"].as_u64(),
         cache_write_tokens: None,

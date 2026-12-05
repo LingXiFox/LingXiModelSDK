@@ -24,3 +24,7 @@ sdk/dart/pubspec.lock
 .local/share/opencode/
 conformance/replay/bindings/csharp/bin/
 conformance/replay/bindings/csharp/obj/
+
+# Editor/IDE state: machine-specific absolute paths must never be committed.
+.vscode/
+.idea/

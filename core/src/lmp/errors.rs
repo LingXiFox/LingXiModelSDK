@@ -13,6 +13,8 @@ pub enum LmpError {
     Cancelled(String),
     Transport(String),
     Decode(String),
+    /// The upstream body ended before the protocol sent its terminal frame.
+    TruncatedStream(String),
 }
 
 impl fmt::Display for LmpError {
@@ -29,6 +31,7 @@ impl fmt::Display for LmpError {
             Self::Cancelled(msg) => write!(f, "request cancelled: {msg}"),
             Self::Transport(msg) => write!(f, "transport error: {msg}"),
             Self::Decode(msg) => write!(f, "decode error: {msg}"),
+            Self::TruncatedStream(msg) => write!(f, "truncated stream: {msg}"),
         }
     }
 }
@@ -46,6 +49,7 @@ impl LmpError {
             Self::Cancelled(_) => "cancelled",
             Self::Transport(_) => "transport",
             Self::Decode(_) => "decode",
+            Self::TruncatedStream(_) => "truncated_stream",
         }
     }
 }

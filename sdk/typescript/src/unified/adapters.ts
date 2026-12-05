@@ -991,10 +991,15 @@ function fromAnthropicMessages(raw: JSONObject): LmpResponse {
 }
 
 function parseOpenAIUsage(usage: JSONObject | undefined): LmpUsage {
+  const inputTokens = intOr(usage, "prompt_tokens");
+  const outputTokens = intOr(usage, "completion_tokens");
+  const totalTokens = intOr(usage, "total_tokens");
   return usageWith({
-    inputTokens: intOr(usage, "prompt_tokens"),
-    outputTokens: intOr(usage, "completion_tokens"),
-    totalTokens: intOr(usage, "total_tokens"),
+    inputTokens,
+    outputTokens,
+    // Match every other protocol: fall back to input + output rather than
+    // reporting a measured zero the provider never sent.
+    totalTokens: totalTokens === 0 ? inputTokens + outputTokens : totalTokens,
     reasoningTokens: optInt(usage, "completion_tokens_details", "reasoning_tokens"),
     cacheReadTokens: optInt(usage, "prompt_tokens_details", "cached_tokens"),
   });
@@ -1195,7 +1200,13 @@ export class StreamNormalizer {
   private started = false;
   private ended = false;
   private usage: LmpUsage = { inputTokens: 0, outputTokens: 0, totalTokens: 0 };
+  private usageEmitted = false;
   private finishReason: string | undefined;
+  /**
+   * A protocol terminal frame arrived. Every supported protocol sends one, so
+   * its absence means the upstream body ended early.
+   */
+  private terminalSeen = false;
   /** Anthropic content block index -> tool call id/name. */
   private readonly anthropicTools = new Map<number, { id: string; name: string }>();
   /** Gemini sends one part per frame, so a monotonic counter identifies calls. */
@@ -1205,16 +1216,31 @@ export class StreamNormalizer {
     this.protocol = protocol;
   }
 
-  /** Reports whether a terminal message_end has been produced. */
+  /** Reports whether a terminal event has been produced. */
   get finished(): boolean {
     return this.ended;
+  }
+
+  /**
+   * True when the protocol still sends frames after its terminal frame.
+   * Bedrock emits messageStop before the metadata frame carrying usage, so a
+   * reader that stops at the terminal event loses the token totals.
+   */
+  get expectsTrailingFrames(): boolean {
+    return this.protocol === "aws_bedrock";
   }
 
   /** Normalizes one SSE/NDJSON frame into zero or more LMP stream events. */
   push(event: SseEvent): LmpStreamEvent[] {
     const out: LmpStreamEvent[] = [];
     const trimmed = event.data.trim();
-    if (trimmed === "" || trimmed === "[DONE]") return out;
+    if (trimmed === "") return out;
+    if (trimmed === "[DONE]") {
+      // The OpenAI sentinel is not a terminal frame, but it proves the
+      // provider finished.
+      this.terminalSeen = true;
+      return out;
+    }
     const value = asRecord(JSON.parse(trimmed)) ?? {};
     switch (this.protocol) {
       case "openai_chat_completions":
@@ -1244,10 +1270,25 @@ export class StreamNormalizer {
     return out;
   }
 
-  /** Emits message_end for streams that end without an explicit terminal frame. */
+  /**
+   * Flushes state once the upstream body ends.
+   *
+   * A clean end emits message_end. If no protocol terminal frame arrived the
+   * body was cut short, so a terminal truncated_stream error is emitted
+   * instead: a truncated answer must never look like a completed one.
+   */
   finish(): LmpStreamEvent[] {
     if (this.ended) return [];
     this.ended = true;
+    if (!this.terminalSeen) {
+      return [
+        {
+          type: "error",
+          code: "truncated_stream",
+          message: `${this.protocol} stream ended without a terminal frame`,
+        },
+      ];
+    }
     const event: LmpStreamEvent =
       this.finishReason === undefined
         ? { type: "message_end" }
@@ -1262,6 +1303,7 @@ export class StreamNormalizer {
   }
 
   private markEnded(finishReason: string, out: LmpStreamEvent[]): void {
+    this.terminalSeen = true;
     if (finishReason !== "") this.finishReason = finishReason;
     if (this.ended) return;
     this.ended = true;
@@ -1270,11 +1312,18 @@ export class StreamNormalizer {
     out.push(event);
   }
 
-  /** Keeps only changes: providers repeat identical counters across frames. */
+  /**
+   * Keeps only changes after the first report: providers repeat identical
+   * counters across frames, but an explicitly reported all-zero usage must
+   * still be emitted once so "reported zero" stays distinct from "absent".
+   */
   private emitUsage(next: LmpUsage, out: LmpStreamEvent[]): void {
-    const changed = !sameUsage(this.usage, next);
+    const changed = !sameUsage(this.usage, next) || !this.usageEmitted;
     this.usage = next;
-    if (changed) out.push({ type: "usage", usage: next });
+    if (changed) {
+      this.usageEmitted = true;
+      out.push({ type: "usage", usage: next });
+    }
   }
 
   private pushOpenAIChat(value: JSONObject, out: LmpStreamEvent[]): void {
@@ -1488,7 +1537,13 @@ export class StreamNormalizer {
         }
       }
       const reason = strAt(candidate, "finishReason");
-      if (reason !== "") this.finishReason = reason;
+      if (reason !== "") {
+        // Gemini carries finishReason and usageMetadata in the same frame:
+        // record the terminal marker without emitting message_end here so
+        // finish() can still distinguish a cut-off stream.
+        this.terminalSeen = true;
+        this.finishReason = reason;
+      }
     }
     const usage = objAt(value, "usageMetadata");
     if (usage !== undefined) {

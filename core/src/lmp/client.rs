@@ -324,7 +324,7 @@ impl LmpStreamHandle {
             if self.finished || self.failure.is_some() {
                 return Ok(None);
             }
-            if self.normalizer.is_finished() {
+            if self.normalizer.is_finished() && !self.normalizer.expects_trailing_frames() {
                 self.finished = true;
                 continue;
             }
@@ -339,6 +339,14 @@ impl LmpStreamHandle {
                 Ok(None) => {
                     let mut staged = Vec::new();
                     self.normalizer.finish(&mut staged);
+                    // A normalizer-detected truncation must also surface through
+                    // failure(), not only as an event a caller might ignore.
+                    if let Some(LmpStreamEvent::Error { message, .. }) = staged
+                        .iter()
+                        .find(|event| matches!(event, LmpStreamEvent::Error { .. }))
+                    {
+                        self.failure = Some(LmpError::TruncatedStream(message.clone()));
+                    }
                     self.buffer.extend(staged);
                     if self.buffer.is_empty() {
                         self.finished = true;

@@ -1038,9 +1038,17 @@ func fromAnthropicMessages(raw map[string]any) (*Response, error) {
 }
 
 func parseOpenAIUsage(u map[string]any) Usage {
+	input := intOr(u, "prompt_tokens")
+	output := intOr(u, "completion_tokens")
+	total := intOr(u, "total_tokens")
+	if total == 0 {
+		// Match every other protocol: fall back to input + output rather than
+		// reporting a measured zero the provider never sent.
+		total = input + output
+	}
 	return Usage{
-		InputTokens: intOr(u, "prompt_tokens"), OutputTokens: intOr(u, "completion_tokens"),
-		TotalTokens:     intOr(u, "total_tokens"),
+		InputTokens: input, OutputTokens: output,
+		TotalTokens:     total,
 		ReasoningTokens: optInt(objAt(u, "completion_tokens_details"), "reasoning_tokens"),
 		CacheReadTokens: optInt(objAt(u, "prompt_tokens_details"), "cached_tokens"),
 	}
@@ -1189,6 +1197,10 @@ type StreamNormalizer struct {
 	started      bool
 	ended        bool
 	usage        Usage
+	usageEmitted bool
+	// terminalSeen records that the provider sent its protocol terminal frame.
+	// Every supported protocol sends one, so its absence means truncation.
+	terminalSeen bool
 	finishReason string
 	// Anthropic content block index -> (tool call id, tool name).
 	anthropicTools map[int]struct{ id, name string }
@@ -1202,14 +1214,27 @@ func NewStreamNormalizer(proto native.Protocol) *StreamNormalizer {
 	return &StreamNormalizer{protocol: proto, anthropicTools: map[int]struct{ id, name string }{}}
 }
 
-// Finished reports whether a terminal message_end has been produced.
+// Finished reports whether a terminal event has been produced.
 func (n *StreamNormalizer) Finished() bool { return n.ended }
+
+// ExpectsTrailingFrames reports whether the protocol still sends frames after
+// its terminal frame. Bedrock emits messageStop before the metadata frame that
+// carries usage, so a reader that stops at the terminal event loses the totals.
+func (n *StreamNormalizer) ExpectsTrailingFrames() bool {
+	return n.protocol == native.ProtocolAWSBedrock
+}
 
 // Push normalizes one SSE/NDJSON frame into zero or more LMP stream events.
 func (n *StreamNormalizer) Push(ev native.SSEEvent) ([]StreamEvent, error) {
 	var out []StreamEvent
 	trimmed := strings.TrimSpace(ev.Data)
-	if trimmed == "" || trimmed == "[DONE]" {
+	if trimmed == "" {
+		return out, nil
+	}
+	if trimmed == "[DONE]" {
+		// The OpenAI sentinel is not a terminal frame, but it does prove the
+		// provider finished.
+		n.terminalSeen = true
 		return out, nil
 	}
 	var value map[string]any
@@ -1237,14 +1262,24 @@ func (n *StreamNormalizer) Push(ev native.SSEEvent) ([]StreamEvent, error) {
 	return out, nil
 }
 
-// Finish emits message_end for protocols whose upstream stream ends without an
-// explicit terminal frame.
+// Finish flushes state once the upstream body ends.
+//
+// A clean end emits message_end. If no protocol terminal frame arrived the body
+// was cut short, so a terminal truncated_stream error is emitted instead: a
+// truncated answer must never look like a completed one.
 func (n *StreamNormalizer) Finish() []StreamEvent {
 	if n.ended {
 		return nil
 	}
 	n.ended = true
-	return []StreamEvent{{Type: "message_end", FinishReason: n.finishReason}}
+	if n.terminalSeen {
+		return []StreamEvent{{Type: "message_end", FinishReason: n.finishReason}}
+	}
+	return []StreamEvent{{
+		Type:    "error",
+		Code:    "truncated_stream",
+		Message: string(n.protocol) + " stream ended without a terminal frame",
+	}}
 }
 
 func (n *StreamNormalizer) markStarted(id string, out *[]StreamEvent) {
@@ -1256,6 +1291,7 @@ func (n *StreamNormalizer) markStarted(id string, out *[]StreamEvent) {
 }
 
 func (n *StreamNormalizer) markEnded(finishReason string, out *[]StreamEvent) {
+	n.terminalSeen = true
 	if finishReason != "" {
 		n.finishReason = finishReason
 	}
@@ -1266,12 +1302,14 @@ func (n *StreamNormalizer) markEnded(finishReason string, out *[]StreamEvent) {
 	*out = append(*out, StreamEvent{Type: "message_end", FinishReason: finishReason})
 }
 
-// emitUsage keeps only changes: Anthropic repeats the same counters in several
-// frames and a consumer should see one usage event per distinct value.
+// emitUsage keeps only changes after the first report: Anthropic repeats the
+// same counters in several frames, but an explicitly reported all-zero usage
+// must still be emitted once so "reported zero" stays distinct from "absent".
 func (n *StreamNormalizer) emitUsage(usage Usage, out *[]StreamEvent) {
-	changed := !usageEqual(n.usage, usage)
+	changed := !usageEqual(n.usage, usage) || !n.usageEmitted
 	n.usage = usage
 	if changed {
+		n.usageEmitted = true
 		u := usage
 		*out = append(*out, StreamEvent{Type: "usage", Usage: &u})
 	}
@@ -1500,6 +1538,10 @@ func (n *StreamNormalizer) pushGemini(value map[string]any, out *[]StreamEvent) 
 			}
 		}
 		if reason := strAt(candidate, "finishReason"); reason != "" {
+			// Gemini carries finishReason and usageMetadata in the same frame:
+			// record the terminal marker without emitting message_end here so
+			// Finish can still distinguish a cut-off stream.
+			n.terminalSeen = true
 			n.finishReason = reason
 		}
 	}

@@ -417,6 +417,7 @@ def stream_events(protocol, frames):
     events = []
     started = False
     ended = False
+    terminal = False
     tool_index = 0
 
     def start(message_id):
@@ -426,7 +427,8 @@ def stream_events(protocol, frames):
             events.append({"type": "message_start", "id": message_id})
 
     def end(reason):
-        nonlocal ended
+        nonlocal ended, terminal
+        terminal = True
         if not ended:
             ended = True
             events.append({"type": "message_end", "finishReason": reason})
@@ -434,6 +436,10 @@ def stream_events(protocol, frames):
     for frame in frames:
         value = _frame_payload(frame)
         if value is None:
+            if str(frame.get("data") or "").strip() == "[DONE]":
+                # The OpenAI sentinel is not a terminal frame, but it does prove
+                # the provider finished.
+                terminal = True
             continue
         name = frame.get("event") or ""
         if isinstance(value, dict):
@@ -784,8 +790,19 @@ def stream_events(protocol, frames):
                     )
                 end(_get(value, "delta", "finish_reason"))
 
-    if not ended and events:
-        events.append({"type": "message_end", "finishReason": None})
+    if not ended:
+        if terminal:
+            events.append({"type": "message_end", "finishReason": None})
+        else:
+            # specs/lmp-v1.md: a body that ends without the protocol's terminal
+            # frame was cut short and must never read as a completed answer.
+            events.append(
+                {
+                    "type": "error",
+                    "code": "truncated_stream",
+                    "message": protocol + " stream ended without a terminal frame",
+                }
+            )
     return events
 
 

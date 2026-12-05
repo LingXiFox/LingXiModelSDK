@@ -1,0 +1,137 @@
+# Phase 10 — Release Candidate Hardening & Final Acceptance
+
+Persistent task ledger for Phase 10. **Re-read this file first after any context
+compression or session resume.** Status values: `TODO`, `WIP`, `DONE`,
+`BLOCKED` (external, with evidence), `N/A`.
+
+Target: `2.0.0-alpha.1` release-candidate quality on branch `rewrite/2.0`.
+Frozen by policy: core architecture, tech stack, protocol design. No
+refactors without measurable benefit; no new languages, protocols or features
+for their own sake.
+
+Base commit: `a16f46d` (Phase 9).
+
+## P0 — Full engineering audit
+
+| # | Task | Status | Evidence | Commit |
+| --- | --- | --- | --- | --- |
+| P0.1 | Persistent task ledger in-repo | DONE | this file | — |
+| P0.2 | Audit for stubs, placeholder logic, fake success returns, silent downgrade, swallowed errors | DONE | repo-wide sweeps for TODO/FIXME/unimplemented/placeholder/stub/empty-catch/hardcoded-ok found none; unwrap audit of `core/src`, `sdk/rust/src`, `gateway` found only infallible cases (String write, constant CString, bounds-proven Event Stream reads) | — |
+| P0.3 | Public API completeness for all ten SDKs | WIP | Swift `RustCore` had no stream-normalization entry point (added in Phase 9); continuing | — |
+| P0.4 | Semantic divergence Rust / Go / TypeScript | WIP | completion semantics unified (see below) | — |
+| P0.5 | FFI memory ownership, resource release, thread safety, concurrency, cancel races | WIP | stream handles are monotonic ids resolved through a registry; `u32_at` bounds proven by the frame-size validation | — |
+| P0.6 | Native Provider preserves upstream-required information | WIP | | |
+| P0.7 | Unified Provider strictly follows LMP spec | WIP | | |
+| P0.8 | Tests exercise public APIs, not only internal helpers | WIP | | |
+| P0.9 | Docs / support matrix / implementation agreement | WIP | | |
+
+### Defects found and fixed (audit log)
+
+| Defect | Severity | Fix | Regression test |
+| --- | --- | --- | --- |
+| A body that ended without a protocol terminal frame was normalized into a clean `message_end`, so a truncated stream looked like a completed answer | release-blocking | `StreamNormalizer` tracks a terminal frame and emits a terminal `truncated_stream` error otherwise (Rust, Go, TypeScript, and the independent reference) | `core/tests/stream_completion.rs`, `sdk/go/unified/stream_completion_test.go`, `sdk/typescript/tests/stream_completion.test.ts` |
+| Gemini recorded `finishReason` but never marked the stream terminal, so Gemini truncation was undetectable | release-blocking | `terminal_seen` set on `finishReason` in all three implementations | same suites |
+| Bedrock emits `messageStop` before the `metadata` usage frame, and the streaming reader stopped at the terminal event, dropping usage | release-blocking | `expects_trailing_frames()` keeps the reader going for Bedrock; the incremental normalizer reports `done` accordingly | same suites |
+| An explicitly reported all-zero usage matched the default and was suppressed, erasing "reported zero" vs "absent" | correctness | `emit_usage` emits the first usage frame unconditionally | same suites |
+| Chat Completions reported `total_tokens` 0 when the provider omitted it, reading as a measured zero | correctness | fallback to input + output, matching every other protocol | same suites |
+
+## P1 — Expand real replay corpora
+
+| # | Task | Status | Evidence | Commit |
+| --- | --- | --- | --- | --- |
+| P1.1 | OpenAI Chat Completions corpus (incl. DeepSeek-compatible real usage) | TODO | | |
+| P1.2 | Gemini corpus: investigate Antigravity CLI protobuf, descriptors, decoders, other log sources | TODO | | |
+| P1.3 | Ollama / other local inference corpus | TODO | | |
+| P1.4 | Vertex / Bedrock / Azure OpenAI / Cohere corpora | TODO | | |
+| P1.5 | Complex scenarios: long context, parallel tools, reasoning/signature roundtrip, cache, multimodal, structured output, Codex `custom_tool_call`, upstream errors/rate limits/abnormal termination | TODO | | |
+| P1.6 | Split evidence grades: raw response-object replay vs full HTTP byte-stream replay | TODO | | |
+| P1.7 | Redaction, privacy scan, provenance and integrity for every new corpus | TODO | | |
+
+## P2 — Protocol correctness and runtime robustness
+
+| # | Task | Status | Evidence | Commit |
+| --- | --- | --- | --- | --- |
+| P2.1 | Arbitrary byte fragmentation: SSE, NDJSON, Amazon Event Stream | TODO | | |
+| P2.2 | UTF-8 multi-byte across fragments | TODO | | |
+| P2.3 | Streamed tool-argument assembly and tool-call id correspondence | TODO | | |
+| P2.4 | Multi-turn reasoning / signature / opaque-state roundtrip | TODO | | |
+| P2.5 | Missing vs null vs zero vs empty-string semantics | TODO | | |
+| P2.6 | Unknown event types, new fields, provider extension fields | TODO | | |
+| P2.7 | Timeout, active cancel, connection reset, abnormal EOF | TODO | | |
+| P2.8 | Concurrency, streaming backpressure, slow consumer | TODO | | |
+| P2.9 | FFI handle double-free, invalid handle, cancel/free race | TODO | | |
+| P2.10 | HTTP 400/401/403/429/500/502/503 classification | TODO | | |
+| P2.11 | No protocol may treat a truncated stream as a clean completion | TODO | | |
+| P2.12 | Equivalent results across Rust / Go / TS / bindings; independent reference stays independent | TODO | | |
+
+## P3 — Cross-platform and browser acceptance
+
+| # | Task | Status | Evidence | Commit |
+| --- | --- | --- | --- | --- |
+| P3.1 | macOS arm64 | DONE | local suites | a16f46d |
+| P3.2 | Linux x86_64 | TODO | CI | |
+| P3.3 | Linux arm64 | TODO | CI | |
+| P3.4 | Windows x86_64 | TODO | CI | |
+| P3.5 | Node.js runtime | TODO | | |
+| P3.6 | Chromium browser run of built SDK (Catalog + Native + Unified public APIs) | TODO | | |
+| P3.7 | Firefox browser run | TODO | | |
+| P3.8 | WebKit browser run (recorded separately from native Safari) | TODO | | |
+| P3.9 | Dynamic library loading, arch detection, error messages, install paths, dependency declarations outside the dev repo | TODO | | |
+
+## P4 — Performance and security acceptance
+
+| # | Task | Status | Evidence | Commit |
+| --- | --- | --- | --- | --- |
+| P4.1 | Long soak re-run | TODO | | |
+| P4.2 | Agent-shaped load at 1 / 8 / 32 / 128 concurrency | TODO | | |
+| P4.3 | Throughput, SDK latency, first-event latency, P50/P95/P99, CPU, memory, fds, connections, cancel latency, long-run growth, connection reuse | TODO | | |
+| P4.4 | Separate SDK overhead from mock-upstream overhead | TODO | | |
+| P4.5 | Gateway SSRF, redirects, auth, request size limits, rate limiting, log redaction, resource exhaustion | TODO | | |
+| P4.6 | Any optimisation backed by a reproducible benchmark | TODO | | |
+
+## P5 — Real distribution acceptance for ten SDKs
+
+| # | Task | Status | Evidence | Commit |
+| --- | --- | --- | --- | --- |
+| P5.1 | Build candidate artifacts for all ten languages | TODO | | |
+| P5.2 | Install, import and run in an empty project: catalog load, provider query, native request, unified request, streaming, tool calls, errors, cancel | TODO | | |
+| P5.3 | Rust-core-dependent languages obtain, locate and load the platform library by documented means | TODO | | |
+| P5.4 | Platform support matrix, minimum language versions, runtime deps, install methods | TODO | | |
+| P5.5 | Release build flow, version consistency, SHA-256 checksums, licence check, SBOM | TODO | | |
+
+## P6 — Real downstream usage acceptance
+
+| # | Task | Status | Evidence | Commit |
+| --- | --- | --- | --- | --- |
+| P6.1 | Standalone minimal agent consumer project using candidate artifacts | TODO | | |
+| P6.2 | Full multi-turn agent loop against replay upstream, no API key | TODO | | |
+| P6.3 | Public SDK API only; no internal modules, no hardcoded responses | TODO | | |
+
+## P7 — Release candidate wrap-up
+
+| # | Task | Status | Evidence | Commit |
+| --- | --- | --- | --- | --- |
+| P7.1 | Version unification `2.0.0-alpha.1` across all packages | TODO | | |
+| P7.2 | README, Quick Start, per-language examples, API docs | TODO | | |
+| P7.3 | Support matrix, perf/security audit, known limits, CHANGELOG | TODO | | |
+| P7.4 | Swift 1.x → 2.0 migration guide | TODO | | |
+| P7.5 | Release and deployment notes | TODO | | |
+| P7.6 | ROADMAP items marked completed or superseded | TODO | | |
+| P7.7 | Verified vs experimental capability labelling | TODO | | |
+
+## Hard completion conditions
+
+1. Every P0–P7 task is `DONE`, or `BLOCKED` with verifiable external evidence.
+2. All release-blocking defects found are fixed.
+3. All ten SDKs pass a full regression run.
+4. Every necessary CI workflow ran on the final release-candidate commit and passed.
+5. CI commit SHAs verified — a green run on an older commit is not acceptance.
+6. No test deleted, assertion weakened, error ignored or failing job made optional to obtain green CI.
+7. Candidate artifacts built and installed-and-run in an independent consumer project.
+8. Final commit pushed; working tree has no missing Phase 10 changes.
+9. All known limits and unverified capabilities recorded truthfully.
+
+## Out of scope without explicit approval
+
+Merging `main`, creating a formal Release, publishing to public package
+registries, production cutover.
