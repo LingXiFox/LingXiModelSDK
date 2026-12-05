@@ -1,0 +1,41 @@
+{
+  "id": "msg_011CgmBsk4RJ9xDr4SueTgo8",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do \n\n",
+      "signature": "5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS"
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01VaaLTgXR9wzxg9N82gPWCV",
+      "name": "mcp__ccd_turn__update_plan",
+      "input": {
+        "advance": true
+      }
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_0195wgsebQ55uEuhLdUgBbFh",
+      "name": "Bash",
+      "input": {
+        "command": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore ma",
+        "description": "Lorem ipsum dolor sit amet consectetur adipiscing ",
+        "timeout": 180000
+      }
+    }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+    "output_tokens": 375,
+    "input_tokens": 2,
+    "cache_read_input_tokens": 89098,
+    "cache_creation_input_tokens": 9972,
+    "output_tokens_details": {
+      "thinking_tokens": 57
+    }
+  }
+}

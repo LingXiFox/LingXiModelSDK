@@ -15,7 +15,15 @@ import time
 from pathlib import Path
 from typing import Any
 
-TIERS = ("discovered", "compatible", "mock_tested", "live_verified", "full_support")
+TIERS = (
+    "discovered",
+    "compatible",
+    "mock_tested",
+    "session_replay_verified",
+    "replay_verified",
+    "live_verified",
+    "full_support",
+)
 
 
 def load_curated(curated_dir: Path) -> dict[str, dict[str, Any]]:

@@ -15,3 +15,12 @@ __pycache__/
 sdk/typescript/dist/
 sdk/dart/.dart_tool/
 sdk/dart/pubspec.lock
+
+# Phase 9 replay: raw agent-harness session data must never enter the repo.
+# Only redacted corpora under conformance/replay/corpora are committed.
+.claude/
+.codex/
+.gemini/
+.local/share/opencode/
+conformance/replay/bindings/csharp/bin/
+conformance/replay/bindings/csharp/obj/

@@ -1,0 +1,87 @@
+[
+  {
+    "event": "response.created",
+    "data": "{\"type\":\"response.created\",\"response\":{\"id\":\"resp_56f4a8906bf9918758b815b0274f3b4c641ddd2ffb1bdedb\"}}",
+    "id": null
+  },
+  {
+    "event": "response.output_text.delta",
+    "data": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"L\"}",
+    "id": null
+  },
+  {
+    "event": "response.reasoning_summary_text.delta",
+    "data": "{\"type\":\"response.reasoning_summary_text.delta\",\"output_index\":1,\"delta\":\"Lorem ipsum\"}",
+    "id": null
+  },
+  {
+    "event": "response.reasoning_summary_text.delta",
+    "data": "{\"type\":\"response.reasoning_summary_text.delta\",\"output_index\":1,\"delta\":\" dolo\"}",
+    "id": null
+  },
+  {
+    "event": "response.reasoning_summary_text.delta",
+    "data": "{\"type\":\"response.reasoning_summary_text.delta\",\"output_index\":1,\"delta\":\"r sit amet consec\"}",
+    "id": null
+  },
+  {
+    "event": "response.reasoning_summary_text.delta",
+    "data": "{\"type\":\"response.reasoning_summary_text.delta\",\"output_index\":1,\"delta\":\"tet\"}",
+    "id": null
+  },
+  {
+    "event": "response.reasoning_summary_text.delta",
+    "data": "{\"type\":\"response.reasoning_summary_text.delta\",\"output_index\":1,\"delta\":\"ur adipiscing e\"}",
+    "id": null
+  },
+  {
+    "event": "response.reasoning_summary_text.delta",
+    "data": "{\"type\":\"response.reasoning_summary_text.delta\",\"output_index\":2,\"delta\":\"Lorem ipsum\"}",
+    "id": null
+  },
+  {
+    "event": "response.reasoning_summary_text.delta",
+    "data": "{\"type\":\"response.reasoning_summary_text.delta\",\"output_index\":2,\"delta\":\" dolo\"}",
+    "id": null
+  },
+  {
+    "event": "response.reasoning_summary_text.delta",
+    "data": "{\"type\":\"response.reasoning_summary_text.delta\",\"output_index\":2,\"delta\":\"r sit amet consec\"}",
+    "id": null
+  },
+  {
+    "event": "response.reasoning_summary_text.delta",
+    "data": "{\"type\":\"response.reasoning_summary_text.delta\",\"output_index\":2,\"delta\":\"tet\"}",
+    "id": null
+  },
+  {
+    "event": "response.reasoning_summary_text.delta",
+    "data": "{\"type\":\"response.reasoning_summary_text.delta\",\"output_index\":2,\"delta\":\"ur adi\"}",
+    "id": null
+  },
+  {
+    "event": "response.output_item.added",
+    "data": "{\"type\":\"response.output_item.added\",\"output_index\":3,\"item\":{\"type\":\"function_call\",\"id\":\"fc_0de7c99c2111b216016b0be5ba14f087d293194a2ea7c96a10\",\"call_id\":\"oc_call_0006\",\"name\":\"skill\",\"arguments\":\"\"}}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":3,\"delta\":\"{\\\"id\\\":\\\"Lo\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":3,\"delta\":\"rem \"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":3,\"delta\":\"ip\\\"}\"}",
+    "id": null
+  },
+  {
+    "event": "response.completed",
+    "data": "{\"type\":\"response.completed\",\"response\":{\"id\":\"resp_56f4a8906bf9918758b815b0274f3b4c641ddd2ffb1bdedb\",\"status\":\"tool-calls\",\"usage\":{\"input_tokens\":32657,\"output_tokens\":21,\"total_tokens\":32678,\"output_tokens_details\":{\"reasoning_tokens\":140},\"input_tokens_details\":{\"cached_tokens\":44544}}}}",
+    "id": null
+  }
+]

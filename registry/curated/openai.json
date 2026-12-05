@@ -1,23 +1,33 @@
 {
   "id": "openai",
   "name": "OpenAI",
-  "protocols": ["openai_responses", "openai_chat_completions"],
+  "protocols": [
+    "openai_responses",
+    "openai_chat_completions"
+  ],
   "officialEndpoints": {
     "openai_responses": "https://api.openai.com/v1",
     "openai_chat_completions": "https://api.openai.com/v1"
   },
   "auth": {
     "type": "bearer",
-    "env": ["OPENAI_API_KEY"]
+    "env": [
+      "OPENAI_API_KEY"
+    ]
   },
   "defaultHeaders": {},
   "extraParams": {},
   "thinking": {
     "mode": "effort",
-    "effortLevels": ["minimal", "low", "medium", "high"]
+    "effortLevels": [
+      "minimal",
+      "low",
+      "medium",
+      "high"
+    ]
   },
   "modelOverrides": {},
-  "verificationStatus": "mock_tested",
+  "verificationStatus": "session_replay_verified",
   "verificationEvidence": [
     {
       "protocol": "openai_chat_completions",
@@ -32,6 +42,49 @@
       "suite": "conformance/native",
       "verifiedAt": "2026-11-24",
       "notes": "Verified against local mock HTTP server for non-streaming and typed SSE events."
+    },
+    {
+      "protocol": "openai_responses",
+      "level": "session_replay_verified",
+      "suite": "conformance/replay/corpora/openai-codex-session",
+      "verifiedAt": "2026-12-05",
+      "notes": "Harness-normalized Responses items recorded by Codex replayed offline against all ten SDKs."
+    }
+  ],
+  "replayEvidence": [
+    {
+      "protocol": "openai_responses",
+      "level": "session_replay_verified",
+      "corpus": "openai-codex-session",
+      "corpusSha256": "4b8384e731e4bebd12dd39c7b3f555a3e508ef422460ab1c314454dbe6617c70",
+      "evidenceClass": "session_replay",
+      "completeness": {
+        "request": "reconstructed",
+        "response": "normalized",
+        "stream": "absent"
+      },
+      "capabilities": [
+        "long_context",
+        "multi_turn",
+        "opaque_state_roundtrip",
+        "prompt_cache_usage",
+        "reasoning",
+        "tool_results",
+        "usage_totals"
+      ],
+      "collectedAt": "2026-12-05T02:52:39Z",
+      "source": "codex 0.166.0-alpha.6 rollout log",
+      "turns": 5,
+      "suites": [
+        "conformance/replay/validate.py",
+        "core/tests/replay.rs",
+        "sdk/go/unified/replay_test.go",
+        "sdk/typescript/tests/replay.test.ts",
+        "sdk/python/tests/test_replay.py",
+        "conformance/replay/bindings/run.py"
+      ],
+      "verifiedAt": "2026-12-05",
+      "notes": "Codex rollouts record Responses-API items, the provider response id and per-response token counts, but not the HTTP envelope or the endpoint that served them. This is session evidence, not wire evidence, and it promotes only this provider's openai_responses protocol: openai_chat_completions stays mock_tested, and no other OpenAI-compatible provider is promoted by it. custom_tool_call items are a documented coverage gap."
     }
   ]
 }

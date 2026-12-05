@@ -1,0 +1,448 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-05T02:52:39Z",
+  "entries": [
+    {
+      "id": "anthropic-claude-code-wire",
+      "protocol": "anthropic_messages",
+      "evidenceClass": "wire_replay",
+      "source": {
+        "kind": "local_harness_capture",
+        "harness": "claude-code",
+        "harnessVersion": "2.1.317",
+        "collectedAt": "2026-11-06T06:18:30.878Z",
+        "redaction": "text_ids_and_opaque",
+        "originPath": "$HOME/.claude/projects/-Volumes-Development-Projects-projects-LingXiAgent-2-0/fadad24b-be41-4aaf-963e-007d6ba8bf8e.jsonl"
+      },
+      "completeness": {
+        "request": "reconstructed",
+        "response": "exact",
+        "stream": "absent",
+        "notes": "Response objects are the provider payloads Claude Code stored verbatim in its session records. HTTP headers and raw bytes were not retained, so transport framing is out of scope. The request side is reassembled from the captured message payloads, and every free-text field is neutral filler. 5 thinking signatures were replaced with same-length placeholders, so signature preservation is asserted as shape and roundtrip only, never as wire authenticity."
+      },
+      "capabilities": [
+        "long_context",
+        "multi_turn",
+        "opaque_state_roundtrip",
+        "parallel_tool_calls",
+        "prompt_cache_usage",
+        "reasoning",
+        "tool_results",
+        "usage_totals"
+      ],
+      "framing": "none",
+      "stream": false,
+      "turnCount": 5,
+      "files": {
+        "turns": [
+          {
+            "index": 1,
+            "request": "turns/0001.request.json",
+            "response": "turns/0001.response.json"
+          },
+          {
+            "index": 3,
+            "request": "turns/0003.request.json",
+            "response": "turns/0003.response.json"
+          },
+          {
+            "index": 5,
+            "request": "turns/0005.request.json",
+            "response": "turns/0005.response.json"
+          },
+          {
+            "index": 7,
+            "request": "turns/0007.request.json",
+            "response": "turns/0007.response.json"
+          },
+          {
+            "index": 9,
+            "request": "turns/0009.request.json",
+            "response": "turns/0009.response.json"
+          }
+        ],
+        "expectations": "expectations.json"
+      },
+      "sha256": "4cb31138adf7104d2a8b1742fb757efbe5e73aa9e05b1069f5fd6d473ba63968",
+      "bytes": 225689
+    },
+    {
+      "id": "anthropic-claude-code-wire-stream",
+      "schemaVersion": "1.0",
+      "protocol": "anthropic_messages",
+      "evidenceClass": "synthetic_mock",
+      "source": {
+        "kind": "spec_derived",
+        "harness": "conformance/replay/importers/make_stream_corpus.py",
+        "harnessVersion": "1",
+        "collectedAt": "2026-11-06T06:18:30.878Z",
+        "redaction": "text_ids_and_opaque",
+        "originPath": "conformance/replay/corpora/anthropic-claude-code-wire"
+      },
+      "completeness": {
+        "request": "reconstructed",
+        "response": "exact",
+        "stream": "reconstructed",
+        "notes": "Streaming frames are reconstructed from the recorded non-streaming responses using the provider streaming spec; no SSE bytes were captured on the source host. Text, thinking, tool arguments and usage are the recorded values, and every turn is checked to fold back into the same message as the recorded response, but this corpus must never be cited as original wire traffic."
+      },
+      "capabilities": [
+        "long_context",
+        "multi_turn",
+        "opaque_state_roundtrip",
+        "parallel_tool_calls",
+        "prompt_cache_usage",
+        "reasoning",
+        "tool_results",
+        "usage_totals"
+      ],
+      "framing": "sse",
+      "stream": true,
+      "turnCount": 5,
+      "files": {
+        "turns": [
+          {
+            "index": 1,
+            "request": "turns/0001.request.json",
+            "response": "turns/0001.response.json",
+            "streamFrames": "turns/0001.frames.json"
+          },
+          {
+            "index": 3,
+            "request": "turns/0003.request.json",
+            "response": "turns/0003.response.json",
+            "streamFrames": "turns/0003.frames.json"
+          },
+          {
+            "index": 5,
+            "request": "turns/0005.request.json",
+            "response": "turns/0005.response.json",
+            "streamFrames": "turns/0005.frames.json"
+          },
+          {
+            "index": 7,
+            "request": "turns/0007.request.json",
+            "response": "turns/0007.response.json",
+            "streamFrames": "turns/0007.frames.json"
+          },
+          {
+            "index": 9,
+            "request": "turns/0009.request.json",
+            "response": "turns/0009.response.json",
+            "streamFrames": "turns/0009.frames.json"
+          }
+        ],
+        "expectations": "expectations.json"
+      },
+      "sha256": "7b8e647449d88d38398336487c1d1821412f741222f9966ab03976efec95ff03",
+      "bytes": 364094
+    },
+    {
+      "id": "openai-codex-session",
+      "protocol": "openai_responses",
+      "evidenceClass": "session_replay",
+      "source": {
+        "kind": "harness_session_store",
+        "harness": "codex",
+        "harnessVersion": "0.166.0-alpha.6",
+        "collectedAt": "2026-12-05T02:52:39Z",
+        "redaction": "text_ids_and_opaque",
+        "originPath": "$HOME/.codex/sessions/rollout-2026-11-13T15-20-25-01a1d3c7-6f62-7fc3-992d-9b380976e9cd.jsonl.zst"
+      },
+      "completeness": {
+        "request": "reconstructed",
+        "response": "normalized",
+        "stream": "absent",
+        "notes": "Codex rollout logs store Responses-API items, the provider response id and per-response token counts, but not the HTTP envelope. response.json is rebuilt from those items and is NOT original wire traffic; `status`, `object` metadata and transport headers were never persisted, so finishReason is left unasserted. 2 custom_tool_call items (freeform tool input) were dropped because the Responses adapter maps only function_call; that gap is documented rather than silently reshaped. Codex also records cache_write_input_tokens, which has no field in the Responses envelope, so it is not asserted."
+      },
+      "capabilities": [
+        "long_context",
+        "multi_turn",
+        "opaque_state_roundtrip",
+        "prompt_cache_usage",
+        "reasoning",
+        "tool_results",
+        "usage_totals"
+      ],
+      "framing": "none",
+      "stream": false,
+      "turnCount": 5,
+      "files": {
+        "turns": [
+          {
+            "index": 0,
+            "request": "turns/0000.request.json",
+            "response": "turns/0000.response.json"
+          },
+          {
+            "index": 1,
+            "request": "turns/0001.request.json",
+            "response": "turns/0001.response.json"
+          },
+          {
+            "index": 2,
+            "request": "turns/0002.request.json",
+            "response": "turns/0002.response.json"
+          },
+          {
+            "index": 3,
+            "request": "turns/0003.request.json",
+            "response": "turns/0003.response.json"
+          },
+          {
+            "index": 4,
+            "request": "turns/0004.request.json",
+            "response": "turns/0004.response.json"
+          }
+        ],
+        "expectations": "expectations.json"
+      },
+      "sha256": "4b8384e731e4bebd12dd39c7b3f555a3e508ef422460ab1c314454dbe6617c70",
+      "bytes": 247950
+    },
+    {
+      "id": "openai-codex-session-stream",
+      "schemaVersion": "1.0",
+      "protocol": "openai_responses",
+      "evidenceClass": "synthetic_mock",
+      "source": {
+        "kind": "spec_derived",
+        "harness": "conformance/replay/importers/make_stream_corpus.py",
+        "harnessVersion": "1",
+        "collectedAt": "2026-12-05T02:52:39Z",
+        "redaction": "text_ids_and_opaque",
+        "originPath": "conformance/replay/corpora/openai-codex-session"
+      },
+      "completeness": {
+        "request": "reconstructed",
+        "response": "normalized",
+        "stream": "reconstructed",
+        "notes": "Streaming frames are reconstructed from the recorded non-streaming responses using the provider streaming spec; no SSE bytes were captured on the source host. Text, thinking, tool arguments and usage are the recorded values, and every turn is checked to fold back into the same message as the recorded response, but this corpus must never be cited as original wire traffic. Capabilities dropped for the stream: opaque_state_roundtrip."
+      },
+      "capabilities": [
+        "long_context",
+        "multi_turn",
+        "prompt_cache_usage",
+        "reasoning",
+        "tool_results",
+        "usage_totals"
+      ],
+      "framing": "sse",
+      "stream": true,
+      "turnCount": 5,
+      "files": {
+        "turns": [
+          {
+            "index": 0,
+            "request": "turns/0000.request.json",
+            "response": "turns/0000.response.json",
+            "streamFrames": "turns/0000.frames.json"
+          },
+          {
+            "index": 1,
+            "request": "turns/0001.request.json",
+            "response": "turns/0001.response.json",
+            "streamFrames": "turns/0001.frames.json"
+          },
+          {
+            "index": 2,
+            "request": "turns/0002.request.json",
+            "response": "turns/0002.response.json",
+            "streamFrames": "turns/0002.frames.json"
+          },
+          {
+            "index": 3,
+            "request": "turns/0003.request.json",
+            "response": "turns/0003.response.json",
+            "streamFrames": "turns/0003.frames.json"
+          },
+          {
+            "index": 4,
+            "request": "turns/0004.request.json",
+            "response": "turns/0004.response.json",
+            "streamFrames": "turns/0004.frames.json"
+          }
+        ],
+        "expectations": "expectations.json"
+      },
+      "sha256": "982ce14f1b88ce802d350d4b7dc4ce102e55b3d19b97f5901297718b8e8a5d9f",
+      "bytes": 262821
+    },
+    {
+      "id": "openai-opencode-session",
+      "protocol": "openai_responses",
+      "evidenceClass": "session_replay",
+      "source": {
+        "kind": "harness_session_store",
+        "harness": "opencode",
+        "harnessVersion": "0.0.0-dev-1369",
+        "collectedAt": "2026-12-05T02:52:39Z",
+        "redaction": "text_ids_and_opaque",
+        "originPath": "$HOME/.local/share/opencode/opencode.db#ses_dda769e65ffdG0uJHkC88ptEHT"
+      },
+      "completeness": {
+        "request": "reconstructed",
+        "response": "normalized",
+        "stream": "absent",
+        "notes": "OpenCode stores normalized session records, not provider HTTP bodies. The provider-shaped payloads in response.json are rebuilt field by field from those records and are NOT original wire traffic; they exist only to drive a Native Provider. Reasoning summaries, response metadata and transport headers were never persisted and are absent. Free text is neutral filler and encrypted reasoning state is replaced by same-length placeholders."
+      },
+      "capabilities": [
+        "long_context",
+        "multi_turn",
+        "opaque_state_roundtrip",
+        "parallel_tool_calls",
+        "prompt_cache_usage",
+        "reasoning",
+        "tool_results",
+        "usage_totals"
+      ],
+      "framing": "none",
+      "stream": false,
+      "turnCount": 9,
+      "files": {
+        "turns": [
+          {
+            "index": 1,
+            "request": "turns/0001.request.json",
+            "response": "turns/0001.response.json"
+          },
+          {
+            "index": 2,
+            "request": "turns/0002.request.json",
+            "response": "turns/0002.response.json"
+          },
+          {
+            "index": 3,
+            "request": "turns/0003.request.json",
+            "response": "turns/0003.response.json"
+          },
+          {
+            "index": 4,
+            "request": "turns/0004.request.json",
+            "response": "turns/0004.response.json"
+          },
+          {
+            "index": 5,
+            "request": "turns/0005.request.json",
+            "response": "turns/0005.response.json"
+          },
+          {
+            "index": 6,
+            "request": "turns/0006.request.json",
+            "response": "turns/0006.response.json"
+          },
+          {
+            "index": 7,
+            "request": "turns/0007.request.json",
+            "response": "turns/0007.response.json"
+          },
+          {
+            "index": 8,
+            "request": "turns/0008.request.json",
+            "response": "turns/0008.response.json"
+          },
+          {
+            "index": 9,
+            "request": "turns/0009.request.json",
+            "response": "turns/0009.response.json"
+          }
+        ],
+        "expectations": "expectations.json"
+      },
+      "sha256": "e55f60d9e1ec2c64d7f88e472891d0336fdcb497a8ba65b535c646b1f51f478e",
+      "bytes": 3283654
+    },
+    {
+      "id": "openai-opencode-session-stream",
+      "schemaVersion": "1.0",
+      "protocol": "openai_responses",
+      "evidenceClass": "synthetic_mock",
+      "source": {
+        "kind": "spec_derived",
+        "harness": "conformance/replay/importers/make_stream_corpus.py",
+        "harnessVersion": "1",
+        "collectedAt": "2026-12-05T02:52:39Z",
+        "redaction": "text_ids_and_opaque",
+        "originPath": "conformance/replay/corpora/openai-opencode-session"
+      },
+      "completeness": {
+        "request": "reconstructed",
+        "response": "normalized",
+        "stream": "reconstructed",
+        "notes": "Streaming frames are reconstructed from the recorded non-streaming responses using the provider streaming spec; no SSE bytes were captured on the source host. Text, thinking, tool arguments and usage are the recorded values, and every turn is checked to fold back into the same message as the recorded response, but this corpus must never be cited as original wire traffic. Capabilities dropped for the stream: opaque_state_roundtrip."
+      },
+      "capabilities": [
+        "long_context",
+        "multi_turn",
+        "parallel_tool_calls",
+        "prompt_cache_usage",
+        "reasoning",
+        "tool_results",
+        "usage_totals"
+      ],
+      "framing": "sse",
+      "stream": true,
+      "turnCount": 9,
+      "files": {
+        "turns": [
+          {
+            "index": 1,
+            "request": "turns/0001.request.json",
+            "response": "turns/0001.response.json",
+            "streamFrames": "turns/0001.frames.json"
+          },
+          {
+            "index": 2,
+            "request": "turns/0002.request.json",
+            "response": "turns/0002.response.json",
+            "streamFrames": "turns/0002.frames.json"
+          },
+          {
+            "index": 3,
+            "request": "turns/0003.request.json",
+            "response": "turns/0003.response.json",
+            "streamFrames": "turns/0003.frames.json"
+          },
+          {
+            "index": 4,
+            "request": "turns/0004.request.json",
+            "response": "turns/0004.response.json",
+            "streamFrames": "turns/0004.frames.json"
+          },
+          {
+            "index": 5,
+            "request": "turns/0005.request.json",
+            "response": "turns/0005.response.json",
+            "streamFrames": "turns/0005.frames.json"
+          },
+          {
+            "index": 6,
+            "request": "turns/0006.request.json",
+            "response": "turns/0006.response.json",
+            "streamFrames": "turns/0006.frames.json"
+          },
+          {
+            "index": 7,
+            "request": "turns/0007.request.json",
+            "response": "turns/0007.response.json",
+            "streamFrames": "turns/0007.frames.json"
+          },
+          {
+            "index": 8,
+            "request": "turns/0008.request.json",
+            "response": "turns/0008.response.json",
+            "streamFrames": "turns/0008.frames.json"
+          },
+          {
+            "index": 9,
+            "request": "turns/0009.request.json",
+            "response": "turns/0009.response.json",
+            "streamFrames": "turns/0009.frames.json"
+          }
+        ],
+        "expectations": "expectations.json"
+      },
+      "sha256": "f7c7de19f8d4ad4a98c1e1704d4b01d8d93ec9d09ac3c925969c3ca7976d4fad",
+      "bytes": 3464994
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://models.lingxifox.cn/schemas/replay-corpus-v1.schema.json",
+  "title": "LingXi real-world replay corpus index",
+  "description": "Index for conformance/replay/corpora. Every entry records the evidence class, provenance, completeness and content hash so the support matrix can never over-claim.",
+  "type": "object",
+  "required": ["schemaVersion", "generatedAt", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id", "protocol", "evidenceClass", "source", "completeness",
+          "capabilities", "framing", "stream", "files", "sha256"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{2,120}$",
+            "description": "Stable corpus id; also the directory name under corpora/."
+          },
+          "protocol": {
+            "enum": [
+              "openai_chat_completions", "openai_responses", "anthropic_messages",
+              "google_gemini", "google_vertex_ai", "aws_bedrock", "azure_openai",
+              "ollama", "cohere"
+            ]
+          },
+          "evidenceClass": {
+            "enum": ["wire_replay", "session_replay", "synthetic_mock"],
+            "description": "wire_replay = real provider HTTP bytes. session_replay = harness-normalized records, never re-serialized as provider wire. synthetic_mock = hand-built or spec-derived."
+          },
+          "source": {
+            "type": "object",
+            "required": ["kind", "harness", "collectedAt", "redaction"],
+            "additionalProperties": false,
+            "properties": {
+              "kind": { "enum": ["local_harness_capture", "harness_session_store", "hand_authored", "spec_derived"] },
+              "harness": { "type": "string", "minLength": 1 },
+              "harnessVersion": { "type": "string" },
+              "collectedAt": { "type": "string", "format": "date-time" },
+              "redaction": { "enum": ["none", "text_and_ids", "text_ids_and_opaque"] },
+              "originPath": {
+                "type": "string",
+                "description": "Local-only hint. Absolute home paths must never appear; importers store a $HOME-relative path."
+              }
+            }
+          },
+          "completeness": {
+            "type": "object",
+            "required": ["request", "response", "stream"],
+            "additionalProperties": false,
+            "properties": {
+              "request": { "enum": ["exact", "reconstructed", "absent"] },
+              "response": { "enum": ["exact", "normalized", "absent"] },
+              "stream": { "enum": ["exact", "reconstructed", "absent"] },
+              "notes": { "type": "string" }
+            }
+          },
+          "capabilities": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "enum": [
+                "single_turn", "multi_turn", "parallel_tool_calls", "tool_results",
+                "reasoning", "thinking_signature", "prompt_cache_usage",
+                "structured_output", "long_context", "usage_totals",
+                "unicode_multibyte", "error_frame", "opaque_state_roundtrip"
+              ]
+            }
+          },
+          "framing": { "enum": ["none", "sse", "ndjson", "amazon_eventstream"] },
+          "stream": { "type": "boolean" },
+          "turnCount": { "type": "integer", "minimum": 1 },
+          "files": {
+            "type": "object",
+            "required": ["turns"],
+            "additionalProperties": false,
+            "properties": {
+              "turns": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["index", "request", "response"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "index": { "type": "integer", "minimum": 0 },
+                    "request": { "type": "string" },
+                    "response": { "type": "string" },
+                    "streamFrames": { "type": "string" }
+                  }
+                }
+              },
+              "expectations": { "type": "string" }
+            }
+          },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "bytes": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}

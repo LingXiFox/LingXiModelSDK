@@ -1,0 +1,59 @@
+{
+  "id": "resp_56f4a8906bf9918758b815b0274f3b4c641ddd2ffb1bdedb",
+  "object": "response",
+  "model": "gpt-6.2-sol",
+  "status": "tool-calls",
+  "output": [
+    {
+      "type": "message",
+      "id": "item_b9bce8166b587a9856c3c041",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "L"
+        }
+      ]
+    },
+    {
+      "type": "reasoning",
+      "id": "rs_0de7c99c2111b216016b0be5b5427087d294f0da2628eb3491",
+      "summary": [
+        {
+          "type": "summary_text",
+          "text": "Lorem ipsum dolor sit amet consectetur adipiscing e"
+        }
+      ],
+      "encrypted_content": "gAAAAAa3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7YpOba3TimePkclv6m43a9Wclk8C3_-C7Yp"
+    },
+    {
+      "type": "reasoning",
+      "id": "rs_0de7c99c2111b216016b0be5b5427087d294f0da2628eb3491",
+      "summary": [
+        {
+          "type": "summary_text",
+          "text": "Lorem ipsum dolor sit amet consectetur adi"
+        }
+      ],
+      "encrypted_content": "gAAAAAJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qTAD7lyl1Ybw0v6sJphz32IIJgilXDc9qT"
+    },
+    {
+      "type": "function_call",
+      "id": "fc_0de7c99c2111b216016b0be5ba14f087d293194a2ea7c96a10",
+      "call_id": "oc_call_0006",
+      "name": "skill",
+      "arguments": "{\"id\":\"Lorem ip\"}"
+    }
+  ],
+  "usage": {
+    "input_tokens": 32657,
+    "output_tokens": 21,
+    "total_tokens": 32678,
+    "output_tokens_details": {
+      "reasoning_tokens": 140
+    },
+    "input_tokens_details": {
+      "cached_tokens": 44544
+    }
+  }
+}

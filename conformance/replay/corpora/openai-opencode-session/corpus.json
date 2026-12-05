@@ -1,0 +1,84 @@
+{
+  "id": "openai-opencode-session",
+  "protocol": "openai_responses",
+  "evidenceClass": "session_replay",
+  "source": {
+    "kind": "harness_session_store",
+    "harness": "opencode",
+    "harnessVersion": "0.0.0-dev-1369",
+    "collectedAt": "2026-12-05T02:52:39Z",
+    "redaction": "text_ids_and_opaque",
+    "originPath": "$HOME/.local/share/opencode/opencode.db#ses_dda769e65ffdG0uJHkC88ptEHT"
+  },
+  "completeness": {
+    "request": "reconstructed",
+    "response": "normalized",
+    "stream": "absent",
+    "notes": "OpenCode stores normalized session records, not provider HTTP bodies. The provider-shaped payloads in response.json are rebuilt field by field from those records and are NOT original wire traffic; they exist only to drive a Native Provider. Reasoning summaries, response metadata and transport headers were never persisted and are absent. Free text is neutral filler and encrypted reasoning state is replaced by same-length placeholders."
+  },
+  "capabilities": [
+    "long_context",
+    "multi_turn",
+    "opaque_state_roundtrip",
+    "parallel_tool_calls",
+    "prompt_cache_usage",
+    "reasoning",
+    "tool_results",
+    "usage_totals"
+  ],
+  "framing": "none",
+  "stream": false,
+  "turnCount": 9,
+  "files": {
+    "turns": [
+      {
+        "index": 1,
+        "request": "turns/0001.request.json",
+        "response": "turns/0001.response.json"
+      },
+      {
+        "index": 2,
+        "request": "turns/0002.request.json",
+        "response": "turns/0002.response.json"
+      },
+      {
+        "index": 3,
+        "request": "turns/0003.request.json",
+        "response": "turns/0003.response.json"
+      },
+      {
+        "index": 4,
+        "request": "turns/0004.request.json",
+        "response": "turns/0004.response.json"
+      },
+      {
+        "index": 5,
+        "request": "turns/0005.request.json",
+        "response": "turns/0005.response.json"
+      },
+      {
+        "index": 6,
+        "request": "turns/0006.request.json",
+        "response": "turns/0006.response.json"
+      },
+      {
+        "index": 7,
+        "request": "turns/0007.request.json",
+        "response": "turns/0007.response.json"
+      },
+      {
+        "index": 8,
+        "request": "turns/0008.request.json",
+        "response": "turns/0008.response.json"
+      },
+      {
+        "index": 9,
+        "request": "turns/0009.request.json",
+        "response": "turns/0009.response.json"
+      }
+    ],
+    "expectations": "expectations.json"
+  },
+  "sha256": "e55f60d9e1ec2c64d7f88e472891d0336fdcb497a8ba65b535c646b1f51f478e",
+  "bytes": 3283654
+}

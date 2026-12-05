@@ -169,6 +169,7 @@ public final class RustCore: @unchecked Sendable {
         let required = [
             "lingxi_lmp_translate_request",
             "lingxi_lmp_normalize_response",
+            "lingxi_lmp_normalize_stream_events",
             "lingxi_native_prepare",
             "lingxi_unified_prepare",
             "lingxi_unified_embed",
@@ -304,6 +305,15 @@ public final class RustCore: @unchecked Sendable {
         let text = try call2("lingxi_lmp_normalize_response", proto, try encode(raw))
         let envelope = try requireOK(try Self.jsonObject(text), "normalize_response")
         return envelope["response"] as? [String: Any] ?? [:]
+    }
+
+    /// Normalizes a complete array of provider frames (`{event,data,id}`) into
+    /// LMP stream events. Every other binding exposes this; without it a Swift
+    /// caller could not normalize a recorded stream at all.
+    public func normalizeStreamEvents(protocol proto: String, events: [[String: Any]]) throws -> [[String: Any]] {
+        let text = try call2("lingxi_lmp_normalize_stream_events", proto, try encode(events))
+        let envelope = try requireOK(try Self.jsonObject(text), "normalize_stream_events")
+        return envelope["events"] as? [[String: Any]] ?? []
     }
 
     public func prepareNative(_ request: [String: Any]) throws -> NativeWireTarget {

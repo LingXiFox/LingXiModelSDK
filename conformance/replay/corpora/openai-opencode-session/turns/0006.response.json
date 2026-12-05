@@ -1,0 +1,48 @@
+{
+  "id": "resp_8fee6c6be5ee027d04ac1e40a181b939f6dafde21e781297",
+  "object": "response",
+  "model": "gpt-6.2-sol",
+  "status": "tool-calls",
+  "output": [
+    {
+      "type": "message",
+      "id": "item_55fb5baa86d84ad9fb96703b",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "L"
+        }
+      ]
+    },
+    {
+      "type": "reasoning",
+      "id": "rs_0de7c99c2111b216016b0be56fad3887d2b87cb0e136cc877f",
+      "summary": [
+        {
+          "type": "summary_text",
+          "text": "Lorem ipsum dolor sit amet consectetur adip"
+        }
+      ],
+      "encrypted_content": "gAAAAAuLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk-ruLHlO4O7SEBTQsjqM1tCQVzoQnTpHk"
+    },
+    {
+      "type": "function_call",
+      "id": "fc_0de7c99c2111b216016b0be572a02087d280d91987494a5fd5",
+      "call_id": "oc_call_0005",
+      "name": "compress",
+      "arguments": "{\"content\":\"Lorem ipsum dolor sit amet consectetur adipiscing elit se\\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur\\n\\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor\\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adip\"}"
+    }
+  ],
+  "usage": {
+    "input_tokens": 113866,
+    "output_tokens": 1482,
+    "total_tokens": 115348,
+    "output_tokens_details": {
+      "reasoning_tokens": 81
+    },
+    "input_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

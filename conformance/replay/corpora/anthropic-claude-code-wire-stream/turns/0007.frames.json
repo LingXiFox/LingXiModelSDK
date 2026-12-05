@@ -1,0 +1,827 @@
+[
+  {
+    "event": "message_start",
+    "data": "{\"type\":\"message_start\",\"message\":{\"id\":\"msg_011CgmBwZFu7xWAZ2ZykqRPh\",\"type\":\"message\",\"role\":\"assistant\",\"model\":\"claude-opus-5-5\",\"content\":[],\"stop_reason\":null,\"usage\":{\"input_tokens\":2,\"cache_creation_input_tokens\":7183,\"cache_read_input_tokens\":104457}}}",
+    "id": null
+  },
+  {
+    "event": "content_block_start",
+    "data": "{\"type\":\"content_block_start\",\"index\":0,\"content_block\":{\"type\":\"thinking\",\"thinking\":\"\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"Lorem ipsum\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" dolo\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"r sit amet consec\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"tet\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ur adipiscing elit sed \"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"do eius\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"mod tempor \"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"incid\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"idunt ut labore e\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"t d\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"olore magna aliqua. Lor\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"em ipsu\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"m dolor sit\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" amet\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" consectetur adip\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"isc\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ing elit sed do eiusmod\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" tempor\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" incididunt\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" ut l\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"abore et dolore m\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"agn\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"a aliqua. Lorem ipsum d\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"olor si\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"t amet cons\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ectet\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ur adipiscing eli\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"t s\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ed do eiusmod tempor in\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"cididun\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"t u\\n\\nLorem \"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ipsum\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" dolor sit amet c\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ons\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ectetur adipiscing elit\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" sed do\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" eiusmod te\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"mpor \"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"incididunt ut lab\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ore\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" et dolore magna aliqua\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\". Lorem\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" ipsum dolo\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"r sit\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" amet consectetur\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" ad\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ipiscing elit sed do ei\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"usmod t\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"empor incid\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"idunt\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" ut labore et dol\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"ore\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" magna aliqua. Lorem ip\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"sum dol\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"or sit amet\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\" cons\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"thinking_delta\",\"thinking\":\"\\n\\n\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":0,\"delta\":{\"type\":\"signature_delta\",\"signature\":\"sIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACa\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_stop",
+    "data": "{\"type\":\"content_block_stop\",\"index\":0}",
+    "id": null
+  },
+  {
+    "event": "content_block_start",
+    "data": "{\"type\":\"content_block_start\",\"index\":1,\"content_block\":{\"type\":\"tool_use\",\"id\":\"toolu_012xsaaWqdZEf6Atdo76GysZ\",\"name\":\"Bash\",\"input\":{}}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"{\\\"command\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"\\\":\\\"L\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"orem ipsum dolo\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"r sit \"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"amet consectetur adip\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"iscing el\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"it s\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"ed do eiusmod t\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"empor \"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"incididunt ut labore \"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"et dolore\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\" mag\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"na aliqua. Lore\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"m ipsu\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"m dolor sit amet cons\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"ectetur a\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"dipi\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"scing elit sed \"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"do eiu\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"smod tempor incididun\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"t ut labo\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"re e\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"t dolore magna \"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"aliqua\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\". Lorem ipsum dolor s\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"it amet c\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"onse\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"ctetur adipisci\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"ng eli\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"t sed do eiusmod temp\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"or incidi\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"dunt\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\" ut labore et d\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"olore \"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"magna aliqua. Lorem i\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"psum dolo\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"r si\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"t amet consecte\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"tur ad\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"ipiscing elit sed do \"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"eiusmod t\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"empo\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"r incididunt ut\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\" labor\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"e et dolore magna ali\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"qua. Lore\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"m ip\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"s\\\",\\\"description\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"\\\":\\\"Lor\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"em ipsum dolor sit am\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"et consec\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"tetu\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":1,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"r adipiscing \\\"}\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_stop",
+    "data": "{\"type\":\"content_block_stop\",\"index\":1}",
+    "id": null
+  },
+  {
+    "event": "content_block_start",
+    "data": "{\"type\":\"content_block_start\",\"index\":2,\"content_block\":{\"type\":\"tool_use\",\"id\":\"toolu_01WpMfTf5T5tuvQCaLsqqD5o\",\"name\":\"Bash\",\"input\":{}}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"{\\\"command\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"\\\":\\\"L\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"orem ipsum dolo\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"r sit \"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"amet consectetur adip\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"iscing el\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"it s\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"ed do eiusmod t\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"empor \"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"incididunt ut labore \"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"et dolore\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\" mag\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"na aliqua. Lore\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"m ipsu\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"m dolor sit amet cons\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"ectetur a\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"dipi\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"scing elit sed \"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"do eiu\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"smod tempor incididun\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"t ut labo\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"re e\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"t dolore magna \"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"aliqua\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\". Lorem ipsum dolor s\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"it amet c\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"onse\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"ctetur adipisci\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"ng eli\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"t sed do eiusmod temp\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"or incidi\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"dunt\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\" ut labore et d\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"olore \"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"magna aliqua. Lorem i\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"psum dolo\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"r si\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"t amet consecte\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"tur ad\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"ipisci\\\",\\\"description\\\"\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\":\\\"Lorem i\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"psum\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\" dolor sit amet\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\" conse\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_delta",
+    "data": "{\"type\":\"content_block_delta\",\"index\":2,\"delta\":{\"type\":\"input_json_delta\",\"partial_json\":\"ctetur ad\\\"}\"}}",
+    "id": null
+  },
+  {
+    "event": "content_block_stop",
+    "data": "{\"type\":\"content_block_stop\",\"index\":2}",
+    "id": null
+  },
+  {
+    "event": "message_delta",
+    "data": "{\"type\":\"message_delta\",\"delta\":{\"stop_reason\":\"tool_use\"},\"usage\":{\"output_tokens\":1044}}",
+    "id": null
+  },
+  {
+    "event": "message_stop",
+    "data": "{\"type\":\"message_stop\"}",
+    "id": null
+  }
+]

@@ -1,0 +1,64 @@
+{
+  "id": "anthropic-claude-code-wire",
+  "protocol": "anthropic_messages",
+  "evidenceClass": "wire_replay",
+  "source": {
+    "kind": "local_harness_capture",
+    "harness": "claude-code",
+    "harnessVersion": "2.1.317",
+    "collectedAt": "2026-11-06T06:18:30.878Z",
+    "redaction": "text_ids_and_opaque",
+    "originPath": "$HOME/.claude/projects/-Volumes-Development-Projects-projects-LingXiAgent-2-0/fadad24b-be41-4aaf-963e-007d6ba8bf8e.jsonl"
+  },
+  "completeness": {
+    "request": "reconstructed",
+    "response": "exact",
+    "stream": "absent",
+    "notes": "Response objects are the provider payloads Claude Code stored verbatim in its session records. HTTP headers and raw bytes were not retained, so transport framing is out of scope. The request side is reassembled from the captured message payloads, and every free-text field is neutral filler. 5 thinking signatures were replaced with same-length placeholders, so signature preservation is asserted as shape and roundtrip only, never as wire authenticity."
+  },
+  "capabilities": [
+    "long_context",
+    "multi_turn",
+    "opaque_state_roundtrip",
+    "parallel_tool_calls",
+    "prompt_cache_usage",
+    "reasoning",
+    "tool_results",
+    "usage_totals"
+  ],
+  "framing": "none",
+  "stream": false,
+  "turnCount": 5,
+  "files": {
+    "turns": [
+      {
+        "index": 1,
+        "request": "turns/0001.request.json",
+        "response": "turns/0001.response.json"
+      },
+      {
+        "index": 3,
+        "request": "turns/0003.request.json",
+        "response": "turns/0003.response.json"
+      },
+      {
+        "index": 5,
+        "request": "turns/0005.request.json",
+        "response": "turns/0005.response.json"
+      },
+      {
+        "index": 7,
+        "request": "turns/0007.request.json",
+        "response": "turns/0007.response.json"
+      },
+      {
+        "index": 9,
+        "request": "turns/0009.request.json",
+        "response": "turns/0009.response.json"
+      }
+    ],
+    "expectations": "expectations.json"
+  },
+  "sha256": "4cb31138adf7104d2a8b1742fb757efbe5e73aa9e05b1069f5fd6d473ba63968",
+  "bytes": 225689
+}

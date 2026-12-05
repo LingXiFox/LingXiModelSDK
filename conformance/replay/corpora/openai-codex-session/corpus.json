@@ -1,0 +1,63 @@
+{
+  "id": "openai-codex-session",
+  "protocol": "openai_responses",
+  "evidenceClass": "session_replay",
+  "source": {
+    "kind": "harness_session_store",
+    "harness": "codex",
+    "harnessVersion": "0.166.0-alpha.6",
+    "collectedAt": "2026-12-05T02:52:39Z",
+    "redaction": "text_ids_and_opaque",
+    "originPath": "$HOME/.codex/sessions/rollout-2026-11-13T15-20-25-01a1d3c7-6f62-7fc3-992d-9b380976e9cd.jsonl.zst"
+  },
+  "completeness": {
+    "request": "reconstructed",
+    "response": "normalized",
+    "stream": "absent",
+    "notes": "Codex rollout logs store Responses-API items, the provider response id and per-response token counts, but not the HTTP envelope. response.json is rebuilt from those items and is NOT original wire traffic; `status`, `object` metadata and transport headers were never persisted, so finishReason is left unasserted. 2 custom_tool_call items (freeform tool input) were dropped because the Responses adapter maps only function_call; that gap is documented rather than silently reshaped. Codex also records cache_write_input_tokens, which has no field in the Responses envelope, so it is not asserted."
+  },
+  "capabilities": [
+    "long_context",
+    "multi_turn",
+    "opaque_state_roundtrip",
+    "prompt_cache_usage",
+    "reasoning",
+    "tool_results",
+    "usage_totals"
+  ],
+  "framing": "none",
+  "stream": false,
+  "turnCount": 5,
+  "files": {
+    "turns": [
+      {
+        "index": 0,
+        "request": "turns/0000.request.json",
+        "response": "turns/0000.response.json"
+      },
+      {
+        "index": 1,
+        "request": "turns/0001.request.json",
+        "response": "turns/0001.response.json"
+      },
+      {
+        "index": 2,
+        "request": "turns/0002.request.json",
+        "response": "turns/0002.response.json"
+      },
+      {
+        "index": 3,
+        "request": "turns/0003.request.json",
+        "response": "turns/0003.response.json"
+      },
+      {
+        "index": 4,
+        "request": "turns/0004.request.json",
+        "response": "turns/0004.response.json"
+      }
+    ],
+    "expectations": "expectations.json"
+  },
+  "sha256": "4b8384e731e4bebd12dd39c7b3f555a3e508ef422460ab1c314454dbe6617c70",
+  "bytes": 247950
+}

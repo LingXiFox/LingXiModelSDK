@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>ReplayDump</AssemblyName>
+    <RootNamespace>LingXiModelSDK.Replay</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Dump.cs" />
+    <ProjectReference Include="../../../../sdk/csharp/LingXiModelSDK/LingXiModelSDK.csproj" />
+  </ItemGroup>
+</Project>

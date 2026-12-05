@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "corpus": "anthropic-claude-code-wire",
+  "protocol": "anthropic_messages",
+  "turns": [
+    {
+      "index": 1,
+      "request": "turns/0001.request.json",
+      "response": "turns/0001.response.json"
+    },
+    {
+      "index": 3,
+      "request": "turns/0003.request.json",
+      "response": "turns/0003.response.json"
+    },
+    {
+      "index": 5,
+      "request": "turns/0005.request.json",
+      "response": "turns/0005.response.json"
+    },
+    {
+      "index": 7,
+      "request": "turns/0007.request.json",
+      "response": "turns/0007.response.json"
+    },
+    {
+      "index": 9,
+      "request": "turns/0009.request.json",
+      "response": "turns/0009.response.json"
+    }
+  ],
+  "capabilities": [
+    "long_context",
+    "multi_turn",
+    "opaque_state_roundtrip",
+    "parallel_tool_calls",
+    "prompt_cache_usage",
+    "reasoning",
+    "tool_results",
+    "usage_totals"
+  ]
+}

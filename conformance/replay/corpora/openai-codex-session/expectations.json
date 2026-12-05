@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "1.0",
+  "corpus": "openai-codex-session",
+  "protocol": "openai_responses",
+  "turns": [
+    {
+      "index": 0,
+      "request": "turns/0000.request.json",
+      "response": "turns/0000.response.json"
+    },
+    {
+      "index": 1,
+      "request": "turns/0001.request.json",
+      "response": "turns/0001.response.json"
+    },
+    {
+      "index": 2,
+      "request": "turns/0002.request.json",
+      "response": "turns/0002.response.json"
+    },
+    {
+      "index": 3,
+      "request": "turns/0003.request.json",
+      "response": "turns/0003.response.json"
+    },
+    {
+      "index": 4,
+      "request": "turns/0004.request.json",
+      "response": "turns/0004.response.json"
+    }
+  ],
+  "capabilities": [
+    "long_context",
+    "multi_turn",
+    "opaque_state_roundtrip",
+    "prompt_cache_usage",
+    "reasoning",
+    "tool_results",
+    "usage_totals"
+  ]
+}

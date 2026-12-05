@@ -1,0 +1,93 @@
+{
+  "id": "openai-opencode-session-stream",
+  "schemaVersion": "1.0",
+  "protocol": "openai_responses",
+  "evidenceClass": "synthetic_mock",
+  "source": {
+    "kind": "spec_derived",
+    "harness": "conformance/replay/importers/make_stream_corpus.py",
+    "harnessVersion": "1",
+    "collectedAt": "2026-12-05T02:52:39Z",
+    "redaction": "text_ids_and_opaque",
+    "originPath": "conformance/replay/corpora/openai-opencode-session"
+  },
+  "completeness": {
+    "request": "reconstructed",
+    "response": "normalized",
+    "stream": "reconstructed",
+    "notes": "Streaming frames are reconstructed from the recorded non-streaming responses using the provider streaming spec; no SSE bytes were captured on the source host. Text, thinking, tool arguments and usage are the recorded values, and every turn is checked to fold back into the same message as the recorded response, but this corpus must never be cited as original wire traffic. Capabilities dropped for the stream: opaque_state_roundtrip."
+  },
+  "capabilities": [
+    "long_context",
+    "multi_turn",
+    "parallel_tool_calls",
+    "prompt_cache_usage",
+    "reasoning",
+    "tool_results",
+    "usage_totals"
+  ],
+  "framing": "sse",
+  "stream": true,
+  "turnCount": 9,
+  "files": {
+    "turns": [
+      {
+        "index": 1,
+        "request": "turns/0001.request.json",
+        "response": "turns/0001.response.json",
+        "streamFrames": "turns/0001.frames.json"
+      },
+      {
+        "index": 2,
+        "request": "turns/0002.request.json",
+        "response": "turns/0002.response.json",
+        "streamFrames": "turns/0002.frames.json"
+      },
+      {
+        "index": 3,
+        "request": "turns/0003.request.json",
+        "response": "turns/0003.response.json",
+        "streamFrames": "turns/0003.frames.json"
+      },
+      {
+        "index": 4,
+        "request": "turns/0004.request.json",
+        "response": "turns/0004.response.json",
+        "streamFrames": "turns/0004.frames.json"
+      },
+      {
+        "index": 5,
+        "request": "turns/0005.request.json",
+        "response": "turns/0005.response.json",
+        "streamFrames": "turns/0005.frames.json"
+      },
+      {
+        "index": 6,
+        "request": "turns/0006.request.json",
+        "response": "turns/0006.response.json",
+        "streamFrames": "turns/0006.frames.json"
+      },
+      {
+        "index": 7,
+        "request": "turns/0007.request.json",
+        "response": "turns/0007.response.json",
+        "streamFrames": "turns/0007.frames.json"
+      },
+      {
+        "index": 8,
+        "request": "turns/0008.request.json",
+        "response": "turns/0008.response.json",
+        "streamFrames": "turns/0008.frames.json"
+      },
+      {
+        "index": 9,
+        "request": "turns/0009.request.json",
+        "response": "turns/0009.response.json",
+        "streamFrames": "turns/0009.frames.json"
+      }
+    ],
+    "expectations": "expectations.json"
+  },
+  "sha256": "f7c7de19f8d4ad4a98c1e1704d4b01d8d93ec9d09ac3c925969c3ca7976d4fad",
+  "bytes": 3464994
+}

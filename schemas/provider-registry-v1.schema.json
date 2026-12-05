@@ -10,12 +10,14 @@
     "generatedAt": { "type": "string" },
     "summary": {
       "type": "object",
-      "required": ["totalProviders", "discovered", "compatible", "mock_tested", "live_verified", "full_support"],
+      "required": ["totalProviders", "discovered", "compatible", "mock_tested", "session_replay_verified", "replay_verified", "live_verified", "full_support"],
       "properties": {
         "totalProviders": { "type": "integer", "minimum": 0 },
         "discovered": { "type": "integer", "minimum": 0 },
         "compatible": { "type": "integer", "minimum": 0 },
         "mock_tested": { "type": "integer", "minimum": 0 },
+        "session_replay_verified": { "type": "integer", "minimum": 0 },
+        "replay_verified": { "type": "integer", "minimum": 0 },
         "live_verified": { "type": "integer", "minimum": 0 },
         "full_support": { "type": "integer", "minimum": 0 }
       }
@@ -48,9 +50,32 @@
           "modelOverrides": { "type": "object", "additionalProperties": true },
           "verificationStatus": {
             "type": "string",
-            "enum": ["discovered", "compatible", "mock_tested", "live_verified", "full_support"]
+            "enum": ["discovered", "compatible", "mock_tested", "session_replay_verified", "replay_verified", "live_verified", "full_support"]
           },
-          "verificationEvidence": { "type": "array", "items": { "type": "object" } }
+          "verificationEvidence": { "type": "array", "items": { "type": "object" } },
+          "replayEvidence": {
+            "type": "array",
+            "description": "Offline replay evidence per protocol: corpus id and content hash, evidence class, completeness, capabilities, collection time and the suites that replayed it.",
+            "items": {
+              "type": "object",
+              "required": ["protocol", "level", "corpus", "corpusSha256", "evidenceClass", "completeness", "capabilities", "collectedAt", "source", "suites", "verifiedAt"],
+              "properties": {
+                "protocol": { "type": "string" },
+                "level": { "type": "string", "enum": ["session_replay_verified", "replay_verified"] },
+                "corpus": { "type": "string" },
+                "corpusSha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                "evidenceClass": { "type": "string", "enum": ["wire_replay", "session_replay", "synthetic_mock"] },
+                "completeness": { "type": "object" },
+                "capabilities": { "type": "array", "items": { "type": "string" } },
+                "collectedAt": { "type": "string" },
+                "source": { "type": "string" },
+                "turns": { "type": "integer", "minimum": 0 },
+                "suites": { "type": "array", "items": { "type": "string" } },
+                "verifiedAt": { "type": "string" },
+                "notes": { "type": "string" }
+              }
+            }
+          }
         }
       }
     }

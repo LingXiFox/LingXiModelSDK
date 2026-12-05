@@ -1,0 +1,267 @@
+[
+  {
+    "event": "response.created",
+    "data": "{\"type\":\"response.created\",\"response\":{\"id\":\"resp_f2972a3f072e9e0c47ad4ccecabdf2589de02913e44ca951\"}}",
+    "id": null
+  },
+  {
+    "event": "response.reasoning_summary_text.delta",
+    "data": "{\"type\":\"response.reasoning_summary_text.delta\",\"output_index\":0,\"delta\":\"Lorem ipsum\"}",
+    "id": null
+  },
+  {
+    "event": "response.reasoning_summary_text.delta",
+    "data": "{\"type\":\"response.reasoning_summary_text.delta\",\"output_index\":0,\"delta\":\" dolo\"}",
+    "id": null
+  },
+  {
+    "event": "response.reasoning_summary_text.delta",
+    "data": "{\"type\":\"response.reasoning_summary_text.delta\",\"output_index\":0,\"delta\":\"r sit amet consec\"}",
+    "id": null
+  },
+  {
+    "event": "response.reasoning_summary_text.delta",
+    "data": "{\"type\":\"response.reasoning_summary_text.delta\",\"output_index\":0,\"delta\":\"te\"}",
+    "id": null
+  },
+  {
+    "event": "response.output_item.added",
+    "data": "{\"type\":\"response.output_item.added\",\"output_index\":1,\"item\":{\"type\":\"function_call\",\"id\":\"fc_0de7c99c2111b216016b0be4e42f7887d28999de06d3f06787\",\"call_id\":\"oc_call_0001\",\"name\":\"execute\",\"arguments\":\"\"}}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"{\\\"code\\\":\\\"\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"Lore\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"m ipsum dolor s\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"it \\\\nL\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"orem ipsum dolor sit \"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"amet cons\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"ecte\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"tur adipiscing \"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"elit s\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"e\\\\nLorem ipsum dolor \"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"sit amet \"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"cons\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"ectetur adipisc\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"ing el\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"it sed\\\\nLorem ipsum d\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"olor sit \"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"amet\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\" consectetur ad\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"ipisci\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"ng elit sed do eiusmo\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"d \\\\nLorem\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\" ips\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"um dolor sit am\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"et con\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"sectetur adipiscing e\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"lit sed d\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"o ei\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"usmod tempor in\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"cididu\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"nt ut labo\\\\nLorem ips\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"um dolor \"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"sit \"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"amet consectetu\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"r adip\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"iscing elit sed do ei\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"usmod tem\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"po\\\\n\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"Lor\\\\nLorem ipsu\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"m dolo\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"r sit amet consectetu\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"r adipisc\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"ing \"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"elit sed do eiu\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"smod t\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"empor incididunt ut l\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":1,\"delta\":\"ab\\\"}\"}",
+    "id": null
+  },
+  {
+    "event": "response.completed",
+    "data": "{\"type\":\"response.completed\",\"response\":{\"id\":\"resp_f2972a3f072e9e0c47ad4ccecabdf2589de02913e44ca951\",\"status\":\"tool-calls\",\"usage\":{\"input_tokens\":1909,\"output_tokens\":183,\"total_tokens\":2092,\"output_tokens_details\":{\"reasoning_tokens\":123},\"input_tokens_details\":{\"cached_tokens\":87040}}}}",
+    "id": null
+  }
+]

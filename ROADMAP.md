@@ -130,3 +130,47 @@ The first push of the phase exposed three workflow defects rather than SDK defec
 - Browser execution beyond Chrome: Safari and Firefox are untested for the TypeScript Catalog, Native and Unified entry points.
 - Target-host performance and deployment acceptance, plus RSS and descriptor behaviour on a Linux host (the soak ran on macOS arm64).
 - Explicit approval for production cutover, public package publication and formal Git tags or Releases.
+---
+
+## Phase 9: Real-world Session Replay & Release Qualification — Implemented
+
+Offline replay of real agent-harness traffic is now the primary protocol acceptance mechanism. Credentialed live verification remains an optional supplement; nothing in this phase needs an API key, network access or quota. Details and gaps are in [docs/replay-qualification.md](docs/replay-qualification.md).
+
+### Corpora and evidence classes
+
+Six corpora, 38 turns, under `conformance/replay/corpora/`, indexed by `conformance/replay/index.json` with evidence class, provenance, completeness, capabilities, content hash and byte count.
+
+| Corpus | Protocol | Class | Source |
+| --- | --- | --- | --- |
+| `anthropic-claude-code-wire` | `anthropic_messages` | `wire_replay` | Claude Code 2.1.317 session capture |
+| `openai-codex-session` | `openai_responses` | `session_replay` | Codex 0.166.0-alpha.6 rollout log |
+| `openai-opencode-session` | `openai_responses` | `session_replay` | OpenCode session store |
+| three `-stream` variants | both protocols | `synthetic_mock` | spec-derived frames over the recorded responses |
+
+`wire_replay` (real provider response objects), `session_replay` (harness-normalized records) and `synthetic_mock` (spec-derived) are kept strictly separate, and `conformance/replay/validate.py` refuses combinations that would overstate the evidence. A session record is never re-serialized into provider JSON and presented as wire traffic.
+
+### Independent expectations
+
+`conformance/replay/importers/reference.py` models LMP translation, normalization and stream reassembly from `specs/lmp-v1.md`, sharing no code with the implementation under test. Every importer cross-checks its rebuilt payload against it and aborts on disagreement. That caught three real defects during construction: a dropped reasoning summary, a cache-write counter reported as `0` where the provider reported nothing, and an orphan tool result left behind by a dropped tool call. Validating the reference stream model against the existing `conformance/agent/expectations.json` caught two more.
+
+### Framework and language coverage
+
+`conformance/replay/server/replay_server.py` serves a corpus over loopback with non-streaming JSON, SSE, NDJSON and Amazon Event Stream framing, multi-turn request matching, and deterministic fault injection (fixed or seeded chunking, delay, abrupt disconnect, mid-character truncation).
+
+All ten SDKs replay the same corpus: `core/tests/replay.rs` (including the HTTP replay server), `sdk/go/unified/replay_test.go`, `sdk/typescript/tests/replay.test.ts`, `sdk/python/tests/test_replay.py`, and the seven FFI bindings through one shared driver at `conformance/replay/bindings/run.py`. Adding `normalizeStreamEvents` to the Swift binding was required: `RustCore` had no stream-normalization entry point at all.
+
+### Evidence tiers
+
+`session_replay_verified` and `replay_verified` were added between `mock_tested` and `live_verified`, tracked per protocol. `anthropic`/`anthropic_messages` is `replay_verified`; `openai`/`openai_responses` is `session_replay_verified` while `openai_chat_completions` stays `mock_tested`. No other provider was promoted — including every other OpenAI-compatible provider. The generator fails if a provider's status is not its highest protocol tier, if a corpus hash does not match the index, or if a tier is claimed without the matching evidence class.
+
+### Privacy
+
+Importers strip credentials, authorization headers, cookies, account identifiers, file paths and free text; free text becomes same-length neutral filler, opaque signatures become length-preserving placeholders, and cross-turn identifiers go through one stable mapping table. Raw harness directories are git-ignored; only redacted corpora are committed. Signature handling is therefore asserted as shape and roundtrip only.
+
+### What this phase did not do
+
+- No harness on the source host retained HTTP headers or raw SSE bytes, so transport framing is exercised against spec-derived frames and is never claimed as captured traffic.
+- Gemini, Vertex, Bedrock, Azure, Ollama and Cohere have no real corpus; the Antigravity CLI stores raw protobuf step payloads that could not be decoded into Gemini wire records. They stay at `mock_tested`.
+- Codex `custom_tool_call` items are a documented coverage gap, and cache-write counters are unasserted because the Responses envelope has no field for them.
+- Browser execution was re-checked in Chrome only (16 checks). Firefox is not installed on this host and Safari cannot be driven headlessly, so both remain unverified.
+- Linux execution is covered by CI, not by this macOS host.

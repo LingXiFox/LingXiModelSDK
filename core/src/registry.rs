@@ -56,6 +56,10 @@ pub enum VerificationStatus {
     Discovered,
     Compatible,
     MockTested,
+    /// Harness-normalized session records replayed offline.
+    SessionReplayVerified,
+    /// Real provider response payloads replayed offline.
+    ReplayVerified,
     LiveVerified,
     FullSupport,
 }

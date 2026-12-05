@@ -1,0 +1,161 @@
+{
+  "request": {
+    "model": "claude-opus-5-5",
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "text",
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et d"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor inc\n\n",
+            "signature": "OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9"
+          },
+          {
+            "type": "tool_use",
+            "id": "cc_call_0000",
+            "name": "mcp__ccd_turn__update_plan",
+            "input": {
+              "items": [
+                {
+                  "content": "Lorem ipsum d",
+                  "status": "Lorem ipsum"
+                },
+                {
+                  "content": "Lorem ipsu",
+                  "status": "Lorem i"
+                },
+                {
+                  "content": "Lorem ipsum do",
+                  "status": "Lorem i"
+                },
+                {
+                  "content": "Lorem ipsu",
+                  "status": "Lorem i"
+                },
+                {
+                  "content": "Lorem ips",
+                  "status": "Lorem i"
+                }
+              ],
+              "scope": "Lorem ipsu"
+            }
+          },
+          {
+            "type": "tool_use",
+            "id": "cc_call_0001",
+            "name": "Bash",
+            "input": {
+              "command": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum",
+              "description": "Lorem ipsum dolor sit amet consectetur"
+            }
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "cc_call_0000",
+            "content": "Lorem ipsum dolor sit"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "cc_call_0001",
+            "content": "Lorem ipsum\nLorem ipsum dolor\nLorem ipsum dolor sit amet conse\nLorem ipsum dolor sit amet co\nLorem ipsum dolor sit amet consec\nLorem ipsum dolor sit amet consec\nLorem ipsum dolor sit amet consectetur adipiscing el\nLorem ipsum dolor sit am\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmo\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor in\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor in\nLorem ipsum dolor sit amet consectetur adip\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eius\nLorem ipsum dolor sit amet consectetur adipiscing elit sed d\nLorem ipsum dolor sit amet consectetur adipiscing elit sed d\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do ei\nLorem ipsum dolor sit amet consectetur adipiscing elit se\nLorem ipsum dolor sit amet consectetur adipiscing elit sed d\nLorem ips"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "thinking",
+            "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do \n\n",
+            "signature": "5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS"
+          },
+          {
+            "type": "tool_use",
+            "id": "cc_call_0002",
+            "name": "mcp__ccd_turn__update_plan",
+            "input": {
+              "advance": true
+            }
+          },
+          {
+            "type": "tool_use",
+            "id": "cc_call_0003",
+            "name": "Bash",
+            "input": {
+              "command": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore ma",
+              "description": "Lorem ipsum dolor sit amet consectetur adipiscing ",
+              "timeout": 180000
+            }
+          }
+        ]
+      },
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "tool_result",
+            "tool_use_id": "cc_call_0002",
+            "content": "Lorem ipsum dolor sit amet consectetur ad"
+          },
+          {
+            "type": "tool_result",
+            "tool_use_id": "cc_call_0003",
+            "content": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididun\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididun\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut lab\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididun\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut l\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut l\nLorem ipsum dolor sit amet consectet\nL\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do e\nLor\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut la\nLorem ipsum dolor sit amet consectetur adipisc\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut la\nLorem ipsum dolor sit amet consectetur adipisc\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore\nLorem ipsum dolor sit amet consectetur adipisc\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut la\nLorem ipsum dolor sit amet consectetur adipisc\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labor\nLorem ipsum dolor sit amet consectetur adipisc\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut lab\nLorem ipsum dolor sit amet consectetur adipisc\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labor\nLorem ipsum dolor sit amet consectetur adipisc\nLorem ipsum d\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt\nLorem ipsum dolor sit amet consecte\nLorem ipsum dolor sit amet consec\nLorem ipsum dolor sit amet consectetur adipis\nLorem ipsum dolor sit amet consectetur adipiscing elit s\nLorem ipsum dolor sit amet consectetu"
+          }
+        ]
+      }
+    ]
+  },
+  "response": {
+    "id": "msg_011CgmBv66jXTGNUc9okYSJj",
+    "model": "claude-opus-5-5",
+    "content": [
+      {
+        "type": "thinking",
+        "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et do\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet c\n\n",
+        "signature": "IFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_"
+      },
+      {
+        "type": "tool_call",
+        "id": "toolu_01SmSmvzK4bXFywznSifAbAQ",
+        "name": "Bash",
+        "arguments": {
+          "command": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectet",
+          "description": "Lorem ipsum dolor sit amet consectetur adipisci"
+        }
+      },
+      {
+        "type": "tool_call",
+        "id": "toolu_01HMtsKZn7Ks7RRhu5mauvaK",
+        "name": "Bash",
+        "arguments": {
+          "command": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut l",
+          "description": "Lorem ipsum dolor sit amet consectetur adipis"
+        }
+      }
+    ],
+    "finishReason": "tool_use",
+    "usage": {
+      "inputTokens": 2,
+      "outputTokens": 932,
+      "totalTokens": 934,
+      "reasoningTokens": null,
+      "cacheReadTokens": 99070,
+      "cacheWriteTokens": 5387
+    }
+  }
+}

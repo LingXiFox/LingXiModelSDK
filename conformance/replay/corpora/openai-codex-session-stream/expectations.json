@@ -1,0 +1,157 @@
+{
+  "schemaVersion": "1.0",
+  "corpus": "openai-codex-session-stream",
+  "protocol": "openai_responses",
+  "turns": [
+    {
+      "index": 0,
+      "request": "turns/0000.request.json",
+      "response": "turns/0000.response.json",
+      "streamFrames": "turns/0000.frames.json",
+      "expectedStream": {
+        "id": "resp_0d14ab602e61b3c4016af6ba3e077887d2bd97f88056d2e5a2",
+        "text": "Lorem ipsum dolor sit amet consectetur ",
+        "thinking": "",
+        "toolCalls": [],
+        "signatures": [],
+        "finishReason": null,
+        "usage": {
+          "inputTokens": 36129,
+          "outputTokens": 148,
+          "totalTokens": 36277,
+          "reasoningTokens": 0,
+          "cacheReadTokens": 0,
+          "cacheWriteTokens": null
+        }
+      }
+    },
+    {
+      "index": 1,
+      "request": "turns/0001.request.json",
+      "response": "turns/0001.response.json",
+      "streamFrames": "turns/0001.frames.json",
+      "expectedStream": {
+        "id": "resp_0d14ab602e61b3c4016af6ba43560c87d28406fdbe8c0f66d8",
+        "text": "",
+        "thinking": "",
+        "toolCalls": [
+          {
+            "index": 0,
+            "id": "cx_call_0000",
+            "name": "js",
+            "arguments": {
+              "code": "Lorem ipsum dolor si",
+              "title": "Lorem ips"
+            }
+          }
+        ],
+        "signatures": [],
+        "finishReason": null,
+        "usage": {
+          "inputTokens": 40657,
+          "outputTokens": 36,
+          "totalTokens": 40693,
+          "reasoningTokens": 0,
+          "cacheReadTokens": 35968,
+          "cacheWriteTokens": null
+        }
+      }
+    },
+    {
+      "index": 2,
+      "request": "turns/0002.request.json",
+      "response": "turns/0002.response.json",
+      "streamFrames": "turns/0002.frames.json",
+      "expectedStream": {
+        "id": "resp_0d14ab602e61b3c4016af6ba4a7adc87d2993cd98eef46a4a6",
+        "text": "",
+        "thinking": "",
+        "toolCalls": [
+          {
+            "index": 0,
+            "id": "cx_call_0001",
+            "name": "js",
+            "arguments": {
+              "code": "Lorem ipsum dolor sit amet consectetur adipiscing ",
+              "title": "Lorem ips"
+            }
+          }
+        ],
+        "signatures": [],
+        "finishReason": null,
+        "usage": {
+          "inputTokens": 47674,
+          "outputTokens": 46,
+          "totalTokens": 47720,
+          "reasoningTokens": 0,
+          "cacheReadTokens": 40576,
+          "cacheWriteTokens": null
+        }
+      }
+    },
+    {
+      "index": 3,
+      "request": "turns/0003.request.json",
+      "response": "turns/0003.response.json",
+      "streamFrames": "turns/0003.frames.json",
+      "expectedStream": {
+        "id": "resp_0d14ab602e61b3c4016af6ba52d13087d28e701d17015df2af",
+        "text": "",
+        "thinking": "",
+        "toolCalls": [
+          {
+            "index": 0,
+            "id": "cx_call_0002",
+            "name": "js",
+            "arguments": {
+              "code": "Lorem ipsum dolor sit ame",
+              "title": "Lorem ipsu"
+            }
+          }
+        ],
+        "signatures": [],
+        "finishReason": null,
+        "usage": {
+          "inputTokens": 50668,
+          "outputTokens": 37,
+          "totalTokens": 50705,
+          "reasoningTokens": 0,
+          "cacheReadTokens": 47744,
+          "cacheWriteTokens": null
+        }
+      }
+    },
+    {
+      "index": 4,
+      "request": "turns/0004.request.json",
+      "response": "turns/0004.response.json",
+      "streamFrames": "turns/0004.frames.json",
+      "expectedStream": {
+        "id": "resp_0d14ab602e61b3c4016af6ba5b343c87d289b38f82e3911edd",
+        "text": "",
+        "thinking": "",
+        "toolCalls": [
+          {
+            "index": 1,
+            "id": "cx_call_0003",
+            "name": "js",
+            "arguments": {
+              "code": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore m",
+              "title": "Lorem ipsum"
+            }
+          }
+        ],
+        "signatures": [],
+        "finishReason": null,
+        "usage": {
+          "inputTokens": 54964,
+          "outputTokens": 172,
+          "totalTokens": 55136,
+          "reasoningTokens": 101,
+          "cacheReadTokens": 50560,
+          "cacheWriteTokens": null
+        }
+      }
+    }
+  ]
+}

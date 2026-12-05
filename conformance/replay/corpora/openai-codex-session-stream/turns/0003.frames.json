@@ -1,0 +1,47 @@
+[
+  {
+    "event": "response.created",
+    "data": "{\"type\":\"response.created\",\"response\":{\"id\":\"resp_0d14ab602e61b3c4016af6ba52d13087d28e701d17015df2af\"}}",
+    "id": null
+  },
+  {
+    "event": "response.output_item.added",
+    "data": "{\"type\":\"response.output_item.added\",\"output_index\":0,\"item\":{\"type\":\"function_call\",\"id\":\"fc_0d14ab602e61b3c4016af6ba53d1a087d280ed1b7067f4ac15\",\"call_id\":\"cx_call_0002\",\"name\":\"js\",\"arguments\":\"\"}}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":0,\"delta\":\"{\\\"code\\\":\\\"\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":0,\"delta\":\"Lore\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":0,\"delta\":\"m ipsum dolor s\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":0,\"delta\":\"it ame\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":0,\"delta\":\"\\\",\\\"title\\\":\\\"Lorem ipsu\"}",
+    "id": null
+  },
+  {
+    "event": "response.function_call_arguments.delta",
+    "data": "{\"type\":\"response.function_call_arguments.delta\",\"output_index\":0,\"delta\":\"\\\"}\"}",
+    "id": null
+  },
+  {
+    "event": "response.completed",
+    "data": "{\"type\":\"response.completed\",\"response\":{\"id\":\"resp_0d14ab602e61b3c4016af6ba52d13087d28e701d17015df2af\",\"status\":null,\"usage\":{\"input_tokens\":50668,\"output_tokens\":37,\"total_tokens\":50705,\"output_tokens_details\":{\"reasoning_tokens\":0},\"input_tokens_details\":{\"cached_tokens\":47744}}}}",
+    "id": null
+  }
+]

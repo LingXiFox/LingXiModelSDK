@@ -17,7 +17,7 @@
     "protocols": [
       "anthropic_messages"
     ],
-    "status": "mock_tested"
+    "status": "replay_verified"
   },
   "azure": {
     "endpoints": [],
@@ -125,7 +125,7 @@
       "openai_responses",
       "openai_chat_completions"
     ],
-    "status": "mock_tested"
+    "status": "session_replay_verified"
   },
   "openrouter": {
     "endpoints": [

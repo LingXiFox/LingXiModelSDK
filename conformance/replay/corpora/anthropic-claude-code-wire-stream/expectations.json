@@ -1,0 +1,257 @@
+{
+  "schemaVersion": "1.0",
+  "corpus": "anthropic-claude-code-wire-stream",
+  "protocol": "anthropic_messages",
+  "turns": [
+    {
+      "index": 1,
+      "request": "turns/0001.request.json",
+      "response": "turns/0001.response.json",
+      "streamFrames": "turns/0001.frames.json",
+      "expectedStream": {
+        "id": "msg_011CgmBsLDU9dkLJ3JoGWD82",
+        "text": "",
+        "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor inc\n\n",
+        "toolCalls": [
+          {
+            "index": 1,
+            "id": "toolu_015hfrr1bHQjCXg2Zpi2whiN",
+            "name": "mcp__ccd_turn__update_plan",
+            "arguments": {
+              "items": [
+                {
+                  "content": "Lorem ipsum d",
+                  "status": "Lorem ipsum"
+                },
+                {
+                  "content": "Lorem ipsu",
+                  "status": "Lorem i"
+                },
+                {
+                  "content": "Lorem ipsum do",
+                  "status": "Lorem i"
+                },
+                {
+                  "content": "Lorem ipsu",
+                  "status": "Lorem i"
+                },
+                {
+                  "content": "Lorem ips",
+                  "status": "Lorem i"
+                }
+              ],
+              "scope": "Lorem ipsu"
+            }
+          },
+          {
+            "index": 2,
+            "id": "toolu_01Dvj95egZwnEcvJhu2wdcb1",
+            "name": "Bash",
+            "arguments": {
+              "command": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum",
+              "description": "Lorem ipsum dolor sit amet consectetur"
+            }
+          }
+        ],
+        "signatures": [
+          [
+            "thinking",
+            "OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9"
+          ]
+        ],
+        "finishReason": "tool_use",
+        "usage": {
+          "inputTokens": 2,
+          "outputTokens": 412,
+          "totalTokens": 414,
+          "reasoningTokens": null,
+          "cacheReadTokens": 45010,
+          "cacheWriteTokens": 44088
+        }
+      }
+    },
+    {
+      "index": 3,
+      "request": "turns/0003.request.json",
+      "response": "turns/0003.response.json",
+      "streamFrames": "turns/0003.frames.json",
+      "expectedStream": {
+        "id": "msg_011CgmBsk4RJ9xDr4SueTgo8",
+        "text": "",
+        "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do \n\n",
+        "toolCalls": [
+          {
+            "index": 1,
+            "id": "toolu_01VaaLTgXR9wzxg9N82gPWCV",
+            "name": "mcp__ccd_turn__update_plan",
+            "arguments": {
+              "advance": true
+            }
+          },
+          {
+            "index": 2,
+            "id": "toolu_0195wgsebQ55uEuhLdUgBbFh",
+            "name": "Bash",
+            "arguments": {
+              "command": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore ma",
+              "description": "Lorem ipsum dolor sit amet consectetur adipiscing ",
+              "timeout": 180000
+            }
+          }
+        ],
+        "signatures": [
+          [
+            "thinking",
+            "5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS"
+          ]
+        ],
+        "finishReason": "tool_use",
+        "usage": {
+          "inputTokens": 2,
+          "outputTokens": 375,
+          "totalTokens": 377,
+          "reasoningTokens": null,
+          "cacheReadTokens": 89098,
+          "cacheWriteTokens": 9972
+        }
+      }
+    },
+    {
+      "index": 5,
+      "request": "turns/0005.request.json",
+      "response": "turns/0005.response.json",
+      "streamFrames": "turns/0005.frames.json",
+      "expectedStream": {
+        "id": "msg_011CgmBv66jXTGNUc9okYSJj",
+        "text": "",
+        "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et do\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet c\n\n",
+        "toolCalls": [
+          {
+            "index": 1,
+            "id": "toolu_01SmSmvzK4bXFywznSifAbAQ",
+            "name": "Bash",
+            "arguments": {
+              "command": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectet",
+              "description": "Lorem ipsum dolor sit amet consectetur adipisci"
+            }
+          },
+          {
+            "index": 2,
+            "id": "toolu_01HMtsKZn7Ks7RRhu5mauvaK",
+            "name": "Bash",
+            "arguments": {
+              "command": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut l",
+              "description": "Lorem ipsum dolor sit amet consectetur adipis"
+            }
+          }
+        ],
+        "signatures": [
+          [
+            "thinking",
+            "IFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_"
+          ]
+        ],
+        "finishReason": "tool_use",
+        "usage": {
+          "inputTokens": 2,
+          "outputTokens": 932,
+          "totalTokens": 934,
+          "reasoningTokens": null,
+          "cacheReadTokens": 99070,
+          "cacheWriteTokens": 5387
+        }
+      }
+    },
+    {
+      "index": 7,
+      "request": "turns/0007.request.json",
+      "response": "turns/0007.response.json",
+      "streamFrames": "turns/0007.frames.json",
+      "expectedStream": {
+        "id": "msg_011CgmBwZFu7xWAZ2ZykqRPh",
+        "text": "",
+        "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt u\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet cons\n\n",
+        "toolCalls": [
+          {
+            "index": 1,
+            "id": "toolu_012xsaaWqdZEf6Atdo76GysZ",
+            "name": "Bash",
+            "arguments": {
+              "command": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ips",
+              "description": "Lorem ipsum dolor sit amet consectetur adipiscing "
+            }
+          },
+          {
+            "index": 2,
+            "id": "toolu_01WpMfTf5T5tuvQCaLsqqD5o",
+            "name": "Bash",
+            "arguments": {
+              "command": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipisci",
+              "description": "Lorem ipsum dolor sit amet consectetur ad"
+            }
+          }
+        ],
+        "signatures": [
+          [
+            "thinking",
+            "sIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACa"
+          ]
+        ],
+        "finishReason": "tool_use",
+        "usage": {
+          "inputTokens": 2,
+          "outputTokens": 1044,
+          "totalTokens": 1046,
+          "reasoningTokens": null,
+          "cacheReadTokens": 104457,
+          "cacheWriteTokens": 7183
+        }
+      }
+    },
+    {
+      "index": 9,
+      "request": "turns/0009.request.json",
+      "response": "turns/0009.response.json",
+      "streamFrames": "turns/0009.frames.json",
+      "expectedStream": {
+        "id": "msg_011CgmByqu4wTwUEHVMmxT4P",
+        "text": "",
+        "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lor\n\n",
+        "toolCalls": [
+          {
+            "index": 1,
+            "id": "toolu_01FDR57tDB4jCtc6ZqAoj5Gq",
+            "name": "mcp__ccd_turn__update_plan",
+            "arguments": {
+              "advance": true
+            }
+          },
+          {
+            "index": 2,
+            "id": "toolu_016rZq6g2oZkhs6Qu621pXmf",
+            "name": "Bash",
+            "arguments": {
+              "command": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor ",
+              "description": "Lorem ipsum dolor sit amet consectetur adipiscing e"
+            }
+          }
+        ],
+        "signatures": [
+          [
+            "thinking",
+            "YOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_W"
+          ]
+        ],
+        "finishReason": "tool_use",
+        "usage": {
+          "inputTokens": 2,
+          "outputTokens": 899,
+          "totalTokens": 901,
+          "reasoningTokens": null,
+          "cacheReadTokens": 111640,
+          "cacheWriteTokens": 10784
+        }
+      }
+    }
+  ]
+}

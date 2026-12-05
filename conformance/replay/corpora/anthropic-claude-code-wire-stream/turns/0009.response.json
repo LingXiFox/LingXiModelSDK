@@ -1,0 +1,40 @@
+{
+  "id": "msg_011CgmByqu4wTwUEHVMmxT4P",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lor\n\n",
+      "signature": "YOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_WHbM1JSGyjciRYOBlqIgpE_QXMfvBsb_W"
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01FDR57tDB4jCtc6ZqAoj5Gq",
+      "name": "mcp__ccd_turn__update_plan",
+      "input": {
+        "advance": true
+      }
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_016rZq6g2oZkhs6Qu621pXmf",
+      "name": "Bash",
+      "input": {
+        "command": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor ",
+        "description": "Lorem ipsum dolor sit amet consectetur adipiscing e"
+      }
+    }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+    "output_tokens": 899,
+    "input_tokens": 2,
+    "cache_read_input_tokens": 111640,
+    "cache_creation_input_tokens": 10784,
+    "output_tokens_details": {
+      "thinking_tokens": 378
+    }
+  }
+}

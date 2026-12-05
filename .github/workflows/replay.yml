@@ -1,0 +1,168 @@
+name: Real-world Replay Conformance
+
+on:
+  push:
+    branches: [rewrite/2.0, main]
+    paths:
+      - 'conformance/replay/**'
+      - 'core/**'
+      - 'sdk/**'
+      - 'registry/**'
+      - 'schemas/provider-registry-v1.schema.json'
+      - 'conformance/evidence/support-matrix.json'
+      - 'scripts/generate-support-report.py'
+      - '.github/workflows/replay.yml'
+  pull_request:
+    branches: [rewrite/2.0, main]
+    paths:
+      - 'conformance/replay/**'
+      - 'core/**'
+      - 'sdk/**'
+      - 'registry/**'
+      - 'schemas/provider-registry-v1.schema.json'
+      - 'conformance/evidence/support-matrix.json'
+      - 'scripts/generate-support-report.py'
+      - '.github/workflows/replay.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  corpus-and-native:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: sdk/go/go.mod
+          cache: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+      - name: Corpus integrity (independent reference, hashes, evidence classes)
+        run: python3 conformance/replay/validate.py
+      - name: Registry evidence tiers agree with the corpus index
+        run: |
+          python3 scripts/generate-support-report.py --check
+          PYTHONPATH=registry/scripts python3 -m unittest discover -s registry/scripts
+      - name: Build the shared Rust core
+        run: cargo build --locked --manifest-path core/Cargo.toml
+      - name: Rust replay suite (translation, normalization, streams, replay server, faults)
+        run: cd core && cargo test --locked --test replay
+      - name: Go replay suite
+        run: cd sdk/go && go test -race -run Replay ./unified
+      - name: TypeScript replay suite
+        run: cd sdk/typescript && node --test tests/replay.test.ts
+      - name: Python replay suite
+        env:
+          LINGXI_REQUIRE_FFI: "1"
+        run: LINGXI_REQUIRE_FFI=1 PYTHONPATH=sdk/python/src python3 -m unittest discover -s sdk/python/tests -p 'test_replay.py'
+      - name: Python binding through the shared driver
+        env:
+          LINGXI_CORE_LIB: ${{ github.workspace }}/core/target/debug/liblingxi_core.so
+        run: python3 conformance/replay/bindings/run.py --lang python -- python3 conformance/replay/bindings/dump_python.py
+      - name: C++ binding through the shared driver
+        env:
+          LINGXI_CORE_LIB: ${{ github.workspace }}/core/target/debug/liblingxi_core.so
+        run: |
+          clang++ -std=c++20 -pthread -I sdk/cpp/include -I core/include \
+            conformance/replay/bindings/dump.cpp \
+            -Lcore/target/debug -Wl,-rpath,"$PWD/core/target/debug" \
+            -llingxi_core -o /tmp/replay_dump_cpp
+          python3 conformance/replay/bindings/run.py --lang cpp -- /tmp/replay_dump_cpp
+          rm -f /tmp/replay_dump_cpp
+
+  bindings-java-kotlin:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: "22"
+      - name: Build the shared Rust core
+        run: cargo build --locked --manifest-path core/Cargo.toml
+      - name: Java binding through the shared driver
+        env:
+          LINGXI_CORE_LIB: ${{ github.workspace }}/core/target/debug/liblingxi_core.so
+        run: |
+          mkdir -p /tmp/replay-java
+          javac --release 22 -d /tmp/replay-java sdk/java/src/main/java/cn/lingxifox/modelsdk/*.java conformance/replay/bindings/Dump.java
+          python3 conformance/replay/bindings/run.py --lang java -- java --enable-native-access=ALL-UNNAMED -cp /tmp/replay-java Dump
+      - name: Kotlin binding through the shared driver
+        env:
+          LINGXI_CORE_LIB: ${{ github.workspace }}/core/target/debug/liblingxi_core.so
+        run: |
+          curl -fsSL https://github.com/JetBrains/kotlin/releases/download/v2.1.0/kotlin-compiler-2.1.0.zip -o /tmp/kotlin.zip
+          echo 'b6698d5728ad8f9edcdd01617d638073191d8a03139cc538a391b4e3759ad297  /tmp/kotlin.zip' | sha256sum -c -
+          unzip -q /tmp/kotlin.zip -d /tmp/kotlin-sdk
+          export PATH="/tmp/kotlin-sdk/kotlinc/bin:$PATH"
+          cd sdk/kotlin
+          kotlinc -jvm-target 22 src/cn/lingxifox/modelsdk/*.kt ../../conformance/replay/bindings/Dump.kt -include-runtime -d /tmp/replay-kotlin.jar
+          cd ../..
+          python3 conformance/replay/bindings/run.py --lang kotlin -- java --enable-native-access=ALL-UNNAMED -jar /tmp/replay-kotlin.jar
+
+  bindings-csharp:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build the shared Rust core
+        run: cargo build --locked --manifest-path core/Cargo.toml
+      - name: C# binding through the shared driver
+        env:
+          LINGXI_CORE_LIB: ${{ github.workspace }}/core/target/debug/liblingxi_core.so
+        run: |
+          cd conformance/replay/bindings/csharp && dotnet build -c Release
+          cd ../../../..
+          python3 conformance/replay/bindings/run.py --lang csharp -- dotnet conformance/replay/bindings/csharp/bin/Release/net8.0/ReplayDump.dll
+
+  bindings-dart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
+        with:
+          sdk: stable
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+      - name: Build the shared Rust core
+        run: cargo build --locked --manifest-path core/Cargo.toml
+      - name: Dart binding through the shared driver
+        env:
+          LINGXI_CORE_LIB: ${{ github.workspace }}/core/target/debug/liblingxi_core.so
+        run: |
+          cd sdk/dart && dart pub get
+          cd ../..
+          python3 conformance/replay/bindings/run.py --lang dart -- dart run --packages=sdk/dart/.dart_tool/package_config.json conformance/replay/bindings/dump.dart
+
+  bindings-swift:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+      - name: Build the shared Rust core
+        run: cargo build --locked --manifest-path core/Cargo.toml
+      - name: Swift binding through the shared driver
+        env:
+          LINGXI_CORE_LIB: ${{ github.workspace }}/core/target/debug/liblingxi_core.dylib
+        run: |
+          mkdir -p /tmp/replay-swift
+          cp conformance/replay/bindings/Dump.swift /tmp/replay-swift/main.swift
+          swiftc -o /tmp/replay-swift/dump /tmp/replay-swift/main.swift Sources/LingXiNativeProvider/RustCore.swift
+          python3 conformance/replay/bindings/run.py --lang swift -- /tmp/replay-swift/dump

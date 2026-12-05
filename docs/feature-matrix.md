@@ -19,7 +19,11 @@ Every package builds and installs as a distributable artifact: npm tarball, Pyth
 
 ## Protocol coverage
 
-Status is based on repository mock tests for the listed runtime paths. No entry has credentialed upstream evidence in this candidate; see [live-verification.md](live-verification.md) for the skipped probes and the reason. Language and model capabilities vary.
+Status is based on repository mock tests for the listed runtime paths, plus
+offline replay of real captured traffic where a corpus exists (see
+[replay-qualification.md](replay-qualification.md)). No entry has credentialed
+upstream evidence in this candidate; see [live-verification.md](live-verification.md)
+for the skipped probes and the reason. Language and model capabilities vary.
 
 | Protocol | Core test coverage | Remaining limits |
 | --- | --- | --- |
@@ -38,3 +42,11 @@ Status is based on repository mock tests for the listed runtime paths. No entry 
 `conformance/agent/` holds one shared corpus for the nine protocols: the same multi-turn transcripts, normalized responses, streamed frames, translations and declared unsupported cases. Rust, Go and TypeScript replay it in their own test suites, and every language binding reaches the same normalizers through the Rust core. The corpus covers multi-turn tool loops, parallel tool calls, thinking and opaque signature state, prompt cache usage, multimodal input, streamed argument assembly, mid-flight cancellation and explicit unsupported-feature errors.
 
 The registry-level results and evidence are generated in [support-matrix.md](support-matrix.md).
+
+## Real-world replay
+
+`conformance/replay/` holds recorded corpora and one shared replay framework. All ten SDKs replay the same corpus: Rust, Go, TypeScript and Python in their own suites, and Java, Kotlin, Swift, C++, C# and Dart through one shared driver (`conformance/replay/bindings/run.py`) so the assertions live in a single place.
+
+Expectations come from `conformance/replay/importers/reference.py`, an independent model transcribed from `specs/lmp-v1.md` that shares no code with the implementation under test. Evidence classes are kept separate: `wire_replay` (real provider response payloads), `session_replay` (harness-normalized records) and `synthetic_mock` (spec-derived frames). The replay server exercises non-streaming JSON, SSE, NDJSON and Amazon Event Stream framing with deterministic chunking, delays, abrupt disconnects and mid-character truncation.
+
+See [replay-qualification.md](replay-qualification.md) for the corpora, the coverage gaps and the evidence tiers.

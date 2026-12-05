@@ -1,6 +1,26 @@
 # LingXiModelSDK 2.0.0-alpha.1 Candidate
 
-The candidate covers the SDK, provider registry, optional Gateway, and public catalog site. The [feature matrix](feature-matrix.md) records supported paths and gaps. Provider verification remains at 9 mock-tested, 9 declared compatible, and 309 discovered. No provider has credentialed verification evidence.
+The candidate covers the SDK, provider registry, optional Gateway, and public catalog site. The [feature matrix](feature-matrix.md) records supported paths and gaps. Provider verification stands at 1 replay-verified, 1 session-replay-verified, 7 mock-tested, 9 declared compatible, and 309 discovered. No provider has credentialed verification evidence.
+
+## Replay acceptance
+
+Offline replay of real captured traffic is the primary protocol acceptance
+mechanism for this candidate; credentialed live verification remains an optional
+supplement. All ten SDKs replay the same corpus under `conformance/replay/`,
+and the evidence tiers in [support-matrix.md](support-matrix.md) are generated
+from that corpus index. See [replay-qualification.md](replay-qualification.md)
+for the corpora, the evidence classes, the coverage gaps and the tiers.
+
+Before staging, run:
+
+```sh
+python3 conformance/replay/validate.py          # corpus integrity + independent reference
+python3 scripts/generate-support-report.py --check
+```
+
+A corpus edit without a re-import fails the content-hash check, and a replay
+tier whose recorded hash no longer matches `conformance/replay/index.json`
+fails the registry tests.
 
 ## Stage and validate
 

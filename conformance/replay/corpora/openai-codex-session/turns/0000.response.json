@@ -1,0 +1,29 @@
+{
+  "id": "resp_0d14ab602e61b3c4016af6ba3e077887d2bd97f88056d2e5a2",
+  "object": "response",
+  "model": "gpt-6.1-sol",
+  "output": [
+    {
+      "type": "message",
+      "id": "msg_0d14ab602e61b3c4016af6ba3f17dc87d2aa856b09238e5127",
+      "role": "assistant",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "Lorem ipsum dolor sit amet consectetur "
+        }
+      ]
+    }
+  ],
+  "usage": {
+    "input_tokens": 36129,
+    "output_tokens": 148,
+    "total_tokens": 36277,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "input_tokens_details": {
+      "cached_tokens": 0
+    }
+  }
+}

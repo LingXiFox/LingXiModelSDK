@@ -1,14 +1,18 @@
 {
   "id": "anthropic",
   "name": "Anthropic",
-  "protocols": ["anthropic_messages"],
+  "protocols": [
+    "anthropic_messages"
+  ],
   "officialEndpoints": {
     "anthropic_messages": "https://api.anthropic.com"
   },
   "auth": {
     "type": "x-api-key",
     "headerName": "x-api-key",
-    "env": ["ANTHROPIC_API_KEY"]
+    "env": [
+      "ANTHROPIC_API_KEY"
+    ]
   },
   "defaultHeaders": {
     "anthropic-version": "2023-06-01"
@@ -20,7 +24,7 @@
     "maxBudgetTokens": 128000
   },
   "modelOverrides": {},
-  "verificationStatus": "mock_tested",
+  "verificationStatus": "replay_verified",
   "verificationEvidence": [
     {
       "protocol": "anthropic_messages",
@@ -28,6 +32,50 @@
       "suite": "conformance/native",
       "verifiedAt": "2026-11-24",
       "notes": "Verified against local mock HTTP server for Messages API and thinking_delta SSE."
+    },
+    {
+      "protocol": "anthropic_messages",
+      "level": "replay_verified",
+      "suite": "conformance/replay/corpora/anthropic-claude-code-wire",
+      "verifiedAt": "2026-12-05",
+      "notes": "Real Anthropic Messages response objects captured by Claude Code replayed offline against all ten SDKs."
+    }
+  ],
+  "replayEvidence": [
+    {
+      "protocol": "anthropic_messages",
+      "level": "replay_verified",
+      "corpus": "anthropic-claude-code-wire",
+      "corpusSha256": "4cb31138adf7104d2a8b1742fb757efbe5e73aa9e05b1069f5fd6d473ba63968",
+      "evidenceClass": "wire_replay",
+      "completeness": {
+        "request": "reconstructed",
+        "response": "exact",
+        "stream": "absent"
+      },
+      "capabilities": [
+        "long_context",
+        "multi_turn",
+        "opaque_state_roundtrip",
+        "parallel_tool_calls",
+        "prompt_cache_usage",
+        "reasoning",
+        "tool_results",
+        "usage_totals"
+      ],
+      "collectedAt": "2026-11-06T06:18:30.878Z",
+      "source": "claude-code 2.1.317 session capture",
+      "turns": 5,
+      "suites": [
+        "conformance/replay/validate.py",
+        "core/tests/replay.rs",
+        "sdk/go/unified/replay_test.go",
+        "sdk/typescript/tests/replay.test.ts",
+        "sdk/python/tests/test_replay.py",
+        "conformance/replay/bindings/run.py"
+      ],
+      "verifiedAt": "2026-12-05",
+      "notes": "Response objects are the provider payloads Claude Code stored verbatim. HTTP headers and raw bytes were not retained, so transport framing is out of scope and the request side is reconstructed. Thinking signatures were replaced with same-length placeholders, so signature handling is asserted as shape and roundtrip only. Streaming coverage for this protocol comes from the spec-derived anthropic-claude-code-wire-stream corpus and is not wire evidence."
     }
   ]
 }

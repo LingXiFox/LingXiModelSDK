@@ -531,6 +531,10 @@ func formatProviderStatusLabel(raw string) string {
 		return "Full Support"
 	case "live_verified":
 		return "Live Verified"
+	case "replay_verified":
+		return "Replay Verified"
+	case "session_replay_verified":
+		return "Session Replay Verified"
 	case "mock_tested":
 		return "Mock Tested"
 	case "compatible":

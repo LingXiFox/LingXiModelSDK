@@ -1,0 +1,25 @@
+{
+  "id": "resp_0d14ab602e61b3c4016af6ba43560c87d28406fdbe8c0f66d8",
+  "object": "response",
+  "model": "gpt-6.1-sol",
+  "output": [
+    {
+      "type": "function_call",
+      "id": "fc_0d14ab602e61b3c4016af6ba4546dc87d28d0fd7f47ea11b9c",
+      "call_id": "cx_call_0000",
+      "name": "js",
+      "arguments": "{\"code\":\"Lorem ipsum dolor si\",\"title\":\"Lorem ips\"}"
+    }
+  ],
+  "usage": {
+    "input_tokens": 40657,
+    "output_tokens": 36,
+    "total_tokens": 40693,
+    "output_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "input_tokens_details": {
+      "cached_tokens": 35968
+    }
+  }
+}

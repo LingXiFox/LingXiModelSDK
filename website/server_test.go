@@ -123,8 +123,11 @@ func TestHTTPEndpointsAndConditionalRequests(t *testing.T) {
 	}
 
 	// Embedded provider status lookup reflects evidence matrix.
-	if st, ok := embeddedProviderStatuses["openai"]; !ok || st.Status != "mock_tested" {
-		t.Fatalf("expected openai status=mock_tested, got %+v", st)
+	if st, ok := embeddedProviderStatuses["openai"]; !ok || st.Status != "session_replay_verified" {
+		t.Fatalf("expected openai status=session_replay_verified, got %+v", st)
+	}
+	if st, ok := embeddedProviderStatuses["anthropic"]; !ok || st.Status != "replay_verified" {
+		t.Fatalf("expected anthropic status=replay_verified, got %+v", st)
 	}
 	if st, ok := embeddedProviderStatuses["groq"]; !ok || st.Status != "compatible" {
 		t.Fatalf("expected groq status=compatible, got %+v", st)

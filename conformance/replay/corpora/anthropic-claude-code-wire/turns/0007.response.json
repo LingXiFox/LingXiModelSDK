@@ -1,0 +1,41 @@
+{
+  "id": "msg_011CgmBwZFu7xWAZ2ZykqRPh",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt u\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet cons\n\n",
+      "signature": "sIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACasIodMNWvdIwkF0iSGf9QtnSs5-B6SACa"
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_012xsaaWqdZEf6Atdo76GysZ",
+      "name": "Bash",
+      "input": {
+        "command": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ips",
+        "description": "Lorem ipsum dolor sit amet consectetur adipiscing "
+      }
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_01WpMfTf5T5tuvQCaLsqqD5o",
+      "name": "Bash",
+      "input": {
+        "command": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipisci",
+        "description": "Lorem ipsum dolor sit amet consectetur ad"
+      }
+    }
+  ],
+  "stop_reason": "tool_use",
+  "usage": {
+    "output_tokens": 1044,
+    "input_tokens": 2,
+    "cache_read_input_tokens": 104457,
+    "cache_creation_input_tokens": 7183,
+    "output_tokens_details": {
+      "thinking_tokens": 257
+    }
+  }
+}

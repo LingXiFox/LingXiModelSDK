@@ -5,12 +5,14 @@
     "discovered",
     "compatible",
     "mock_tested",
+    "session_replay_verified",
+    "replay_verified",
     "live_verified",
     "full_support"
   ],
   "providers": {
     "openai": {
-      "status": "mock_tested",
+      "status": "session_replay_verified",
       "protocols": [
         "openai_responses",
         "openai_chat_completions"
@@ -58,11 +60,39 @@
         {
           "suite": "gateway/gateway_test.go",
           "verifiedAt": "2026-11-24"
+        },
+        {
+          "suite": "conformance/replay/validate.py",
+          "verifiedAt": "2026-12-05"
+        },
+        {
+          "suite": "core/tests/replay.rs",
+          "verifiedAt": "2026-12-05"
+        },
+        {
+          "suite": "sdk/go/unified/replay_test.go",
+          "verifiedAt": "2026-12-05"
+        },
+        {
+          "suite": "sdk/typescript/tests/replay.test.ts",
+          "verifiedAt": "2026-12-05"
+        },
+        {
+          "suite": "sdk/python/tests/test_replay.py",
+          "verifiedAt": "2026-12-05"
+        },
+        {
+          "suite": "conformance/replay/bindings/run.py",
+          "verifiedAt": "2026-12-05"
         }
-      ]
+      ],
+      "protocolTiers": {
+        "openai_chat_completions": "mock_tested",
+        "openai_responses": "session_replay_verified"
+      }
     },
     "anthropic": {
-      "status": "mock_tested",
+      "status": "replay_verified",
       "protocols": [
         "anthropic_messages"
       ],
@@ -99,8 +129,35 @@
         {
           "suite": "sdk/typescript/tests/agent_conformance.test.ts",
           "verifiedAt": "2026-11-25"
+        },
+        {
+          "suite": "conformance/replay/validate.py",
+          "verifiedAt": "2026-12-05"
+        },
+        {
+          "suite": "core/tests/replay.rs",
+          "verifiedAt": "2026-12-05"
+        },
+        {
+          "suite": "sdk/go/unified/replay_test.go",
+          "verifiedAt": "2026-12-05"
+        },
+        {
+          "suite": "sdk/typescript/tests/replay.test.ts",
+          "verifiedAt": "2026-12-05"
+        },
+        {
+          "suite": "sdk/python/tests/test_replay.py",
+          "verifiedAt": "2026-12-05"
+        },
+        {
+          "suite": "conformance/replay/bindings/run.py",
+          "verifiedAt": "2026-12-05"
         }
-      ]
+      ],
+      "protocolTiers": {
+        "anthropic_messages": "replay_verified"
+      }
     },
     "google": {
       "status": "mock_tested",
@@ -145,7 +202,10 @@
           "suite": "sdk/typescript/tests/browser_check.mjs",
           "verifiedAt": "2026-11-25"
         }
-      ]
+      ],
+      "protocolTiers": {
+        "google_gemini": "mock_tested"
+      }
     },
     "deepseek": {
       "status": "mock_tested",
@@ -173,7 +233,10 @@
           "suite": "conformance/agent/expectations.json",
           "verifiedAt": "2026-11-25"
         }
-      ]
+      ],
+      "protocolTiers": {
+        "openai_chat_completions": "mock_tested"
+      }
     },
     "amazon-bedrock": {
       "status": "mock_tested",
@@ -215,7 +278,10 @@
           "suite": "sdk/typescript/tests/agent_conformance.test.ts",
           "verifiedAt": "2026-11-25"
         }
-      ]
+      ],
+      "protocolTiers": {
+        "aws_bedrock": "mock_tested"
+      }
     },
     "google-vertex": {
       "status": "mock_tested",
@@ -245,7 +311,10 @@
           "suite": "sdk/go/unified/agent_conformance_test.go",
           "verifiedAt": "2026-11-25"
         }
-      ]
+      ],
+      "protocolTiers": {
+        "google_vertex_ai": "mock_tested"
+      }
     },
     "azure": {
       "status": "mock_tested",
@@ -277,7 +346,10 @@
           "suite": "sdk/go/unified/agent_conformance_test.go",
           "verifiedAt": "2026-11-25"
         }
-      ]
+      ],
+      "protocolTiers": {
+        "azure_openai": "mock_tested"
+      }
     },
     "ollama": {
       "status": "mock_tested",
@@ -306,7 +378,10 @@
           "suite": "sdk/go/unified/agent_conformance_test.go",
           "verifiedAt": "2026-11-25"
         }
-      ]
+      ],
+      "protocolTiers": {
+        "ollama": "mock_tested"
+      }
     },
     "cohere": {
       "status": "mock_tested",
@@ -341,7 +416,10 @@
           "suite": "sdk/typescript/tests/agent_conformance.test.ts",
           "verifiedAt": "2026-11-25"
         }
-      ]
+      ],
+      "protocolTiers": {
+        "cohere": "mock_tested"
+      }
     }
   }
 }

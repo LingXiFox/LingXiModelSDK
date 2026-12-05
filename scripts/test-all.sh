@@ -6,6 +6,9 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 echo "=== 1. Website (Go 1.23+, CGO=0) ==="
 (cd "$ROOT/website" && go vet ./... && go test -race ./...)
 
+echo "=== 1b. Replay corpus integrity (independent reference, hashes, evidence classes) ==="
+(cd "$ROOT" && python3 conformance/replay/validate.py)
+
 echo "=== 2. Rust Core (9 protocols + SigV4 + Agent Scenarios + C ABI) ==="
 (cd "$ROOT/core" && cargo build --locked && cargo test --locked)
 
@@ -14,6 +17,35 @@ echo "=== 2. Rust Core (9 protocols + SigV4 + Agent Scenarios + C ABI) ==="
 echo "=== 3. Go SDK (Catalog + Registry + Native + Unified) & Gateway ==="
 (cd "$ROOT/sdk/go" && go vet ./... && go test -race ./...)
 (cd "$ROOT/gateway" && go vet ./... && go test -race ./...)
+
+echo "=== 3b. Replay across every FFI binding (shared corpus, one driver) ==="
+CORE_LIB_NAME="liblingxi_core.so"; [ "$(uname -s)" = "Darwin" ] && CORE_LIB_NAME="liblingxi_core.dylib"
+export LINGXI_CORE_LIB="$ROOT/core/target/debug/$CORE_LIB_NAME"
+REPLAY="$ROOT/conformance/replay/bindings"
+(cd "$ROOT" && python3 "$REPLAY/run.py" --lang python -- python3 "$REPLAY/dump_python.py")
+
+REPLAY_TMP="$(mktemp -d)"
+trap 'rm -rf "$REPLAY_TMP"' EXIT
+
+mkdir -p "$REPLAY_TMP/java"
+javac --release 22 -d "$REPLAY_TMP/java" "$ROOT"/sdk/java/src/main/java/cn/lingxifox/modelsdk/*.java "$REPLAY/Dump.java"
+(cd "$ROOT" && python3 "$REPLAY/run.py" --lang java -- java --enable-native-access=ALL-UNNAMED -cp "$REPLAY_TMP/java" Dump)
+
+(cd "$ROOT/sdk/kotlin" && kotlinc -jvm-target 22 -include-runtime -d "$REPLAY_TMP/kotlin.jar" src "$REPLAY/Dump.kt" 2>/dev/null)
+(cd "$ROOT" && python3 "$REPLAY/run.py" --lang kotlin -- java --enable-native-access=ALL-UNNAMED -jar "$REPLAY_TMP/kotlin.jar")
+
+mkdir -p "$REPLAY_TMP/swift" && cp "$REPLAY/Dump.swift" "$REPLAY_TMP/swift/main.swift"
+(cd "$ROOT" && swiftc -o "$REPLAY_TMP/swift/dump" "$REPLAY_TMP/swift/main.swift" Sources/LingXiNativeProvider/RustCore.swift)
+(cd "$ROOT" && python3 "$REPLAY/run.py" --lang swift -- "$REPLAY_TMP/swift/dump")
+
+(cd "$ROOT" && "${CXX:-clang++}" -std=c++20 -pthread -I"$ROOT/sdk/cpp/include" -I"$ROOT/core/include" "$REPLAY/dump.cpp" -L"$ROOT/core/target/debug" -Wl,-rpath,"$ROOT/core/target/debug" -llingxi_core -o "$REPLAY_TMP/dump_cpp")
+(cd "$ROOT" && python3 "$REPLAY/run.py" --lang cpp -- "$REPLAY_TMP/dump_cpp")
+
+(cd "$ROOT/sdk/dart" && dart pub get >/dev/null)
+(cd "$ROOT" && python3 "$REPLAY/run.py" --lang dart -- dart run --packages=sdk/dart/.dart_tool/package_config.json "$REPLAY/dump.dart")
+
+(cd "$REPLAY/csharp" && dotnet build -c Release >/dev/null)
+(cd "$ROOT" && python3 "$REPLAY/run.py" --lang csharp -- dotnet "$REPLAY/csharp/bin/Release/net8.0/ReplayDump.dll")
 
 echo "=== 4. TypeScript SDK ==="
 (cd "$ROOT/sdk/typescript" && node --test tests/*.test.ts && npm run build && node tests/browser_check.mjs)

@@ -1,0 +1,261 @@
+{
+  "model": "claude-opus-5-5",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et d"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor inc\n\n",
+          "signature": "OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9x1H-OLEPmd9-jD1Z6YkyZv3MrGH6wJp9"
+        },
+        {
+          "type": "tool_call",
+          "id": "cc_call_0000",
+          "name": "mcp__ccd_turn__update_plan",
+          "arguments": {
+            "items": [
+              {
+                "content": "Lorem ipsum d",
+                "status": "Lorem ipsum"
+              },
+              {
+                "content": "Lorem ipsu",
+                "status": "Lorem i"
+              },
+              {
+                "content": "Lorem ipsum do",
+                "status": "Lorem i"
+              },
+              {
+                "content": "Lorem ipsu",
+                "status": "Lorem i"
+              },
+              {
+                "content": "Lorem ips",
+                "status": "Lorem i"
+              }
+            ],
+            "scope": "Lorem ipsu"
+          }
+        },
+        {
+          "type": "tool_call",
+          "id": "cc_call_0001",
+          "name": "Bash",
+          "arguments": {
+            "command": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum",
+            "description": "Lorem ipsum dolor sit amet consectetur"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "toolCallId": "cc_call_0000",
+          "content": "Lorem ipsum dolor sit"
+        },
+        {
+          "type": "tool_result",
+          "toolCallId": "cc_call_0001",
+          "content": "Lorem ipsum\nLorem ipsum dolor\nLorem ipsum dolor sit amet conse\nLorem ipsum dolor sit amet co\nLorem ipsum dolor sit amet consec\nLorem ipsum dolor sit amet consec\nLorem ipsum dolor sit amet consectetur adipiscing el\nLorem ipsum dolor sit am\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmo\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor in\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor in\nLorem ipsum dolor sit amet consectetur adip\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eius\nLorem ipsum dolor sit amet consectetur adipiscing elit sed d\nLorem ipsum dolor sit amet consectetur adipiscing elit sed d\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do ei\nLorem ipsum dolor sit amet consectetur adipiscing elit se\nLorem ipsum dolor sit amet consectetur adipiscing elit sed d\nLorem ips"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do \n\n",
+          "signature": "5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS7hOdS2XRuv-6fhJWN8N_5GKkQRi4RFlS"
+        },
+        {
+          "type": "tool_call",
+          "id": "cc_call_0002",
+          "name": "mcp__ccd_turn__update_plan",
+          "arguments": {
+            "advance": true
+          }
+        },
+        {
+          "type": "tool_call",
+          "id": "cc_call_0003",
+          "name": "Bash",
+          "arguments": {
+            "command": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore ma",
+            "description": "Lorem ipsum dolor sit amet consectetur adipiscing ",
+            "timeout": 180000
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "toolCallId": "cc_call_0002",
+          "content": "Lorem ipsum dolor sit amet consectetur ad"
+        },
+        {
+          "type": "tool_result",
+          "toolCallId": "cc_call_0003",
+          "content": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididun\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididun\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut lab\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididun\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut l\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut l\nLorem ipsum dolor sit amet consectet\nL\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do e\nLor\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut la\nLorem ipsum dolor sit amet consectetur adipisc\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut la\nLorem ipsum dolor sit amet consectetur adipisc\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore\nLorem ipsum dolor sit amet consectetur adipisc\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut la\nLorem ipsum dolor sit amet consectetur adipisc\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labor\nLorem ipsum dolor sit amet consectetur adipisc\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut lab\nLorem ipsum dolor sit amet consectetur adipisc\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labor\nLorem ipsum dolor sit amet consectetur adipisc\nLorem ipsum d\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt\nLorem ipsum dolor sit amet consecte\nLorem ipsum dolor sit amet consec\nLorem ipsum dolor sit amet consectetur adipis\nLorem ipsum dolor sit amet consectetur adipiscing elit s\nLorem ipsum dolor sit amet consectetu"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et do\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet c\n\n",
+          "signature": "IFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_GGn2crfNIFduC2bM-pTasovTO9v-s3y_"
+        },
+        {
+          "type": "tool_call",
+          "id": "cc_call_0004",
+          "name": "Bash",
+          "arguments": {
+            "command": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectet",
+            "description": "Lorem ipsum dolor sit amet consectetur adipisci"
+          }
+        },
+        {
+          "type": "tool_call",
+          "id": "cc_call_0005",
+          "name": "Bash",
+          "arguments": {
+            "command": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut l",
+            "description": "Lorem ipsum dolor sit amet consectetur adipis"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "toolCallId": "cc_call_0004",
+          "content": "Lorem ipsum dolor sit amet consecte\nLorem ipsum dolor sit ame\nLorem ipsum dolor s\nLorem ipsum dolor s\nLorem ipsum dolor s\nLorem ipsum dolor s\nLorem ipsum dolor s\nLorem ipsum dolor s\nLorem ipsu\nLorem ipsum dolo\nLorem ipsum d\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor in\nLorem ipsum dolor si\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor i\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incidid\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididun\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tem\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eius\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor i\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor inci\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor inc\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incidid\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor i\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor in\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incidid\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tem\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor inci\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incid\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididu\nLorem ipsum dolor sit amet consectetur"
+        },
+        {
+          "type": "tool_result",
+          "toolCallId": "cc_call_0005",
+          "content": "Lorem i\nLorem ipsum dolor sit am\nLorem ipsum dolor sit amet consec\nLorem ipsum dolor sit amet con\nLorem ipsum dolor sit amet conse\nLorem ipsum dolor sit amet consectetu\nLorem ipsum dolor sit amet consectetur\nLorem ipsum dolor sit amet consectetu\nLorem ipsum dolor sit amet con\nLorem ipsum dolor sit amet co\nLorem ipsum dolor sit amet conse\nLorem ipsum dolor sit amet cons\nLorem ipsum dolor sit amet consec\nLorem ipsum dolor sit amet consect\nLorem ipsum dolor sit amet cons\nLorem ipsum dolor sit amet consectetu\nLorem ipsum dolor sit amet consectetur\nLorem ipsum dolor sit amet consec\nLorem ipsum dolor sit amet consectetur\nLorem ipsum dolor sit amet conse\nLorem ipsum dolor sit amet co\nLorem ipsum dolor sit amet\nLorem ipsum dolor sit amet consec\nLorem ipsum dolor sit amet cons\nLorem ipsum dolor sit amet cons\nLorem ipsum dolor sit amet consectetu\nLorem ipsum dolor sit amet co\nLorem ipsum dolor sit am\nLorem ipsum dolor sit amet\nLorem ipsum dolor sit amet cons\nLorem ipsum dolor sit amet consec\nLorem ipsum dolor sit amet consecte\nLorem ips\nLorem ipsum dol\nLorem ipsum dolor si\nLorem ipsum dolor si\nLorem ipsum dolo\nLorem ipsum dolor sit a\nLorem ipsum dolor\nLorem ipsum dolor sit am\nLorem ipsum dolor sit am\nLorem ipsu\nLorem ipsum dolor si\nLorem ipsum do\nLorem \nLorem ipsum dolor sit\nLorem ipsum dolor sit ame\nLorem ipsum dolor sit ame\nLorem ipsum dolor sit amet conse\nLorem ipsum dolor sit amet cons\nLorem ipsum dolor sit \nLorem ipsum dolor sit amet\nLorem ipsum dolor sit amet \nLorem ipsu\nLorem ipsum dolor sit amet \nLorem ipsum dolor si\nLorem ipsum dolor \nLorem ipsum dolor sit \nLorem ipsum dolo\nLorem ipsum dolor sit amet consectetur \nLorem ipsum dolor sit amet cons\nLorem ipsum dolor sit amet cons\nLorem ipsum dolor sit ame\nLorem ipsum dolor sit \nLorem ipsum dolor sit \nLorem ips\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut la\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut la\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod temp"
+        }
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "name": "mcp__ccd_turn__update_plan",
+      "description": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet con\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lo",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "scope": {
+            "type": "string",
+            "enum": [
+              "first_task",
+              "continuation",
+              "new_task"
+            ],
+            "description": "Required with items: \"first_task\", \"continuation\" or \"new_task\" (see the tool description). Omit on advance / done / start updates."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "content": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "pending",
+                    "in_progress",
+                    "completed"
+                  ]
+                },
+                "session": {
+                  "description": "When you delegated this step to a session you started: that session's short name (from start_session's result). The app shows its live state on the step.",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "content",
+                "status"
+              ],
+              "additionalProperties": {}
+            },
+            "description": "The whole plan, in order (1–12 steps); replaces the previous list."
+          },
+          "advance": {
+            "type": "boolean"
+          },
+          "done": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "start": {
+            "type": "number"
+          }
+        },
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "Bash",
+      "description": "Lorem ipsum dolor sit amet consectetur adipisci\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore",
+      "parameters": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "type": "object",
+        "properties": {
+          "command": {
+            "description": "The command to execute",
+            "type": "string"
+          },
+          "timeout": {
+            "description": "Optional timeout in milliseconds (max 600000 for a foreground command)",
+            "type": "number"
+          },
+          "description": {
+            "description": "Clear, concise description of what this command does in active voice. Never use words like \"complex\" or \"risk\" in the description - just describe what it does.\n\nSay what the command does in plain words: do not echo the command's text, its flags, or file paths - the user reads this description, often without seeing the command.\n\nFor simple commands (git, npm, standard CLI tools), keep it brief (5-10 words):\n- ls → \"List files in current directory\"\n- git status → \"Show working tree status\"\n- npm install → \"Install package dependencies\"\n\nFor commands that are harder to parse at a glance (piped commands, obscure flags, etc.), add enough context to clarify what it does:\n- find . -name \"*.tmp\" -exec rm {} \\; → \"Find and delete all .tmp files recursively\"\n- git reset --hard origin/main → \"Discard all local changes and match remote main\"\n- curl -s url | jq '.data[]' → \"Fetch JSON from URL and extract data array elements\"",
+            "type": "string"
+          },
+          "run_in_background": {
+            "description": "Set to true to run this command in the background.",
+            "type": "boolean"
+          },
+          "dangerouslyDisableSandbox": {
+            "description": "Set this to true to dangerously override sandbox mode and run commands without sandboxing.",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "command"
+        ],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "maxTokens": 4176
+}

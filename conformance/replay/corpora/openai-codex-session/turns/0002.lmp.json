@@ -1,0 +1,106 @@
+{
+  "model": "gpt-6.1-sol",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adip\n\nLorem ipsum d\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consect\n\nLorem ipsum dolo\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor inc\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor \n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipis\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut l\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipisc"
+        },
+        {
+          "type": "text",
+          "text": "Lorem ipsum d\nLorem ipsum dolor sit a\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqu\n\nLorem ipsum dolor sit am\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore mag\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. L\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut la\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et d\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqu\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsu\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tem\n\nLorem ipsum dolor sit amet \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor "
+        },
+        {
+          "type": "text",
+          "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna a\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et do\nLorem ipsum dolor sit amet consectetur adipiscing elit sed d\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum d\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididun\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do ei\nLor\nLorem ipsum dolor sit amet consectet\nLorem ipsum dolor sit \nLorem ipsum dolo\nLorem ip\nLorem ipsum do\nLor\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempo\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolo\n\nLorem ipsum dolor sit amet consectetur adipisci\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod\nLorem ipsum dolor sit amet consectetur adipiscing el\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incidi\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor in\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolor\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labo"
+        },
+        {
+          "type": "text",
+          "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet "
+        },
+        {
+          "type": "text",
+          "text": "Lorem ipsum dolor sit am\n\nLorem ipsum do\nLorem \n\nLorem ipsum dolor sit amet consectetur adipiscing elit s\n\nLore\n\nLorem ipsum d\nLorem ipsum dolor sit amet \nLorem ipsum dolor sit amet consectetur \nLorem ipsum dolor sit amet con\nLorem ipsum dolor sit amet consec\n\nLore\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididun\nLorem ipsum dolor sit ame\nLorem ipsum dolor sit amet consectetur\n\nLorem ipsu\n\nLorem i\n\nLorem ipsum\n\nLorem ipsum dolor sit amet consectetur adipisc\n\nLorem ipsum\n\nLorem ipsum dolor sit amet consectetur a\n\nLorem ipsum\n\nLorem ipsum dolor sit amet consectetur adipiscing el\n\nLorem i\n\nLorem ipsum\nLorem ipsum dolor sit amet consec\nLorem ipsum \nLorem ipsum dolor sit amet consectetur \nLorem ipsum\nLorem ipsum dolor sit amet consectetur\nLorem ipsum \nLorem ipsum dolor sit amet consec\nLorem ipsum \nLorem ipsum dolor sit amet consectet\nLorem ipsum \nLorem ipsum dolor sit amet consectetur adipiscing elit sed\nLorem ipsum \nLorem ipsum dolor sit amet consectetur adi\nLorem ipsum dolor \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do ei\n\nLorem \n\nLorem ipsum dolor sit amet conse\nLorem ipsum dolor sit amet consectetur \nLorem ipsum dolor sit amet co\nLorem ipsum dolor sit amet consectetur adipiscin\nLorem ipsum dolor sit amet consect\nLorem ipsum dolor sit amet consectetur adipiscing\nLorem ipsum dolor sit amet consectetur adipiscin\n\nLorem \n\nLorem ipsum dolo\nLorem ipsum dolo\nLorem ipsum dolo\nLorem ipsum dolo\nLorem ipsum dolo\nLorem ipsum dolo\nLorem ipsum dolo\nLorem ipsum dolo\n\nLore\n\nLorem ipsum dolo\n\nLorem ipsum dolor\nLorem ipsum dolor sit ame\nLorem ipsum dolor\nLorem ips\nLorem ipsu\nLorem ipsum dolor sit \nLorem ips\nLorem ip\nLorem ipsum d\nLorem ipsum dol\n\nLorem ipsum dolor sit amet consect\n\nLorem ipsum do\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscin\nLorem ipsum dol\nLorem ipsum dolor sit\nLorem ipsum dolor sit\nLorem ipsum dolor si\nLorem ipsum dolor sit amet cons"
+        },
+        {
+          "type": "text",
+          "text": "Lorem ipsum dolor sit amet consect\n\nLorem ipsu\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore ma\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lor\n\nLorem ipsum dolor s\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit a\n\nLorem ipsum dolor sit amet cons\n\nLorem ipsum dolor sit amet consectetur \n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmo\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore ma\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. L\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempo\nLorem ipsum dolor sit amet consectetur adipiscing elit sed\nLorem ipsum dolor sit amet consectetur adi\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consect\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet cons\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqu\nLorem ipsum dolor sit amet consectetur adipiscing elit se\nLorem ipsum dolor sit amet consectetur adipiscing elit sed "
+        },
+        {
+          "type": "text",
+          "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eius\nLorem ipsum dolor sit amet consectetur \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adi"
+        },
+        {
+          "type": "text",
+          "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor in"
+        },
+        {
+          "type": "text",
+          "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et"
+        },
+        {
+          "type": "text",
+          "text": "\nLorem ipsum dolor sit amet con\n\nLorem ipsum dolor sit amet consectetur\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod t\n\nLorem ipsum do\nLorem ipsum dolor sit amet consectetur \n"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "text",
+          "text": "Lorem ipsum dolor sit amet consectetur "
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Lorem i\nLorem ipsum dolor sit amet cons\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit a\nLorem ip"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_call",
+          "id": "cx_call_0000",
+          "name": "js",
+          "arguments": {
+            "code": "Lorem ipsum dolor si",
+            "title": "Lorem ips"
+          }
+        }
+      ]
+    },
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "tool_result",
+          "toolCallId": "cx_call_0000",
+          "content": "Lorem ipsum dolor sit ame\nLorem i\nLorem ipsum dol\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit am\n\nLorem ipsum dolor sit amet consectetur adipiscing\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consecte\nLorem ipsum dolor sit amet consectetur adipis\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et do\n\nLorem \n\nLorem ipsum d\nLorem ipsum dolor sit amet consecte\nLorem ipsum dolor sit amet consectetur adipis\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod \nLorem ipsum dolor sit ame\nLorem ipsum d\nLorem ipsum dolor\nLorem ipsum dolor si\nLorem ipsum dolor s\nLorem ipsum dolor s\nLorem ipsum dolor\nLorem ipsum dolor \nLo\nLorem ipsum dolor sit amet \nLorem ipsum dolo\nLorem ipsum dolor sit amet\nLorem ipsum dolor sit amet consecte\nLo\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod te\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmo\nLorem ipsum dolor sit amet consectetur adipiscing elit s\nLorem ipsum dolor sit\nLorem ipsum dolor sit amet c\nLorem ipsum dolor sit \nLorem ipsum dol\nLorem ipsum dolor sit \nLo\nLorem ipsum dolor sit amet consectetur adipisci\nLorem ipsum dolor sit amet\nLorem ipsum dolor \nLorem ipsum dolor \nLorem ipsum dolor sit amet conse\nLo\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod temp\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do e\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiu\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod \nLorem ipsum dolor sit amet consectetur adipiscing "
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "tool_call",
+          "id": "cx_call_0001",
+          "name": "js",
+          "arguments": {
+            "code": "Lorem ipsum dolor sit amet consectetur adipiscing ",
+            "title": "Lorem ips"
+          }
+        }
+      ]
+    }
+  ]
+}

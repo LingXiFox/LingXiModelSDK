@@ -1,0 +1,37 @@
+[
+  {
+    "event": "response.created",
+    "data": "{\"type\":\"response.created\",\"response\":{\"id\":\"resp_0d14ab602e61b3c4016af6ba3e077887d2bd97f88056d2e5a2\"}}",
+    "id": null
+  },
+  {
+    "event": "response.output_text.delta",
+    "data": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"Lorem ipsum\"}",
+    "id": null
+  },
+  {
+    "event": "response.output_text.delta",
+    "data": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\" dolo\"}",
+    "id": null
+  },
+  {
+    "event": "response.output_text.delta",
+    "data": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"r sit amet consec\"}",
+    "id": null
+  },
+  {
+    "event": "response.output_text.delta",
+    "data": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"tet\"}",
+    "id": null
+  },
+  {
+    "event": "response.output_text.delta",
+    "data": "{\"type\":\"response.output_text.delta\",\"output_index\":0,\"delta\":\"ur \"}",
+    "id": null
+  },
+  {
+    "event": "response.completed",
+    "data": "{\"type\":\"response.completed\",\"response\":{\"id\":\"resp_0d14ab602e61b3c4016af6ba3e077887d2bd97f88056d2e5a2\",\"status\":null,\"usage\":{\"input_tokens\":36129,\"output_tokens\":148,\"total_tokens\":36277,\"output_tokens_details\":{\"reasoning_tokens\":0},\"input_tokens_details\":{\"cached_tokens\":0}}}}",
+    "id": null
+  }
+]

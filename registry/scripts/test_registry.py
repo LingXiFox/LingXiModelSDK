@@ -21,13 +21,65 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(summary["live_verified"], 0)
         self.assertEqual(summary["full_support"], 0)
 
+        # Replay tiers must exist and must be backed by a corpus in the index.
+        index_path = ROOT.parent / "conformance" / "replay" / "index.json"
+        corpora = {}
+        if index_path.exists():
+            corpora = {
+                entry["id"]: entry
+                for entry in json.loads(index_path.read_text(encoding="utf-8"))["entries"]
+            }
+        replay_providers = [
+            pid
+            for pid, entry in providers.items()
+            if entry["verificationStatus"] in {"session_replay_verified", "replay_verified"}
+        ]
+        self.assertTrue(replay_providers, "no provider carries a replay tier")
+
         for pid, entry in providers.items():
             self.assertEqual(entry["id"], pid)
             status = entry["verificationStatus"]
             if status == "discovered":
                 self.assertEqual(entry["protocols"], [], f"discovered provider {pid} must not infer protocols")
-            elif status == "mock_tested":
-                self.assertTrue(entry["verificationEvidence"], f"mock_tested provider {pid} missing evidence")
+                continue
+            if status == "compatible":
+                continue  # declarative only: no test evidence exists yet
+            self.assertTrue(entry["verificationEvidence"], f"{status} provider {pid} missing evidence")
+            if status not in {"session_replay_verified", "replay_verified"}:
+                self.assertFalse(
+                    entry.get("replayEvidence"),
+                    f"{pid} carries replay evidence without a replay tier",
+                )
+                continue
+
+            # A replay tier is per protocol and must never be inherited by a
+            # sibling protocol or by another OpenAI-compatible provider.
+            replay = entry.get("replayEvidence") or []
+            self.assertTrue(replay, f"{pid} has a replay tier but no replayEvidence")
+            levels = {item["protocol"]: item["level"] for item in replay}
+            for item in replay:
+                self.assertEqual(levels[item["protocol"]], item["level"])
+                self.assertIn(item["protocol"], entry["protocols"])
+                self.assertIn(item["corpus"], corpora, f"{pid} cites an unknown corpus")
+                self.assertEqual(
+                    corpora[item["corpus"]]["sha256"],
+                    item["corpusSha256"],
+                    f"{pid} corpus hash is stale; re-import or update the evidence",
+                )
+                self.assertEqual(corpora[item["corpus"]]["evidenceClass"], item["evidenceClass"])
+                if item["level"] == "replay_verified":
+                    self.assertEqual(item["evidenceClass"], "wire_replay")
+                    self.assertEqual(item["completeness"]["response"], "exact")
+                else:
+                    self.assertEqual(item["evidenceClass"], "session_replay")
+            # Every protocol that is not replay-verified keeps a lower tier.
+            for protocol in entry["protocols"]:
+                if protocol not in levels:
+                    self.assertIn(
+                        protocol,
+                        {item["protocol"] for item in entry["verificationEvidence"]},
+                        f"{pid} protocol {protocol} has no evidence at all",
+                    )
 
     def test_classifier_never_infers_protocols_from_npm(self) -> None:
         tmp_catalog = ROOT / "scripts" / "_tmp_test_catalog.json"
