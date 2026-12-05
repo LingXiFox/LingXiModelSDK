@@ -1,0 +1,32 @@
+{
+  "candidates": [
+    {
+      "content": {
+        "role": "model",
+        "parts": [
+          {
+            "thought": true,
+            "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dol\n\n\n"
+          },
+          {
+            "functionCall": {
+              "name": "read_file",
+              "args": {
+                "EndLine": 1540,
+                "Path": "Lorem ip",
+                "StartLine": 1475
+              },
+              "id": "ag_call_0389"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "usageMetadata": {
+    "promptTokenCount": 3346,
+    "candidatesTokenCount": 355,
+    "totalTokenCount": 3701,
+    "cachedContentTokenCount": 333690
+  }
+}

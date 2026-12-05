@@ -1,0 +1,497 @@
+[
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"Lorem ipsum\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" dolo\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"r sit amet consec\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"tet\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"ur adipiscing elit sed \"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"do eius\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"mod tempor \"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"incid\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"idunt ut labore e\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"t d\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"olore magna aliqua. Lor\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"em ipsu\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"m dolor sit\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" amet\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" consectetur adip\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"isc\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"ing elit sed do eiusmod\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" tempor\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" incididunt\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" ut l\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"abore et dolore m\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"agn\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"a aliqua. Lorem ipsum d\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"olor si\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"t amet cons\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"ecte\\n\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"\\n\\nLorem ipsum dol\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"or \"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"sit amet consectetur ad\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"ipiscin\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"g elit sed \"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"do ei\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"usmod tempor inci\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"did\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"unt ut labore et dolore\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" magna \"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"aliqua. Lor\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"em ip\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"sum dolor sit ame\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"t c\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"onsectetur adipiscing e\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"lit sed\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" do eiusmod\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" temp\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"or incididunt ut \"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"lab\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"ore et dolore magna ali\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"qua. Lo\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"rem ipsum d\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"olor \"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"sit amet consecte\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"tur\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" adipiscing elit sed do\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" eiusmo\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"d tempor in\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"cidid\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"unt ut labore et \"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"dol\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"ore magna ali\\n\\n\\nLorem i\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"psum do\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"lor sit ame\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"t con\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"sectetur adipisci\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"ng \"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"elit sed do eiusmod tem\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"por inc\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"ididunt ut \"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"labor\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"e et dolore magna\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" al\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"iqua. Lorem ipsum dolor\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" sit am\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"et consecte\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"tur a\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"dipiscing elit se\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"d d\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"o eiusmod tempor incidi\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"dunt ut\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" labore et \"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"dolor\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"e magna aliqua. L\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"ore\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"m ipsum dolor sit amet \"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"consect\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"etur adipis\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"cing \"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"elit sed do eiusm\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"od \"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"tempor incididunt ut la\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"bore et\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" dolore mag\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"na al\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"iqua. Lorem ipsum\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" do\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"lor sit amet consectetu\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"r adi\\n\\n\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"\\n\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"run_command\",\"args\":{\"CommandLine\":\"Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem i\",\"WaitMsBeforeAsync\":10000,\"toolSummary\":\"Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod \"},\"id\":\"ag_call_0388\"}}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[]}}],\"usageMetadata\":{\"promptTokenCount\":3025,\"candidatesTokenCount\":963,\"totalTokenCount\":3988,\"cachedContentTokenCount\":332714}}",
+    "id": null
+  }
+]

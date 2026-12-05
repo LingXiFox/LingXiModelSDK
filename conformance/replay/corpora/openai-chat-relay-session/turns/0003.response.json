@@ -1,0 +1,29 @@
+{
+  "object": "chat.completion",
+  "model": "k-exaone_v2.5",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "content": "",
+        "reasoning_content": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consecte\n",
+        "tool_calls": [
+          {
+            "id": "bc_call_0001",
+            "type": "function",
+            "function": {
+              "name": "run_code",
+              "arguments": "{\"code\":\"Lorem ipsum dolor sit a\\nLorem ipsum dolor sit amet consectetur adipiscing elit sed\\nLorem ipsum dolor sit amet consectetu\\n\\nLorem ipsum dolor sit amet consec\\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut\\nLorem ipsum dolor sit amet consectetur adipiscing el\\nLore\\nLorem ipsum dolor sit amet consectetur adipisci\\nLorem ips\\nLorem ipsum dolor s\\nLorem ipsum dolor sit amet consectetur adipisc\\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod\\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dol\\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor inci\\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod temp\\nLorem ips\\nLorem ip\\nLorem ipsum dolor s\\nLorem ipsum dolor\\nLorem ipsum dolor sit amet consectetur adipiscing elit\\nLore\\n\\nLorem ipsum dolor sit amet consectetur \\nLorem ipsum dolor sit a\\nLorem ipsum dolor sit amet \\nLorem ipsum dolor sit ame\\nLorem ipsum dolor sit ame\\nLorem ipsum dolor sit amet co\\nLorem ipsum dolor sit a\\nLorem ipsum dolor sit amet consectetu\\nLorem ipsum dolor sit ame\\nLorem ipsum dolor sit amet consectetur \\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsu\\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit am\\nLore\\nLorem ipsum d\\nL\\nLorem ipsum dolor si\",\"description\":\"Lorem ipsum dolor sit amet consectetur ad\"}"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 81673,
+    "completion_tokens": 6694,
+    "total_tokens": 88367
+  }
+}

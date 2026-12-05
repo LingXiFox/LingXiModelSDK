@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "1.0",
+  "generatedAt": "2026-12-05T04:18:21Z",
+  "source": {
+    "kind": "harness_session_store",
+    "harness": "antigravity-cli",
+    "originPath": "$HOME/.gemini/antigravity-cli/brain/*/.system_generated/logs/transcript.jsonl",
+    "redaction": "addresses_scrubbed_bodies_truncated"
+  },
+  "totalErrors": 41,
+  "retryAttempts": {
+    "1": 14,
+    "2": 6,
+    "3": 4,
+    "4": 4,
+    "5": 4,
+    "6": 3,
+    "7": 2,
+    "8": 2
+  },
+  "categories": [
+    {
+      "category": "broken_pipe",
+      "occurrences": 2,
+      "sample": "API error (attempt 1): request failed: Post \"https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse\": write tcp <address>-><address>: write: broken pipe"
+    },
+    {
+      "category": "connection_reset",
+      "occurrences": 5,
+      "sample": "API error (attempt 4): request failed: Post \"https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse\": read tcp <address>-><address>: read: connection reset by peer"
+    },
+    {
+      "category": "gateway_error",
+      "occurrences": 2,
+      "sample": "API error (attempt 1): request failed (code 502): <html error page>"
+    },
+    {
+      "category": "model_output_error",
+      "occurrences": 1,
+      "sample": "model output error: model output must contain either output text or tool calls, these cannot both be empty, please try again"
+    },
+    {
+      "category": "other",
+      "occurrences": 1,
+      "sample": "A response attempt was discarded because it exceeded the output token limit\nPlease provide a shorter response\nRetries remaining: 3"
+    },
+    {
+      "category": "rate_limit",
+      "occurrences": 10,
+      "sample": "API error (attempt 1): RESOURCE_EXHAUSTED (code 429): Individual quota reached. Please upgrade your subscription to increase your limits. Resets in 20m3s."
+    },
+    {
+      "category": "server_unavailable",
+      "occurrences": 5,
+      "sample": "API error (attempt 1): UNAVAILABLE (code 503): No capacity available for model gemini-3.8-flash-high on the server"
+    },
+    {
+      "category": "timeout",
+      "occurrences": 9,
+      "sample": "API error (attempt 1): request failed: Post \"https://daily-cloudcode-pa.googleapis.com/v1internal:streamGenerateContent?alt=sse\": dial tcp <address>: i/o timeout"
+    },
+    {
+      "category": "unexpected_eof",
+      "occurrences": 6,
+      "sample": "API error (attempt 1): stream reading error: unexpected EOF"
+    }
+  ],
+  "notes": "Error strings as the harness recorded them, not provider HTTP bodies. Addresses are replaced and HTML error pages truncated. Categories drive the error-classification tests; the retry-attempt histogram shows the harness retried transport failures up to eight times, which is why a single truncated stream must never be reported as a clean end."
+}

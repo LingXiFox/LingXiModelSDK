@@ -1,0 +1,33 @@
+{
+  "model": "gemini-4-neon-high",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Lorem ipsum do\nLorem ipsum dolor sit amet consectetur \nLorem ipsum dol\nLorem ipsum dolor sit\nLorem ipsum dolor sit amet consectetur adipiscing eli\nLorem ipsum dolor sit "
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipi\n\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consec\n\n\n"
+        },
+        {
+          "type": "tool_call",
+          "id": "ag_call_0387",
+          "name": "run_command",
+          "arguments": {
+            "CommandLine": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consect",
+            "WaitMsBeforeAsync": 10000,
+            "toolSummary": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do ei"
+          }
+        }
+      ]
+    }
+  ]
+}

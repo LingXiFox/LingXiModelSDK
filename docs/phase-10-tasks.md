@@ -39,13 +39,13 @@ Base commit: `a16f46d` (Phase 9).
 
 | # | Task | Status | Evidence | Commit |
 | --- | --- | --- | --- | --- |
-| P1.1 | OpenAI Chat Completions corpus (incl. DeepSeek-compatible real usage) | TODO | | |
-| P1.2 | Gemini corpus: investigate Antigravity CLI protobuf, descriptors, decoders, other log sources | TODO | | |
-| P1.3 | Ollama / other local inference corpus | TODO | | |
-| P1.4 | Vertex / Bedrock / Azure OpenAI / Cohere corpora | TODO | | |
-| P1.5 | Complex scenarios: long context, parallel tools, reasoning/signature roundtrip, cache, multimodal, structured output, Codex `custom_tool_call`, upstream errors/rate limits/abnormal termination | TODO | | |
-| P1.6 | Split evidence grades: raw response-object replay vs full HTTP byte-stream replay | TODO | | |
-| P1.7 | Redaction, privacy scan, provenance and integrity for every new corpus | TODO | | |
+| P1.1 | OpenAI Chat Completions corpus (incl. DeepSeek-compatible real usage) | DONE | `openai-chat-relay-session`: 2 turns from a billion-context relay session, real tool-call ids, `reasoning_content`, 81,673 prompt tokens | pending |
+| P1.2 | Gemini corpus: investigate Antigravity CLI protobuf, descriptors, decoders, other log sources | DONE | protobuf step DBs are undecodable (no descriptors in the app bundle); the CLI's `brain/*/logs/transcript.jsonl` is plain JSON and yielded `gemini-antigravity-session` (5 turns, thinking, parallel tool calls, 300k-token cache reads) plus a spec-derived stream variant | pending |
+| P1.3 | Ollama / other local inference corpus | BLOCKED | no Ollama binary, no local inference service and no `11434` listener on this host; no other local inference logs found | — |
+| P1.4 | Vertex / Bedrock / Azure OpenAI / Cohere corpora | BLOCKED | no harness on this host speaks these protocols; the only Vertex/Azure/Cohere-shaped JSON on disk is this repository's own mock fixtures, which must not be mistaken for traffic | — |
+| P1.5 | Complex scenarios: long context, parallel tools, reasoning/signature roundtrip, cache, multimodal, structured output, Codex `custom_tool_call`, upstream errors/rate limits/abnormal termination | WIP | long context, parallel tools, reasoning, cache and usage covered; 41 real upstream errors collected in `conformance/replay/evidence/upstream-errors.json` and asserted by `core/tests/error_classification.rs`; multimodal still uncovered (Antigravity attachments are local files) | pending |
+| P1.6 | Split evidence grades: raw response-object replay vs full HTTP byte-stream replay | DONE | `evidenceClass` separates `wire_replay` (exact provider response objects) from `session_replay`; `completeness.stream` separates `exact` from `reconstructed`; no corpus claims a byte stream | pending |
+| P1.7 | Redaction, privacy scan, provenance and integrity for every new corpus | DONE | `validate.py` scans every corpus file for absolute paths, credentials, emails and auth headers, and fails an over-claimed `unicode_multibyte` | pending |
 
 ## P2 — Protocol correctness and runtime robustness
 

@@ -1,0 +1,69 @@
+{
+  "id": "gemini-antigravity-session-stream",
+  "schemaVersion": "1.0",
+  "protocol": "google_gemini",
+  "evidenceClass": "synthetic_mock",
+  "source": {
+    "kind": "spec_derived",
+    "harness": "conformance/replay/importers/make_stream_corpus.py",
+    "harnessVersion": "1",
+    "collectedAt": "2026-12-05T04:14:04Z",
+    "redaction": "text_ids_and_opaque",
+    "originPath": "conformance/replay/corpora/gemini-antigravity-session"
+  },
+  "completeness": {
+    "request": "reconstructed",
+    "response": "normalized",
+    "stream": "reconstructed",
+    "notes": "Streaming frames are reconstructed from the recorded non-streaming responses using the provider streaming spec; no SSE bytes were captured on the source host. Text, thinking, tool arguments and usage are the recorded values, and every turn is checked to fold back into the same message as the recorded response, but this corpus must never be cited as original wire traffic."
+  },
+  "capabilities": [
+    "long_context",
+    "multi_turn",
+    "parallel_tool_calls",
+    "prompt_cache_usage",
+    "reasoning",
+    "tool_results",
+    "usage_totals"
+  ],
+  "framing": "sse",
+  "stream": true,
+  "turnCount": 5,
+  "files": {
+    "turns": [
+      {
+        "index": 1,
+        "request": "turns/0001.request.json",
+        "response": "turns/0001.response.json",
+        "streamFrames": "turns/0001.frames.json"
+      },
+      {
+        "index": 3,
+        "request": "turns/0003.request.json",
+        "response": "turns/0003.response.json",
+        "streamFrames": "turns/0003.frames.json"
+      },
+      {
+        "index": 5,
+        "request": "turns/0005.request.json",
+        "response": "turns/0005.response.json",
+        "streamFrames": "turns/0005.frames.json"
+      },
+      {
+        "index": 7,
+        "request": "turns/0007.request.json",
+        "response": "turns/0007.response.json",
+        "streamFrames": "turns/0007.frames.json"
+      },
+      {
+        "index": 9,
+        "request": "turns/0009.request.json",
+        "response": "turns/0009.response.json",
+        "streamFrames": "turns/0009.frames.json"
+      }
+    ],
+    "expectations": "expectations.json"
+  },
+  "sha256": "da1c577c7709091219217e2e0cb27e89fba4e9442d88c86706a2a78ad1861574",
+  "bytes": 241821
+}

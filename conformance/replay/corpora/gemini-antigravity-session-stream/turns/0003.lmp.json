@@ -1,0 +1,62 @@
+{
+  "model": "gemini-4-neon-high",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Lorem ipsum do\nLorem ipsum dolor sit amet consectetur \nLorem ipsum dol\nLorem ipsum dolor sit\nLorem ipsum dolor sit amet consectetur adipiscing eli\nLorem ipsum dolor sit "
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipi\n\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consec\n\n\n"
+        },
+        {
+          "type": "tool_call",
+          "id": "ag_call_0387",
+          "name": "run_command",
+          "arguments": {
+            "CommandLine": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consect",
+            "WaitMsBeforeAsync": 10000,
+            "toolSummary": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do ei"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": [
+        {
+          "type": "tool_result",
+          "toolCallId": "ag_call_0387",
+          "content": "Lorem ipsum dolor sit amet consectetu\nLorem ipsum dolor sit amet consectetur \nLorem ipsum dolor sit amet consectetu\nLorem ipsum dolor sit amet consectetur \nLorem ipsum dolor sit amet \n\nLorem ipsum dol\nLorem ipsu\nLorem ipsum dolor sit amet consectetur adipiscing elit\nLorem ipsum dolor sit amet consectetur adipiscing elit \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor \nLorem ipsum dolor sit amet consectetur adipiscing elit sed \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididun\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor i\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmo\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod t\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempo\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod temp\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor inc\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempo\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor i\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor inci\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor inci\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incidid\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eius\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do ei\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiu\nLorem ip"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consecte\n\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna ali\n\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adi\n\n\n"
+        },
+        {
+          "type": "tool_call",
+          "id": "ag_call_0388",
+          "name": "run_command",
+          "arguments": {
+            "CommandLine": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem i",
+            "WaitMsBeforeAsync": 10000,
+            "toolSummary": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod "
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0",
+  "corpus": "openai-chat-relay-session",
+  "protocol": "openai_chat_completions",
+  "turns": [
+    {
+      "index": 1,
+      "request": "turns/0001.request.json",
+      "response": "turns/0001.response.json"
+    },
+    {
+      "index": 3,
+      "request": "turns/0003.request.json",
+      "response": "turns/0003.response.json"
+    }
+  ],
+  "capabilities": [
+    "long_context",
+    "multi_turn",
+    "reasoning",
+    "tool_results",
+    "usage_totals"
+  ]
+}

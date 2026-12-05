@@ -305,7 +305,8 @@ test("replay normalization matches the independent reference", () => {
 test("replay translation matches the independent reference", () => {
   let checked = 0;
   for (const entry of index.entries) {
-    if (entry.protocol !== "anthropic_messages" && entry.protocol !== "openai_responses") continue;
+    const translatable = ["anthropic_messages", "openai_responses", "google_gemini", "google_vertex_ai"];
+    if (!translatable.includes(entry.protocol)) continue;
     const dir = path.join(replayDir, "corpora", entry.id);
     for (const turn of entry.files.turns) {
       const lmpPath = path.join(dir, turn.request.replace(".request.json", ".lmp.json"));

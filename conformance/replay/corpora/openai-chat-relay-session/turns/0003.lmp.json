@@ -1,0 +1,64 @@
+{
+  "model": "k-exaone_v2.5",
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididu\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore mag\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do e"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod t\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiu\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod temp\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor in\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipis\n\nLorem\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolo"
+        },
+        {
+          "type": "text",
+          "text": "\n\nLorem ipsum\n\n"
+        },
+        {
+          "type": "tool_call",
+          "id": "bc_call_0000",
+          "name": "run_code",
+          "arguments": {
+            "code": "Lorem ipsum dolor sit a\nLorem ipsum dolor sit amet consectetur ad\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut la\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do ei\nLorem ips\nLorem ipsum dolor sit amet \nLorem ipsum dolor sit amet consectetur adipiscing elit sed d\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod t\nLorem ipsum dolor sit amet consect\nLorem ipsum dolor sit \nLorem ipsum dolor sit amet consectetur adipiscing elit \nLorem\nLore\n\nLorem ipsum dolor sit amet consectetur adi\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt\nLorem ipsum dolor sit amet consectetur adipiscing elit sed\nLorem i\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor in\nLorem ipsum dolor sit amet consectetur adipiscing elit\n\nLorem ipsum dolor sit amet consectetur adipiscing\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod temp\nLorem ipsum dolor \nLorem ipsum dolor sit amet consectetur adipiscing elit\nLorem ipsum dolo\nLorem ipsum dolor sit amet cons\nLorem\n\nLorem ipsum dolor sit ame\nLorem i\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipisci\nLorem ipsum dolor sit amet consectetur adipiscing elit\n\nLorem ipsum dolor sit \nLorem ipsum dolor sit amet consectetu\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet \nLorem ipsum dolor sit amet cons\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod te\nLorem ips\nLorem ipsum dolor sit amet consectetur ad\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiu\nLor\n\nLorem ipsum d\nL\n\nLorem ipsum dolor si",
+            "description": "Lorem ipsum dolor sit amet consectetur adipiscing elit"
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "content": [
+        {
+          "type": "tool_result",
+          "toolCallId": "bc_call_0000",
+          "content": "L\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. L\nLorem ipsum dolor s\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod temp\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqu"
+        }
+      ]
+    },
+    {
+      "role": "assistant",
+      "content": [
+        {
+          "type": "thinking",
+          "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consecte\n"
+        },
+        {
+          "type": "tool_call",
+          "id": "bc_call_0001",
+          "name": "run_code",
+          "arguments": {
+            "code": "Lorem ipsum dolor sit a\nLorem ipsum dolor sit amet consectetur adipiscing elit sed\nLorem ipsum dolor sit amet consectetu\n\nLorem ipsum dolor sit amet consec\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut\nLorem ipsum dolor sit amet consectetur adipiscing el\nLore\nLorem ipsum dolor sit amet consectetur adipisci\nLorem ips\nLorem ipsum dolor s\nLorem ipsum dolor sit amet consectetur adipisc\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dol\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor inci\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod temp\nLorem ips\nLorem ip\nLorem ipsum dolor s\nLorem ipsum dolor\nLorem ipsum dolor sit amet consectetur adipiscing elit\nLore\n\nLorem ipsum dolor sit amet consectetur \nLorem ipsum dolor sit a\nLorem ipsum dolor sit amet \nLorem ipsum dolor sit ame\nLorem ipsum dolor sit ame\nLorem ipsum dolor sit amet co\nLorem ipsum dolor sit a\nLorem ipsum dolor sit amet consectetu\nLorem ipsum dolor sit ame\nLorem ipsum dolor sit amet consectetur \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsu\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit am\nLore\nLorem ipsum d\nL\nLorem ipsum dolor si",
+            "description": "Lorem ipsum dolor sit amet consectetur ad"
+          }
+        }
+      ]
+    }
+  ]
+}

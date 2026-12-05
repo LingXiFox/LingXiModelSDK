@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "1.0",
+  "corpus": "gemini-antigravity-session-stream",
+  "protocol": "google_gemini",
+  "turns": [
+    {
+      "index": 1,
+      "request": "turns/0001.request.json",
+      "response": "turns/0001.response.json",
+      "streamFrames": "turns/0001.frames.json",
+      "expectedStream": {
+        "id": null,
+        "text": "",
+        "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipi\n\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consec\n\n\n",
+        "toolCalls": [
+          {
+            "index": 0,
+            "id": "ag_call_0387",
+            "name": "run_command",
+            "arguments": {
+              "CommandLine": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consect",
+              "WaitMsBeforeAsync": 10000,
+              "toolSummary": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do ei"
+            }
+          }
+        ],
+        "signatures": [],
+        "finishReason": null,
+        "usage": {
+          "inputTokens": 38359,
+          "outputTokens": 475,
+          "totalTokens": 38834,
+          "reasoningTokens": null,
+          "cacheReadTokens": 294354,
+          "cacheWriteTokens": null
+        }
+      }
+    },
+    {
+      "index": 3,
+      "request": "turns/0003.request.json",
+      "response": "turns/0003.response.json",
+      "streamFrames": "turns/0003.frames.json",
+      "expectedStream": {
+        "id": null,
+        "text": "",
+        "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consecte\n\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna ali\n\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adi\n\n\n",
+        "toolCalls": [
+          {
+            "index": 0,
+            "id": "ag_call_0388",
+            "name": "run_command",
+            "arguments": {
+              "CommandLine": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem i",
+              "WaitMsBeforeAsync": 10000,
+              "toolSummary": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod "
+            }
+          }
+        ],
+        "signatures": [],
+        "finishReason": null,
+        "usage": {
+          "inputTokens": 3025,
+          "outputTokens": 963,
+          "totalTokens": 3988,
+          "reasoningTokens": null,
+          "cacheReadTokens": 332714,
+          "cacheWriteTokens": null
+        }
+      }
+    },
+    {
+      "index": 5,
+      "request": "turns/0005.request.json",
+      "response": "turns/0005.response.json",
+      "streamFrames": "turns/0005.frames.json",
+      "expectedStream": {
+        "id": null,
+        "text": "",
+        "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dol\n\n\n",
+        "toolCalls": [
+          {
+            "index": 0,
+            "id": "ag_call_0389",
+            "name": "read_file",
+            "arguments": {
+              "EndLine": 1540,
+              "Path": "Lorem ip",
+              "StartLine": 1475
+            }
+          }
+        ],
+        "signatures": [],
+        "finishReason": null,
+        "usage": {
+          "inputTokens": 3346,
+          "outputTokens": 355,
+          "totalTokens": 3701,
+          "reasoningTokens": null,
+          "cacheReadTokens": 333690,
+          "cacheWriteTokens": null
+        }
+      }
+    },
+    {
+      "index": 7,
+      "request": "turns/0007.request.json",
+      "response": "turns/0007.response.json",
+      "streamFrames": "turns/0007.frames.json",
+      "expectedStream": {
+        "id": null,
+        "text": "",
+        "thinking": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor\n\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incidid\n\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum d\n\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Lorem ipsum do\n\n\n",
+        "toolCalls": [
+          {
+            "index": 0,
+            "id": "ag_call_0390",
+            "name": "read_file",
+            "arguments": {
+              "EndLine": 360,
+              "Path": "Lorem ip",
+              "StartLine": 335
+            }
+          }
+        ],
+        "signatures": [],
+        "finishReason": null,
+        "usage": {
+          "inputTokens": 2861,
+          "outputTokens": 1000,
+          "totalTokens": 3861,
+          "reasoningTokens": null,
+          "cacheReadTokens": 335740,
+          "cacheWriteTokens": null
+        }
+      }
+    },
+    {
+      "index": 9,
+      "request": "turns/0009.request.json",
+      "response": "turns/0009.response.json",
+      "streamFrames": "turns/0009.frames.json",
+      "expectedStream": {
+        "id": null,
+        "text": "",
+        "thinking": "",
+        "toolCalls": [
+          {
+            "index": 0,
+            "id": "ag_call_0391",
+            "name": "run_command",
+            "arguments": {
+              "CommandLine": "Lorem ip\nLorem ipsum dolor sit amet consectetur adipisc\nLorem ipsum dolor sit amet c\nLorem ipsum dolor sit amet consectetur\nLorem ipsum dolor sit amet consectetur adipiscing elit \nLorem ipsum dolor sit amet consectetur adipisci\nLorem ipsum dolor sit amet consectetur\nLorem ipsum dolor sit amet consectetu\nLorem ipsum dolor sit amet consectetur adipi\nLorem ipsum dolor sit amet consectetur adip\nLorem ipsum dolor sit amet consectetur adipiscing\nLorem ipsum dolor sit amet consectetur adipi\nLorem ipsum dolor sit amet consectetur adipisci\nLorem ipsum dolor sit amet consectetur adipiscing \nLorem ipsum dolor sit amet consectetur adipiscing \nLorem ipsum dolor sit amet consectetur adipiscing eli\nLorem ipsum dolor sit amet consecte\nLorem ipsum dolor sit amet consec\nLorem ipsum dolor sit amet consect\nLorem ipsum dolor sit amet consectetu\nLorem ipsum dolor sit amet consectetur adipisci\nLorem ipsum dolor sit amet consectetur \nLorem ipsum dolor sit amet consectetur ad\nLorem ipsum dolor sit amet consec\nLorem ipsum dolor sit amet consectetur adipisci\nLorem ipsum dolor sit amet consectetur adipiscin\nLorem ipsum dolor sit amet consectetu\nLorem ipsum dolor sit amet consectetu",
+              "WaitMsBeforeAsync": 10000,
+              "toolSummary": "Lorem ipsum dolor sit amet consectetur a"
+            }
+          },
+          {
+            "index": 1,
+            "id": "ag_call_0392",
+            "name": "edit_file",
+            "arguments": {
+              "Path": "Lorem ip",
+              "Replacement": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore \nLorem ipsum dolor sit amet co\nLorem ipsum dolor sit amet consectetur adipisc\nLorem ipsum dolor sit amet consectet\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor in\nLorem ipsum dolor sit amet consectetur adipiscing \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et\nLorem ipsu\nLorem ipsum dolor sit amet consectetur adipiscing el\nLorem ipsum dolor s\nLorem ipsum dolor sit amet \nLorem ipsum dolor sit amet consect\nLorem ipsum dolor sit amet con\nLorem ipsum dolor sit amet cons\nLorem ipsum dolor sit amet consectetur adipiscing elit \nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididun\nLorem ipsum dolor s\nLorem ipsum dolo\nLorem ipsum dol\nLorem ipsum \nLorem ipsum dolor si\nLorem ipsum dolor sit amet consectetur a\nLorem ipsum dolor sit amet consectetu\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut l\nLorem ipsum dolor sit amet consectetur adipiscing elit\nLorem ipsum dolor sit amet consectetur adipiscing e\nLorem ipsum dolor sit amet consectetur adipisci\nLorem ipsum dolor sit amet consectetur adipiscing e\nLorem i\nLorem i\nLore",
+              "Target": "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod te\nLorem ipsum dolor sit amet co\nLorem ipsum dolor sit amet consectetur adipisc\nLorem ipsum dolor sit amet consectet\nLorem ipsum dolor sit amet consectetur adipiscin\nLorem ipsum dolor sit amet conse\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut la\nLorem ipsu\nLorem ip\nLorem ipsum dolor sit amet consectetur adipiscing \nLorem ipsum dolor\nLorem ipsum dolor sit ame\nLorem ipsum dolor sit amet conse\nLorem ipsum dolor sit amet c\nLorem ipsum dolor sit amet co\nLorem ipsum dolor sit amet consectetur adipiscing eli\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incidid\nLorem ipsum dolor\nLorem ipsum do\nLorem ipsum d\nLorem ipsu\nLorem ipsum dolor \nLorem ipsum dolor sit amet consectetur adipiscing e\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod te\nLorem ip\nLorem ipsum dolor sit amet consecte\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt \nLorem i\nLore"
+            }
+          },
+          {
+            "index": 2,
+            "id": "ag_call_0393",
+            "name": "edit_file",
+            "arguments": {
+              "Path": "Lorem ip",
+              "Replacement": "Lorem ipsum dolor sit amet consectetur adipiscing e\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod\nLorem ip\nLorem ipsum dolor sit amet consectetur adipiscing el\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do ",
+              "Target": "Lorem ipsum dolor sit amet consectetur adipiscin\nLorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut lab\nLorem ip"
+            }
+          }
+        ],
+        "signatures": [],
+        "finishReason": null,
+        "usage": {
+          "inputTokens": 9528,
+          "outputTokens": 1323,
+          "totalTokens": 10851,
+          "reasoningTokens": null,
+          "cacheReadTokens": 315396,
+          "cacheWriteTokens": null
+        }
+      }
+    }
+  ]
+}

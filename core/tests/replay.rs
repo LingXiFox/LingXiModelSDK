@@ -349,8 +349,11 @@ fn replay_translation_matches_independent_reference() {
     let mut checked = 0;
     for (corpus_id, entry) in corpora() {
         let protocol_name = entry["protocol"].as_str().unwrap();
-        if !matches!(protocol_name, "anthropic_messages" | "openai_responses") {
-            continue; // the independent reference implements only these two
+        if !matches!(
+            protocol_name,
+            "anthropic_messages" | "openai_responses" | "google_gemini" | "google_vertex_ai"
+        ) {
+            continue; // the independent reference translates only these
         }
         let dir = replay_root().join("corpora").join(&corpus_id);
         let proto = protocol(protocol_name);

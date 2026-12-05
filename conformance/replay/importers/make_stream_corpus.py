@@ -273,9 +273,77 @@ def responses_frames(response: dict) -> list[dict]:
     return frames
 
 
+
+
+def gemini_frames(response: dict) -> list[dict]:
+    """Build a Gemini streamGenerateContent SSE sequence from a recorded response.
+
+    Gemini streams one candidate chunk per frame and carries usageMetadata in
+    the final chunk, so the frame order below mirrors the wire format: parts
+    first, then the finish reason and usage together.
+    """
+    frames: list[dict] = []
+    candidate = (response.get("candidates") or [{}])[0]
+    parts = ((candidate.get("content") or {}).get("parts")) or []
+    for part in parts:
+        if part.get("thought") is True:
+            for piece in _split(part.get("text") or ""):
+                frames.append(
+                    _frame(
+                        None,
+                        {
+                            "candidates": [
+                                {"content": {"role": "model", "parts": [{"thought": True, "text": piece}]}}
+                            ]
+                        },
+                    )
+                )
+        elif isinstance(part.get("text"), str):
+            for piece in _split(part["text"]):
+                frames.append(
+                    _frame(
+                        None,
+                        {"candidates": [{"content": {"role": "model", "parts": [{"text": piece}]}}]},
+                    )
+                )
+        elif isinstance(part.get("functionCall"), dict):
+            call = part["functionCall"]
+            frames.append(
+                _frame(
+                    None,
+                    {
+                        "candidates": [
+                            {
+                                "content": {
+                                    "role": "model",
+                                    "parts": [
+                                        {
+                                            "functionCall": {
+                                                "name": call.get("name"),
+                                                "args": call.get("args", {}),
+                                                **({"id": call["id"]} if call.get("id") else {}),
+                                            }
+                                        }
+                                    ],
+                                }
+                            }
+                        ]
+                    },
+                )
+            )
+    final: dict = {"candidates": [{"content": {"role": "model", "parts": []}}]}
+    if candidate.get("finishReason"):
+        final["candidates"][0]["finishReason"] = candidate["finishReason"]
+    usage = response.get("usageMetadata")
+    if usage:
+        final["usageMetadata"] = usage
+    frames.append(_frame(None, final))
+    return frames
+
 BUILDERS = {
     "anthropic_messages": anthropic_frames,
     "openai_responses": responses_frames,
+    "google_gemini": gemini_frames,
 }
 
 

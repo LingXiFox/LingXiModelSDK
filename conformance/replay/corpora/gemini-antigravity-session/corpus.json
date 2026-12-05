@@ -1,0 +1,62 @@
+{
+  "id": "gemini-antigravity-session",
+  "protocol": "google_gemini",
+  "evidenceClass": "session_replay",
+  "source": {
+    "kind": "harness_session_store",
+    "harness": "antigravity-cli",
+    "collectedAt": "2026-12-05T04:14:04Z",
+    "redaction": "text_ids_and_opaque",
+    "originPath": "$HOME/.gemini/antigravity-cli/brain/e815c1b0-eefe-46f8-9bc4-d331dbca259b"
+  },
+  "completeness": {
+    "request": "reconstructed",
+    "response": "normalized",
+    "stream": "absent",
+    "notes": "Antigravity's trajectory database stores protobuf step blobs that cannot be decoded without the application's descriptors; this corpus comes from the plain-JSON transcript the CLI writes per conversation. Those records are the harness's normalized view of a model step: model name, token and cache counters, thinking text, visible content and tool calls. No HTTP body, headers, raw Gemini JSON or response id exists, so response.json is rebuilt field by field and is NOT wire traffic. Gemini sends no finishReason in this record set, so it is left unasserted. Tool calls carry no id in the transcript, so results are paired with calls positionally and the corpus asserts shape and roundtrip only. Records the harness marked as truncated, and steps carrying local media attachments, are excluded."
+  },
+  "capabilities": [
+    "long_context",
+    "multi_turn",
+    "parallel_tool_calls",
+    "prompt_cache_usage",
+    "reasoning",
+    "tool_results",
+    "usage_totals"
+  ],
+  "framing": "none",
+  "stream": false,
+  "turnCount": 5,
+  "files": {
+    "turns": [
+      {
+        "index": 1,
+        "request": "turns/0001.request.json",
+        "response": "turns/0001.response.json"
+      },
+      {
+        "index": 3,
+        "request": "turns/0003.request.json",
+        "response": "turns/0003.response.json"
+      },
+      {
+        "index": 5,
+        "request": "turns/0005.request.json",
+        "response": "turns/0005.response.json"
+      },
+      {
+        "index": 7,
+        "request": "turns/0007.request.json",
+        "response": "turns/0007.response.json"
+      },
+      {
+        "index": 9,
+        "request": "turns/0009.request.json",
+        "response": "turns/0009.response.json"
+      }
+    ],
+    "expectations": "expectations.json"
+  },
+  "sha256": "c9a0f1d2bb76d762ccb6429bffeea8cb886e63aaa61bcfd9df872b153d03d6ec",
+  "bytes": 164686
+}

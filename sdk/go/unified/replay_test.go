@@ -438,8 +438,10 @@ func TestReplayTranslationMatchesReference(t *testing.T) {
 	index := loadReplayIndex(t)
 	checked := 0
 	for _, entry := range index.Entries {
-		// The independent reference implements request translation for these two.
-		if entry.Protocol != "anthropic_messages" && entry.Protocol != "openai_responses" {
+		// The independent reference implements request translation for these.
+		switch entry.Protocol {
+		case "anthropic_messages", "openai_responses", "google_gemini", "google_vertex_ai":
+		default:
 			continue
 		}
 		dir := filepath.Join(replayDir, "corpora", entry.ID)

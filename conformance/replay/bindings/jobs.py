@@ -18,7 +18,12 @@ ROOT = Path(__file__).resolve().parents[3]
 REPLAY = ROOT / "conformance" / "replay"
 CORPORA = REPLAY / "corpora"
 
-TRANSLATABLE = ("anthropic_messages", "openai_responses")
+TRANSLATABLE = (
+    "anthropic_messages",
+    "openai_responses",
+    "google_gemini",
+    "google_vertex_ai",
+)
 
 
 def load(path: Path):

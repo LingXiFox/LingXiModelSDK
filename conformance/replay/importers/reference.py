@@ -191,10 +191,218 @@ def openai_responses(raw: dict) -> dict:
     }
 
 
+# --------------------------------------------------------------------------
+# Google Gemini (generateContent) — transcribed from the public wire format
+# --------------------------------------------------------------------------
+#
+# Gemini differs from the other protocols in two ways the LMP mapping must
+# state explicitly:
+#   * a functionCall carries no id, so a normalized tool-call id only goes on
+#     the wire when it is a real caller id (not empty, not equal to the
+#     function name, and not the synthetic "gemini-part:" form the normalizer
+#     invents when the provider sent none);
+#   * a functionResponse must name the function it answers, so the translator
+#     has to remember which name each normalized call id belonged to.
+
+
+def google_gemini(raw: dict) -> dict:
+    candidates = raw.get("candidates") or []
+    if not candidates:
+        raise ValueError("missing candidates[0]")
+    cand = candidates[0]
+    content: list[dict] = []
+    parts = ((cand.get("content") or {}).get("parts")) or []
+    for index, part in enumerate(parts):
+        signature = part.get("thoughtSignature")
+        if isinstance(part.get("text"), str):
+            if part.get("thought") is True:
+                entry = {"type": "thinking", "thinking": part["text"]}
+            else:
+                entry = {"type": "text", "text": part["text"]}
+            if signature is not None:
+                entry["signature"] = signature
+            content.append(entry)
+        elif isinstance(part.get("functionCall"), dict):
+            call = part["functionCall"]
+            name = call.get("name")
+            if not isinstance(name, str):
+                raise ValueError("functionCall missing name")
+            args = call.get("args")
+            entry = {
+                "type": "tool_call",
+                "id": call.get("id") or f"gemini-part:{index}:{name}",
+                "name": name,
+                "arguments": args if args is not None else {},
+            }
+            if signature is not None:
+                entry["signature"] = signature
+            content.append(entry)
+        elif signature is not None:
+            raise ValueError("Gemini returned a signature on an unsupported part")
+
+    usage = raw.get("usageMetadata") or {}
+    return {
+        # A Gemini response carries neither a response id nor a model name.
+        "id": None,
+        "model": None,
+        "content": content,
+        "finishReason": _str(cand.get("finishReason")),
+        "usage": {
+            "inputTokens": _int(usage.get("promptTokenCount")),
+            "outputTokens": _int(usage.get("candidatesTokenCount")),
+            "totalTokens": _int(usage.get("totalTokenCount")),
+            "reasoningTokens": _opt_int(usage.get("thoughtsTokenCount")),
+            "cacheReadTokens": _opt_int(usage.get("cachedContentTokenCount")),
+            "cacheWriteTokens": None,
+        },
+    }
+
+
+def gemini_request(request: dict) -> dict:
+    system_parts: list[dict] = []
+    contents: list[dict] = []
+    calls: dict[str, tuple[str, bool]] = {}
+    previous_role: str | None = None
+
+    def unsupported(feature: str):
+        raise ValueError("unsupported feature " + feature + " for google_gemini")
+
+    for message in request.get("messages") or []:
+        role = message.get("role")
+        blocks = message.get("content") or []
+        if role == "system":
+            for block in blocks:
+                if block.get("type") != "text" or block.get("signature") is not None:
+                    unsupported("system_content")
+                system_parts.append({"text": block.get("text", "")})
+            continue
+
+        if role == "assistant":
+            calls.clear()
+            wire_role = "model"
+        else:
+            wire_role = "user"
+
+        parts: list[dict] = []
+        for block in blocks:
+            kind = block.get("type")
+            signature = block.get("signature")
+            if kind == "text":
+                part = {"text": block.get("text", "")}
+            elif kind in ("image_base64", "audio"):
+                part = {"inlineData": {"mimeType": block.get("mediaType"), "data": block.get("data")}}
+                signature = None
+            elif kind == "image_url":
+                unsupported("image_url")
+            elif kind == "thinking":
+                part = {"thought": True, "text": block.get("thinking", "")}
+            elif kind == "tool_call":
+                call_id = block.get("id") or ""
+                name = block.get("name") or ""
+                wire_id = bool(call_id) and call_id != name and not call_id.startswith("gemini-part:")
+                if call_id in calls:
+                    unsupported("duplicate_tool_call_id")
+                calls[call_id] = (name, wire_id)
+                call = {"name": name, "args": block.get("arguments", {})}
+                if wire_id:
+                    call["id"] = call_id
+                part = {"functionCall": call}
+            elif kind == "tool_result":
+                call_id = block.get("toolCallId") or ""
+                if call_id not in calls:
+                    unsupported("unmatched_tool_result")
+                name, wire_id = calls[call_id]
+                key = "error" if block.get("isError") else "content"
+                response = {"name": name, "response": {key: block.get("content", "")}}
+                if wire_id:
+                    response["id"] = call_id
+                part = {"functionResponse": response}
+                signature = None
+            else:
+                unsupported(kind or "unknown_block")
+            if signature is not None:
+                part["thoughtSignature"] = signature
+            parts.append(part)
+
+        if role == "tool" and previous_role == "tool" and contents:
+            contents[-1]["parts"].extend(parts)
+        else:
+            contents.append({"role": wire_role, "parts": parts})
+        previous_role = role
+
+    body: dict = {"contents": contents}
+    if system_parts:
+        body["systemInstruction"] = {"parts": system_parts}
+
+    generation: dict = {}
+    if request.get("maxTokens") is not None:
+        generation["maxOutputTokens"] = request["maxTokens"]
+    if request.get("temperature") is not None:
+        generation["temperature"] = request["temperature"]
+    response_format = request.get("responseFormat")
+    if isinstance(response_format, dict):
+        kind = response_format.get("type")
+        if kind == "json_object":
+            generation["responseMimeType"] = "application/json"
+        elif kind == "json_schema":
+            generation["responseMimeType"] = "application/json"
+            generation["responseSchema"] = response_format.get("schema")
+    thinking = request.get("thinking")
+    if isinstance(thinking, dict):
+        budget = thinking.get("budgetTokens")
+        effort = thinking.get("effort")
+        if budget is not None and effort is not None:
+            unsupported("thinking_budget_and_effort")
+        if budget is not None:
+            generation["thinkingConfig"] = {"thinkingBudget": budget, "includeThoughts": True}
+        elif effort is not None:
+            if effort not in ("minimal", "low", "medium", "high"):
+                unsupported("thinking_effort")
+            generation["thinkingConfig"] = {"thinkingLevel": effort.upper(), "includeThoughts": True}
+    if generation:
+        body["generationConfig"] = generation
+
+    tools = request.get("tools") or []
+    if tools:
+        body["tools"] = [
+            {
+                "functionDeclarations": [
+                    {
+                        "name": tool.get("name"),
+                        "description": tool.get("description"),
+                        "parameters": tool.get("parameters"),
+                    }
+                    for tool in tools
+                ]
+            }
+        ]
+
+    tool_choice = request.get("toolChoice")
+    if tool_choice is not None:
+        if not tools:
+            unsupported("tool_choice_without_tools")
+        config: dict = {}
+        if tool_choice == "auto":
+            config["mode"] = "AUTO"
+        elif tool_choice == "none":
+            config["mode"] = "NONE"
+        elif tool_choice == "required":
+            config["mode"] = "ANY"
+        elif isinstance(tool_choice, dict) and "tool" in tool_choice:
+            config["mode"] = "ANY"
+            config["allowedFunctionNames"] = [tool_choice["tool"]]
+        else:
+            unsupported("tool_choice")
+        body["toolConfig"] = {"functionCallingConfig": config}
+
+    return body
+
 NORMALIZERS = {
     "anthropic_messages": anthropic_messages,
     "openai_chat_completions": openai_chat_completions,
     "openai_responses": openai_responses,
+    "google_gemini": google_gemini,
+    "google_vertex_ai": google_gemini,
 }
 
 
@@ -305,9 +513,143 @@ def responses_request(request: dict) -> dict:
     return {"model": request.get("model"), "input": items}
 
 
+# --------------------------------------------------------------------------
+# OpenAI Chat Completions — request side, transcribed from the wire format
+# --------------------------------------------------------------------------
+#
+# Chat Completions carries one tool result per message, so every ToolResult
+# block becomes its own role=tool message; folding several results into one
+# message would silently drop all but the last call id. Thinking blocks have no
+# representation on this protocol and are not forwarded.
+
+
+def chat_request(request: dict) -> dict:
+    messages: list[dict] = []
+
+    def unsupported(feature: str):
+        raise ValueError("unsupported feature " + feature + " for openai_chat_completions")
+
+    for message in request.get("messages") or []:
+        role = message.get("role")
+        wire_role = {"system": "system", "user": "user", "assistant": "assistant", "tool": "tool"}.get(role)
+        if wire_role is None:
+            unsupported("role " + str(role))
+
+        text_parts: list[str] = []
+        multi_parts: list[dict] = []
+        has_non_text = False
+        tool_calls: list[dict] = []
+        tool_results: list[tuple[str, str]] = []
+
+        for block in message.get("content") or []:
+            kind = block.get("type")
+            if kind == "text":
+                text = block.get("text", "")
+                text_parts.append(text)
+                multi_parts.append({"type": "text", "text": text})
+            elif kind == "image_url":
+                has_non_text = True
+                multi_parts.append({"type": "image_url", "image_url": {"url": block.get("url")}})
+            elif kind == "image_base64":
+                has_non_text = True
+                media = block.get("mediaType")
+                data = block.get("data")
+                multi_parts.append(
+                    {"type": "image_url", "image_url": {"url": "data:" + str(media) + ";base64," + str(data)}}
+                )
+            elif kind == "tool_call":
+                tool_calls.append(
+                    {
+                        "id": block.get("id"),
+                        "type": "function",
+                        "function": {
+                            "name": block.get("name"),
+                            "arguments": _json_compact(block.get("arguments", {})),
+                        },
+                    }
+                )
+            elif kind == "tool_result":
+                tool_results.append((block.get("toolCallId") or "", block.get("content", "")))
+            elif kind == "audio":
+                unsupported("audio_block")
+            elif kind == "thinking":
+                continue
+            else:
+                unsupported(kind or "unknown_block")
+
+        if text_parts or has_non_text or tool_calls:
+            entry: dict = {"role": wire_role}
+            entry["content"] = multi_parts if has_non_text else "".join(text_parts)
+            if tool_calls:
+                entry["tool_calls"] = tool_calls
+            messages.append(entry)
+        for call_id, content in tool_results:
+            messages.append({"role": "tool", "tool_call_id": call_id, "content": content})
+
+    body: dict = {"model": request.get("model"), "messages": messages}
+    if request.get("maxTokens") is not None:
+        body["max_tokens"] = request["maxTokens"]
+    if request.get("temperature") is not None:
+        body["temperature"] = request["temperature"]
+
+    thinking = request.get("thinking")
+    if isinstance(thinking, dict):
+        if thinking.get("budgetTokens") is not None:
+            unsupported("budget_tokens")
+        if thinking.get("effort") is not None:
+            body["reasoning_effort"] = thinking["effort"]
+
+    tools = request.get("tools") or []
+    if tools:
+        body["tools"] = [
+            {
+                "type": "function",
+                "function": {
+                    "name": tool.get("name"),
+                    "description": tool.get("description"),
+                    "parameters": tool.get("parameters"),
+                },
+            }
+            for tool in tools
+        ]
+
+    tool_choice = request.get("toolChoice")
+    if tool_choice is not None:
+        if tool_choice == "auto":
+            body["tool_choice"] = "auto"
+        elif tool_choice == "none":
+            body["tool_choice"] = "none"
+        elif tool_choice == "required":
+            body["tool_choice"] = "required"
+        elif isinstance(tool_choice, dict) and "tool" in tool_choice:
+            body["tool_choice"] = {"type": "function", "function": {"name": tool_choice["tool"]}}
+        else:
+            unsupported("tool_choice")
+
+    response_format = request.get("responseFormat")
+    if isinstance(response_format, dict):
+        kind = response_format.get("type")
+        if kind == "json_object":
+            body["response_format"] = {"type": "json_object"}
+        elif kind == "json_schema":
+            body["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {
+                    "name": response_format.get("name"),
+                    "schema": response_format.get("schema"),
+                    "strict": response_format.get("strict"),
+                },
+            }
+
+    return body
+
 REQUEST_TRANSLATORS = {
     "anthropic_messages": anthropic_request,
+    "openai_chat_completions": chat_request,
+    "azure_openai": chat_request,
     "openai_responses": responses_request,
+    "google_gemini": gemini_request,
+    "google_vertex_ai": gemini_request,
 }
 
 

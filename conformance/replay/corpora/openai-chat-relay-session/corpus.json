@@ -1,0 +1,45 @@
+{
+  "id": "openai-chat-relay-session",
+  "protocol": "openai_chat_completions",
+  "evidenceClass": "session_replay",
+  "source": {
+    "kind": "harness_session_store",
+    "harness": "billion-context-relay",
+    "collectedAt": "2026-12-05T04:24:59Z",
+    "redaction": "text_ids_and_opaque",
+    "originPath": "$HOME/.local/share/billion-context/sessions/openai/api.exaone.ai_523fb0f495c7ad89bd389adc.json"
+  },
+  "completeness": {
+    "request": "reconstructed",
+    "response": "normalized",
+    "stream": "absent",
+    "notes": "The relay stores the conversation it forwarded: protocol, upstream origin, wire order of every block, real tool-call ids, reasoning content and token accounting. It does not store the upstream HTTP body, so response.json is rebuilt field by field and is NOT wire traffic. No finish reason is recorded, so it is left unasserted. Messages the relay marked as blocked are excluded. Tool arguments arrive as JSON text and are re-serialized the way the protocol requires."
+  },
+  "capabilities": [
+    "long_context",
+    "multi_turn",
+    "reasoning",
+    "tool_results",
+    "usage_totals"
+  ],
+  "framing": "none",
+  "stream": false,
+  "turnCount": 2,
+  "files": {
+    "turns": [
+      {
+        "index": 1,
+        "request": "turns/0001.request.json",
+        "response": "turns/0001.response.json"
+      },
+      {
+        "index": 3,
+        "request": "turns/0003.request.json",
+        "response": "turns/0003.response.json"
+      }
+    ],
+    "expectations": "expectations.json"
+  },
+  "sha256": "570d372e4d7b52f09f697249b842df322737f115dc29ce36c9167c2c1ea8ff72",
+  "bytes": 50971
+}

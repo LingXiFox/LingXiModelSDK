@@ -237,7 +237,12 @@ class ReplayTests(unittest.TestCase):
     def test_translation_matches_reference(self) -> None:
         checked = 0
         for entry in _index():
-            if entry["protocol"] not in ("anthropic_messages", "openai_responses"):
+            if entry["protocol"] not in (
+                "anthropic_messages",
+                "openai_responses",
+                "google_gemini",
+                "google_vertex_ai",
+            ):
                 continue
             directory = REPLAY / "corpora" / entry["id"]
             for turn in entry["files"]["turns"]:

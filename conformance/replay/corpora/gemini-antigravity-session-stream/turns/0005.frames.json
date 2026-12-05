@@ -1,0 +1,117 @@
+[
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"Lorem ipsum\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" dolo\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"r sit amet consec\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"tet\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"ur adipiscing elit sed \"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"do eius\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"mod tempor \"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"incid\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"idunt ut labore e\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"t d\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"olore magna aliqua. Lor\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"em ipsu\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"m dolor sit\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" amet\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" consectetur adip\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"isc\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"ing elit sed do eiusmod\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" tempor\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" incididunt\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\" ut l\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"thought\":true,\"text\":\"abore et dol\\n\\n\\n\"}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[{\"functionCall\":{\"name\":\"read_file\",\"args\":{\"EndLine\":1540,\"Path\":\"Lorem ip\",\"StartLine\":1475},\"id\":\"ag_call_0389\"}}]}}]}",
+    "id": null
+  },
+  {
+    "event": null,
+    "data": "{\"candidates\":[{\"content\":{\"role\":\"model\",\"parts\":[]}}],\"usageMetadata\":{\"promptTokenCount\":3346,\"candidatesTokenCount\":355,\"totalTokenCount\":3701,\"cachedContentTokenCount\":333690}}",
+    "id": null
+  }
+]

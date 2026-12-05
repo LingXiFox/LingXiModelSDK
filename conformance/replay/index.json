@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0",
-  "generatedAt": "2026-12-05T02:52:39Z",
+  "generatedAt": "2026-12-05T04:24:59Z",
   "entries": [
     {
       "id": "anthropic-claude-code-wire",
@@ -135,6 +135,182 @@
       },
       "sha256": "7b8e647449d88d38398336487c1d1821412f741222f9966ab03976efec95ff03",
       "bytes": 364094
+    },
+    {
+      "id": "gemini-antigravity-session",
+      "protocol": "google_gemini",
+      "evidenceClass": "session_replay",
+      "source": {
+        "kind": "harness_session_store",
+        "harness": "antigravity-cli",
+        "collectedAt": "2026-12-05T04:14:04Z",
+        "redaction": "text_ids_and_opaque",
+        "originPath": "$HOME/.gemini/antigravity-cli/brain/e815c1b0-eefe-46f8-9bc4-d331dbca259b"
+      },
+      "completeness": {
+        "request": "reconstructed",
+        "response": "normalized",
+        "stream": "absent",
+        "notes": "Antigravity's trajectory database stores protobuf step blobs that cannot be decoded without the application's descriptors; this corpus comes from the plain-JSON transcript the CLI writes per conversation. Those records are the harness's normalized view of a model step: model name, token and cache counters, thinking text, visible content and tool calls. No HTTP body, headers, raw Gemini JSON or response id exists, so response.json is rebuilt field by field and is NOT wire traffic. Gemini sends no finishReason in this record set, so it is left unasserted. Tool calls carry no id in the transcript, so results are paired with calls positionally and the corpus asserts shape and roundtrip only. Records the harness marked as truncated, and steps carrying local media attachments, are excluded."
+      },
+      "capabilities": [
+        "long_context",
+        "multi_turn",
+        "parallel_tool_calls",
+        "prompt_cache_usage",
+        "reasoning",
+        "tool_results",
+        "usage_totals"
+      ],
+      "framing": "none",
+      "stream": false,
+      "turnCount": 5,
+      "files": {
+        "turns": [
+          {
+            "index": 1,
+            "request": "turns/0001.request.json",
+            "response": "turns/0001.response.json"
+          },
+          {
+            "index": 3,
+            "request": "turns/0003.request.json",
+            "response": "turns/0003.response.json"
+          },
+          {
+            "index": 5,
+            "request": "turns/0005.request.json",
+            "response": "turns/0005.response.json"
+          },
+          {
+            "index": 7,
+            "request": "turns/0007.request.json",
+            "response": "turns/0007.response.json"
+          },
+          {
+            "index": 9,
+            "request": "turns/0009.request.json",
+            "response": "turns/0009.response.json"
+          }
+        ],
+        "expectations": "expectations.json"
+      },
+      "sha256": "c9a0f1d2bb76d762ccb6429bffeea8cb886e63aaa61bcfd9df872b153d03d6ec",
+      "bytes": 164686
+    },
+    {
+      "id": "gemini-antigravity-session-stream",
+      "schemaVersion": "1.0",
+      "protocol": "google_gemini",
+      "evidenceClass": "synthetic_mock",
+      "source": {
+        "kind": "spec_derived",
+        "harness": "conformance/replay/importers/make_stream_corpus.py",
+        "harnessVersion": "1",
+        "collectedAt": "2026-12-05T04:14:04Z",
+        "redaction": "text_ids_and_opaque",
+        "originPath": "conformance/replay/corpora/gemini-antigravity-session"
+      },
+      "completeness": {
+        "request": "reconstructed",
+        "response": "normalized",
+        "stream": "reconstructed",
+        "notes": "Streaming frames are reconstructed from the recorded non-streaming responses using the provider streaming spec; no SSE bytes were captured on the source host. Text, thinking, tool arguments and usage are the recorded values, and every turn is checked to fold back into the same message as the recorded response, but this corpus must never be cited as original wire traffic."
+      },
+      "capabilities": [
+        "long_context",
+        "multi_turn",
+        "parallel_tool_calls",
+        "prompt_cache_usage",
+        "reasoning",
+        "tool_results",
+        "usage_totals"
+      ],
+      "framing": "sse",
+      "stream": true,
+      "turnCount": 5,
+      "files": {
+        "turns": [
+          {
+            "index": 1,
+            "request": "turns/0001.request.json",
+            "response": "turns/0001.response.json",
+            "streamFrames": "turns/0001.frames.json"
+          },
+          {
+            "index": 3,
+            "request": "turns/0003.request.json",
+            "response": "turns/0003.response.json",
+            "streamFrames": "turns/0003.frames.json"
+          },
+          {
+            "index": 5,
+            "request": "turns/0005.request.json",
+            "response": "turns/0005.response.json",
+            "streamFrames": "turns/0005.frames.json"
+          },
+          {
+            "index": 7,
+            "request": "turns/0007.request.json",
+            "response": "turns/0007.response.json",
+            "streamFrames": "turns/0007.frames.json"
+          },
+          {
+            "index": 9,
+            "request": "turns/0009.request.json",
+            "response": "turns/0009.response.json",
+            "streamFrames": "turns/0009.frames.json"
+          }
+        ],
+        "expectations": "expectations.json"
+      },
+      "sha256": "da1c577c7709091219217e2e0cb27e89fba4e9442d88c86706a2a78ad1861574",
+      "bytes": 241821
+    },
+    {
+      "id": "openai-chat-relay-session",
+      "protocol": "openai_chat_completions",
+      "evidenceClass": "session_replay",
+      "source": {
+        "kind": "harness_session_store",
+        "harness": "billion-context-relay",
+        "collectedAt": "2026-12-05T04:24:59Z",
+        "redaction": "text_ids_and_opaque",
+        "originPath": "$HOME/.local/share/billion-context/sessions/openai/api.exaone.ai_523fb0f495c7ad89bd389adc.json"
+      },
+      "completeness": {
+        "request": "reconstructed",
+        "response": "normalized",
+        "stream": "absent",
+        "notes": "The relay stores the conversation it forwarded: protocol, upstream origin, wire order of every block, real tool-call ids, reasoning content and token accounting. It does not store the upstream HTTP body, so response.json is rebuilt field by field and is NOT wire traffic. No finish reason is recorded, so it is left unasserted. Messages the relay marked as blocked are excluded. Tool arguments arrive as JSON text and are re-serialized the way the protocol requires."
+      },
+      "capabilities": [
+        "long_context",
+        "multi_turn",
+        "reasoning",
+        "tool_results",
+        "usage_totals"
+      ],
+      "framing": "none",
+      "stream": false,
+      "turnCount": 2,
+      "files": {
+        "turns": [
+          {
+            "index": 1,
+            "request": "turns/0001.request.json",
+            "response": "turns/0001.response.json"
+          },
+          {
+            "index": 3,
+            "request": "turns/0003.request.json",
+            "response": "turns/0003.response.json"
+          }
+        ],
+        "expectations": "expectations.json"
+      },
+      "sha256": "570d372e4d7b52f09f697249b842df322737f115dc29ce36c9167c2c1ea8ff72",
+      "bytes": 50971
     },
     {
       "id": "openai-codex-session",
