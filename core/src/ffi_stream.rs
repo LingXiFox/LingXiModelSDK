@@ -116,6 +116,9 @@ pub struct LingxiStream {
     notify: Arc<Notify>,
     last_error: Mutex<Option<String>>,
     closed: AtomicBool,
+    /// A terminal failure has already been reported for this handle, so a
+    /// later read must end quietly instead of repeating it.
+    terminal_seen: AtomicBool,
     unified: bool,
     id: u64,
 }
@@ -215,6 +218,7 @@ pub extern "C" fn lingxi_stream_open(request_json_utf8: *const c_char) -> *mut L
                 notify,
                 last_error: Mutex::new(None),
                 closed: AtomicBool::new(false),
+                terminal_seen: AtomicBool::new(false),
                 unified: request.unified,
                 id: 0,
             },
@@ -309,18 +313,26 @@ pub extern "C" fn lingxi_stream_next(ptr: *mut LingxiStream, timeout_ms: u64) ->
             if closed {
                 return error_envelope("invalid_handle", "stream handle is closed");
             }
+            // A unified stream delivers its terminal failure as an error event;
+            // remember it so the following read ends quietly instead of
+            // reporting the cancellation a second time.
+            if event.get("type").and_then(|value| value.as_str()) == Some("error") {
+                stream.terminal_seen.store(true, Ordering::SeqCst);
+            }
             to_c_json(json!({"ok": true, "event": event}))
         }
         Ok(None) => {
             if closed {
                 return error_envelope("invalid_handle", "stream handle is closed");
             }
-            if cancelled {
+            if cancelled && !stream.terminal_seen.load(Ordering::SeqCst) {
+                stream.terminal_seen.store(true, Ordering::SeqCst);
                 return error_envelope("cancelled", "stream cancelled");
             }
             to_c_json(json!({"ok": true, "done": true}))
         }
         Err(message) => {
+            stream.terminal_seen.store(true, Ordering::SeqCst);
             stream.record_error(message.clone());
             // Release the upstream connection immediately on failure.
             *guard = None;
