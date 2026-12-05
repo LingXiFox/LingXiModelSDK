@@ -73,12 +73,19 @@ class Problems:
 
 
 def corpus_sha256(corpus_dir: Path) -> tuple[str, int]:
+    """Hash the corpus bytes with newlines normalised to LF.
+
+    A checkout that rewrites newlines must not invalidate a corpus hash: the
+    evidence is the content, not the line-ending convention. .gitattributes
+    keeps the files byte-identical, and this keeps a stray CRLF from failing a
+    clean Windows checkout for a reason unrelated to the corpus.
+    """
     digest = hashlib.sha256()
     total = 0
     for path in sorted(corpus_dir.rglob("*")):
         if not path.is_file() or path.name == "corpus.json":
             continue
-        data = path.read_bytes()
+        data = path.read_bytes().replace(b"\r\n", b"\n")
         total += len(data)
         digest.update(path.relative_to(corpus_dir).as_posix().encode("utf-8"))
         digest.update(b"\x00")

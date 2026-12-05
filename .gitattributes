@@ -1,0 +1,27 @@
+# Evidence and conformance data must be byte-identical on every platform.
+# Without this, Git on Windows checks these files out with CRLF, the recorded
+# corpus hash no longer matches the bytes on disk, and the validator fails on a
+# clean checkout.
+conformance/**            text=false eol=lf
+registry/registry.json     text=false eol=lf
+schemas/**                text=false eol=lf
+specs/**                  text=false eol=lf
+docs/sbom.json            text=false eol=lf
+docs/agent-load.json      text=false eol=lf
+
+# Line endings stay LF for everything else that is read as text.
+*.sh                      text eol=lf
+*.py                      text eol=lf
+*.rs                      text eol=lf
+*.go                      text eol=lf
+*.ts                      text eol=lf
+*.swift                   text eol=lf
+*.java                    text eol=lf
+*.kt                      text eol=lf
+*.cs                      text eol=lf
+*.dart                    text eol=lf
+*.hpp                     text eol=lf
+*.cpp                     text eol=lf
+*.md                      text eol=lf
+*.yml                     text eol=lf
+*.json                    text eol=lf

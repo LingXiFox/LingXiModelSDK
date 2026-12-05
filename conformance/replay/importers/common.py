@@ -34,13 +34,19 @@ def dump_json(path: Path, value) -> None:
 
 
 def corpus_sha256(corpus_dir: Path) -> tuple[str, int]:
-    """Stable hash over the corpus files that carry evidence (not the index)."""
+    """Stable hash over the corpus files that carry evidence (not the index).
+
+    Newlines are normalised to LF so a checkout that rewrites them cannot change
+    the recorded hash; .gitattributes keeps the committed bytes LF as well.
+    """
     digest = hashlib.sha256()
     total = 0
     for path in sorted(corpus_dir.rglob("*")):
         if not path.is_file() or path.name == "corpus.json":
             continue
-        data = path.read_bytes()
+        data = path.read_bytes().replace(b"
+", b"
+")
         total += len(data)
         digest.update(path.relative_to(corpus_dir).as_posix().encode("utf-8"))
         digest.update(b"\x00")
