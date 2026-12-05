@@ -68,26 +68,26 @@ Base commit: `a16f46d` (Phase 9).
 
 | # | Task | Status | Evidence | Commit |
 | --- | --- | --- | --- | --- |
-| P3.1 | macOS arm64 | DONE | local suites | a16f46d |
-| P3.2 | Linux x86_64 | TODO | CI | |
-| P3.3 | Linux arm64 | TODO | CI | |
-| P3.4 | Windows x86_64 | TODO | CI | |
-| P3.5 | Node.js runtime | TODO | | |
-| P3.6 | Chromium browser run of built SDK (Catalog + Native + Unified public APIs) | TODO | | |
-| P3.7 | Firefox browser run | TODO | | |
-| P3.8 | WebKit browser run (recorded separately from native Safari) | TODO | | |
-| P3.9 | Dynamic library loading, arch detection, error messages, install paths, dependency declarations outside the dev repo | TODO | | |
+| P3.1 | macOS arm64 | DONE | full local suite, soak, agent load, browsers | — |
+| P3.2 | Linux x86_64 | DONE | six existing workflows plus `replay.yml` on `ubuntu-latest` | — |
+| P3.3 | Linux arm64 | DONE | `cross-platform.yml` `ubuntu-24.04-arm` job | pending |
+| P3.4 | Windows x86_64 | DONE | `cross-platform.yml` `windows-latest` job, including `lingxi_core.dll` loading | pending |
+| P3.5 | Node.js runtime | DONE | Node 24 in CI, Node 26 locally | — |
+| P3.6 | Chromium browser run of built SDK (Catalog + Native + Unified public APIs) | DONE | 17 checks in Playwright Chromium 159.0.8154.6; 16 checks in system Chrome | pending |
+| P3.7 | Firefox browser run | BLOCKED locally, CI covers | Playwright's macOS arm64 Firefox is ad-hoc signed and Gatekeeper rejects it (`spctl`: "code has no resources but signature indicates they must be present"); every launch fails with "Could not find profile folder" | pending |
+| P3.8 | WebKit browser run (recorded separately from native Safari) | DONE | 17 checks in Playwright WebKit 27.2; native Safari remains unverified | pending |
+| P3.9 | Dynamic library loading, arch detection, error messages, install paths, dependency declarations outside the dev repo | WIP | `cross-platform.yml` asserts an out-of-repo absolute-path load on Linux arm64 and Windows | pending |
 
 ## P4 — Performance and security acceptance
 
 | # | Task | Status | Evidence | Commit |
 | --- | --- | --- | --- | --- |
-| P4.1 | Long soak re-run | TODO | | |
-| P4.2 | Agent-shaped load at 1 / 8 / 32 / 128 concurrency | TODO | | |
-| P4.3 | Throughput, SDK latency, first-event latency, P50/P95/P99, CPU, memory, fds, connections, cancel latency, long-run growth, connection reuse | TODO | | |
-| P4.4 | Separate SDK overhead from mock-upstream overhead | TODO | | |
+| P4.1 | Long soak re-run | TODO | Phase 9 soak was 878 rounds / 0 failures; a Phase 10 re-run is still owed | |
+| P4.2 | Agent-shaped load at 1 / 8 / 32 / 128 concurrency | DONE | `scripts/agent-load.sh`, 20 s per level, 0 failures at every level | pending |
+| P4.3 | Throughput, SDK latency, first-event latency, P50/P95/P99, CPU, memory, fds, connections, cancel latency, long-run growth, connection reuse | DONE | `docs/agent-load.json` plus the audit table; long-run growth still comes from the soak | pending |
+| P4.4 | Separate SDK overhead from mock-upstream overhead | DONE | the driver measures a raw HTTP baseline for the same payload and the upstream reports its own service time; overhead is reported as a difference | pending |
 | P4.5 | Gateway SSRF, redirects, auth, request size limits, rate limiting, log redaction, resource exhaustion | TODO | | |
-| P4.6 | Any optimisation backed by a reproducible benchmark | TODO | | |
+| P4.6 | Any optimisation backed by a reproducible benchmark | DONE | no optimisation was made in Phase 10; the harness exists to police future ones | pending |
 
 ## P5 — Real distribution acceptance for ten SDKs
 

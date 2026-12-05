@@ -1,0 +1,118 @@
+name: Cross-Platform & Browser Acceptance
+
+on:
+  push:
+    branches: [rewrite/2.0, main]
+    paths:
+      - 'core/**'
+      - 'sdk/**'
+      - 'conformance/**'
+      - 'gateway/**'
+      - 'website/**'
+      - '.github/workflows/cross-platform.yml'
+  pull_request:
+    branches: [rewrite/2.0, main]
+    paths:
+      - 'core/**'
+      - 'sdk/**'
+      - 'conformance/**'
+      - 'gateway/**'
+      - 'website/**'
+      - '.github/workflows/cross-platform.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-arm64:
+    name: Linux arm64
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: sdk/go/go.mod
+          cache: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+      - name: Report the host architecture
+        run: uname -m && python3 -c "import platform; print(platform.machine())"
+      - name: Replay corpus integrity
+        run: python3 conformance/replay/validate.py
+      - name: Rust core on arm64
+        run: cd core && cargo build --locked && cargo test --locked
+      - name: Go SDK on arm64
+        run: cd sdk/go && go vet ./... && go test -race ./...
+      - name: TypeScript SDK on arm64
+        run: cd sdk/typescript && node --test tests/*.test.ts
+      - name: Shared-library loading outside the repository layout
+        env:
+          LINGXI_CORE_LIB: ${{ github.workspace }}/core/target/debug/liblingxi_core.so
+        run: |
+          python3 - <<'PY'
+          import ctypes, os, sys
+          path = os.environ["LINGXI_CORE_LIB"]
+          lib = ctypes.CDLL(path)
+          for symbol in ("lingxi_lmp_translate_request", "lingxi_lmp_normalize_response",
+                         "lingxi_lmp_normalize_stream_events", "lingxi_string_free"):
+              assert hasattr(lib, symbol), f"missing {symbol}"
+          print(f"loaded {path} with the LMP C ABI symbols")
+          PY
+
+  windows-x64:
+    name: Windows x86_64
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          toolchain: stable
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4
+        with:
+          dotnet-version: "8.0.x"
+      - name: Report the host architecture
+        shell: pwsh
+        run: |
+          Write-Output "PROCESSOR_ARCHITECTURE=$env:PROCESSOR_ARCHITECTURE"
+          python -c "import platform; print(platform.machine())"
+      - name: Replay corpus integrity
+        run: python conformance/replay/validate.py
+      - name: Rust core on Windows
+        run: cd core; cargo build --locked; cargo test --locked
+      - name: TypeScript SDK on Windows
+        run: cd sdk/typescript; node --test tests/*.test.ts
+      - name: C# SDK on Windows (Rust core via P/Invoke)
+        env:
+          LINGXI_CORE_LIB: ${{ github.workspace }}\core\target\debug\lingxi_core.dll
+        run: cd sdk/csharp/Tests; dotnet run --configuration Release
+
+  browsers:
+    name: Browser ${{ matrix.engine }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+      - name: Install Playwright and the ${{ matrix.engine }} build
+        working-directory: sdk/typescript
+        run: |
+          npm i --no-save playwright
+          npx playwright install --with-deps ${{ matrix.engine }}
+      - name: Build the SDK and run the harness in ${{ matrix.engine }}
+        working-directory: sdk/typescript
+        run: |
+          npm run build
+          node tests/browser_matrix.mjs --engine ${{ matrix.engine }}

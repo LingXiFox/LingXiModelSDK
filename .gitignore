@@ -28,3 +28,6 @@ conformance/replay/bindings/csharp/obj/
 # Editor/IDE state: machine-specific absolute paths must never be committed.
 .vscode/
 .idea/
+
+# Installed dependencies (npm, and the Playwright browsers CI downloads).
+node_modules/

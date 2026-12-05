@@ -51,6 +51,25 @@ The driver reused connections for sequential requests, so 25,375 requests for 25
 
 Allocation measurements are per operation. Idle-pool decay, production TLS latency, Linux-host RSS and target-host startup remain unmeasured.
 
+### Agent-shaped load (Phase 10)
+
+`./scripts/agent-load.sh 20` drives an agent turn shape — a completion, an incremental stream read to its first event, a second stream cancelled mid-flight, and a raw HTTP baseline for the same payload — against `conformance/load/load_server.py`, which answers with no pacing and reports its own service time. Results are in [agent-load.json](agent-load.json); 0 failures at every level.
+
+| Concurrency | Requests/s | SDK p50 | SDK p95 | SDK p99 | Raw p50 | SDK overhead p50 | First event p50 | Cancel p50 | RSS KiB | fds |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |
+| 1 | 6,516 | 151 µs | 176 µs | 269 µs | 123 µs | 28 µs | 155 µs | 156 µs | 5,344 → 10,400 | 7 → 10 |
+| 8 | 18,777 | 380 µs | 838 µs | 1,147 µs | 335 µs | 45 µs | 384 µs | 386 µs | 5,360 → 16,752 | 7 → 25 |
+| 32 | 17,410 | 1,404 µs | 4,704 µs | 6,865 µs | 1,321 µs | 83 µs | 1,422 µs | 1,425 µs | 5,360 → 18,432 | 7 → 71 |
+| 128 | 17,113 | 5,157 µs | 20,373 µs | 30,008 µs | 4,992 µs | 165 µs | 5,121 µs | 5,102 µs | 5,360 → 29,248 | 7 → 261 |
+
+Reading these honestly:
+
+- **The upstream is the bottleneck from 8 concurrency upward.** The raw HTTP baseline's own p50 grows from 123 µs to 4,992 µs across the same levels, and throughput plateaus near 17–19k requests/s, so absolute latency and throughput measure the Python mock, not the SDK.
+- **The SDK overhead column is the meaningful figure**: the difference between the SDK path and a raw request for the same payload is 28 µs at one worker and 165 µs at 128, which includes LMP translation, normalization and the SDK's own connection pooling.
+- **The mock's own service time stays flat** (p50 4–5 µs at every level), so queueing is in the mock's accept path and socket scheduling rather than in its handler.
+- **Memory and descriptors scale with the connection pool, not with time**: RSS ends at 10 MB with one worker and 29 MB with 128, and descriptors track the pool (10 → 261). The 30-minute soak above is the long-run growth check.
+- Cancellation latency tracks completion latency because the cancel path wakes a blocked reader on the same connection; no level showed a cancel that outlived its request.
+
 ## Security controls and evidence
 
 | Area | Implementation and verification |
