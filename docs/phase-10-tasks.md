@@ -17,13 +17,13 @@ Base commit: `a16f46d` (Phase 9).
 | --- | --- | --- | --- | --- |
 | P0.1 | Persistent task ledger in-repo | DONE | this file | — |
 | P0.2 | Audit for stubs, placeholder logic, fake success returns, silent downgrade, swallowed errors | DONE | repo-wide sweeps for TODO/FIXME/unimplemented/placeholder/stub/empty-catch/hardcoded-ok found none; unwrap audit of `core/src`, `sdk/rust/src`, `gateway` found only infallible cases (String write, constant CString, bounds-proven Event Stream reads) | — |
-| P0.3 | Public API completeness for all ten SDKs | WIP | Swift `RustCore` had no stream-normalization entry point (added in Phase 9); continuing | — |
-| P0.4 | Semantic divergence Rust / Go / TypeScript | WIP | completion semantics unified (see below) | — |
-| P0.5 | FFI memory ownership, resource release, thread safety, concurrency, cancel races | WIP | stream handles are monotonic ids resolved through a registry; `u32_at` bounds proven by the frame-size validation | — |
-| P0.6 | Native Provider preserves upstream-required information | WIP | | |
-| P0.7 | Unified Provider strictly follows LMP spec | WIP | | |
-| P0.8 | Tests exercise public APIs, not only internal helpers | WIP | | |
-| P0.9 | Docs / support matrix / implementation agreement | WIP | | |
+| P0.3 | Public API completeness for all ten SDKs | DONE | Swift `RustCore` gained `normalizeStreamEvents`; the distribution consumers exercise catalog, registry, native, unified, stream, tool call, error and cancel through published entry points in all ten languages | pending |
+| P0.4 | Semantic divergence Rust / Go / TypeScript | DONE | completion semantics unified and asserted by mirrored suites in `core/tests/stream_completion.rs`, `sdk/go/unified/stream_completion_test.go` and `sdk/typescript/tests/stream_completion.test.ts` | pending |
+| P0.5 | FFI memory ownership, resource release, thread safety, concurrency, cancel races | DONE | handles are monotonic ids resolved through a registry, never dereferenced; `core/tests/robustness.rs` covers forged, stale and NULL handles, double close, close-while-blocked and concurrent streams; `u32_at` bounds are proven by the frame-size validation | pending |
+| P0.6 | Native Provider preserves upstream-required information | DONE | the Native path returns the provider's own JSON untouched (asserted by every consumer's `native` check), LMP responses keep a `raw` field, and `unknown_events_and_extension_fields_are_tolerated` proves unknown fields survive | pending |
+| P0.7 | Unified Provider strictly follows LMP spec | DONE | the independent reference is transcribed from `specs/lmp-v1.md` and cross-checks every corpus turn; unsupported capabilities return typed errors and are asserted by the agent conformance suite | pending |
+| P0.8 | Tests exercise public APIs, not only internal helpers | DONE | the distribution consumers and `core/tests/replay.rs` drive published entry points; internal helpers are covered separately by unit tests | pending |
+| P0.9 | Docs / support matrix / implementation agreement | DONE | `scripts/generate-support-report.py --check` fails on any drift, `scripts/verify-release-metadata.py` gates versions and licences, and `docs/known-limitations.md` states every gap | pending |
 
 ### Defects found and fixed (audit log)
 
