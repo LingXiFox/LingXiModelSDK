@@ -34,6 +34,24 @@ A separate 60-second, 16-worker loopback load check completed 589,357 requests t
 
 The driver reused connections for sequential requests, so 25,375 requests for 257 accepted connections is the expected reuse pattern rather than a leak. RSS stayed inside a 128 KiB band across the run and descriptors never moved, which rules out the slow accumulation that a buffered or handle-leaking stream path would show.
 
+### Phase 10 re-run
+
+`./scripts/soak.sh 1800` ran again on 2026-12-05 for 1,800.6 seconds after the
+Phase 10 changes (stream-completion semantics, the Gemini and Chat Completions
+corpora, the gateway rate-limiter bound and the load harness). It is a
+regression check, not a new measurement.
+
+| Metric | Result |
+| --- | ---: |
+| Rounds | 821 |
+| Completions / streams / cancels | 7,389 each |
+| Embeddings / reranks | 821 each |
+| Failures, including malformed or truncated streams | 0 |
+| Upstream requests observed | 23,809 |
+| Upstream TCP connections accepted | 243 |
+| Driver RSS | 7,712 KiB → 7,872 KiB (+160 KiB) |
+| Driver open descriptors | 8 → 8 |
+
 ### Phase 9 re-run
 
 `./scripts/soak.sh 1800` was re-run on 2026-12-05 for 1,801.1 seconds on the same host after the replay work landed. The Phase 9 changes are test-time only — corpora, importers, the replay server and the binding dumpers add no code to any runtime path — so this run is a regression check rather than a new measurement.

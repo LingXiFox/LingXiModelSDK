@@ -31,3 +31,7 @@ conformance/replay/bindings/csharp/obj/
 
 # Installed dependencies (npm, and the Playwright browsers CI downloads).
 node_modules/
+
+# Python build output from the distribution verification.
+sdk/python/build/
+sdk/python/src/*.egg-info/
