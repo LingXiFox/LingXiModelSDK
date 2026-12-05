@@ -144,12 +144,27 @@ type bucket struct {
 }
 
 // TokenBucketLimiter implements per-key rate limiting.
+//
+// The peer table is bounded: keys idle for longer than idleTTL are swept, and
+// the table never exceeds maxPeers because the least recently used key is
+// evicted. Without that bound a client that rotates source addresses grows the
+// map for the lifetime of the process, which is a memory-exhaustion path rather
+// than a rate limit.
 type TokenBucketLimiter struct {
-	rps   float64
-	burst float64
-	mu    sync.Mutex
-	peers map[string]*bucket
+	rps      float64
+	burst    float64
+	idleTTL  time.Duration
+	maxPeers int
+	mu       sync.Mutex
+	peers    map[string]*bucket
+	calls    uint64
 }
+
+const (
+	defaultIdleTTL  = 10 * time.Minute
+	defaultMaxPeers = 4096
+	sweepInterval   = 1024
+)
 
 func NewTokenBucketLimiter(rps, burst float64) *TokenBucketLimiter {
 	if rps <= 0 {
@@ -159,9 +174,11 @@ func NewTokenBucketLimiter(rps, burst float64) *TokenBucketLimiter {
 		burst = 40
 	}
 	return &TokenBucketLimiter{
-		rps:   rps,
-		burst: burst,
-		peers: make(map[string]*bucket),
+		rps:      rps,
+		burst:    burst,
+		idleTTL:  defaultIdleTTL,
+		maxPeers: defaultMaxPeers,
+		peers:    make(map[string]*bucket),
 	}
 }
 
@@ -169,8 +186,15 @@ func (l *TokenBucketLimiter) Allow(key string) bool {
 	now := time.Now()
 	l.mu.Lock()
 	defer l.mu.Unlock()
+	l.calls++
+	if l.calls%sweepInterval == 0 || len(l.peers) > l.maxPeers {
+		l.sweepLocked(now)
+	}
 	b, ok := l.peers[key]
 	if !ok {
+		if len(l.peers) >= l.maxPeers {
+			l.evictOldestLocked()
+		}
 		l.peers[key] = &bucket{tokens: l.burst - 1, last: now}
 		return true
 	}
@@ -185,6 +209,41 @@ func (l *TokenBucketLimiter) Allow(key string) bool {
 	}
 	b.tokens -= 1
 	return true
+}
+
+func (l *TokenBucketLimiter) sweepLocked(now time.Time) {
+	for key, b := range l.peers {
+		if now.Sub(b.last) > l.idleTTL {
+			delete(l.peers, key)
+		}
+	}
+}
+
+func (l *TokenBucketLimiter) evictOldestLocked() {
+	oldestKey := ""
+	var oldest time.Time
+	for key, b := range l.peers {
+		if oldestKey == "" || b.last.Before(oldest) {
+			oldestKey, oldest = key, b.last
+		}
+	}
+	if oldestKey != "" {
+		delete(l.peers, oldestKey)
+	}
+}
+
+// Peers reports how many keys are currently tracked, for diagnostics and tests.
+func (l *TokenBucketLimiter) Peers() int {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	return len(l.peers)
+}
+
+// SetIdleTTL overrides the idle window; used by tests to exercise sweeping.
+func (l *TokenBucketLimiter) SetIdleTTL(ttl time.Duration) {
+	l.mu.Lock()
+	defer l.mu.Unlock()
+	l.idleTTL = ttl
 }
 
 func clientKey(r *http.Request) string {

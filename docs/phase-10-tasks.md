@@ -86,7 +86,7 @@ Base commit: `a16f46d` (Phase 9).
 | P4.2 | Agent-shaped load at 1 / 8 / 32 / 128 concurrency | DONE | `scripts/agent-load.sh`, 20 s per level, 0 failures at every level | pending |
 | P4.3 | Throughput, SDK latency, first-event latency, P50/P95/P99, CPU, memory, fds, connections, cancel latency, long-run growth, connection reuse | DONE | `docs/agent-load.json` plus the audit table; long-run growth still comes from the soak | pending |
 | P4.4 | Separate SDK overhead from mock-upstream overhead | DONE | the driver measures a raw HTTP baseline for the same payload and the upstream reports its own service time; overhead is reported as a difference | pending |
-| P4.5 | Gateway SSRF, redirects, auth, request size limits, rate limiting, log redaction, resource exhaustion | TODO | | |
+| P4.5 | Gateway SSRF, redirects, auth, request size limits, rate limiting, log redaction, resource exhaustion | DONE | SSRF dial validation, redirect blocking, egress allowlist, constant-time bearer auth, 16 MiB body cap and secret redaction were reviewed and are covered by `gateway/gateway_test.go`. **Defect found and fixed**: the rate limiter's per-client table grew for the process lifetime, so rotating source addresses was a memory-exhaustion path; it now sweeps idle keys and caps the table | pending |
 | P4.6 | Any optimisation backed by a reproducible benchmark | DONE | no optimisation was made in Phase 10; the harness exists to police future ones | pending |
 
 ## P5 — Real distribution acceptance for ten SDKs
