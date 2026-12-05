@@ -6,6 +6,9 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 echo "=== 1. Website (Go 1.23+, CGO=0) ==="
 (cd "$ROOT/website" && go vet ./... && go test -race ./...)
 
+echo "=== 1a. Release metadata (version consistency, licence, SBOM) ==="
+(cd "$ROOT" && python3 scripts/verify-release-metadata.py --write-sbom)
+
 echo "=== 1b. Replay corpus integrity (independent reference, hashes, evidence classes) ==="
 (cd "$ROOT" && python3 conformance/replay/validate.py)
 

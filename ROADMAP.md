@@ -174,3 +174,69 @@ Importers strip credentials, authorization headers, cookies, account identifiers
 - Codex `custom_tool_call` items are a documented coverage gap, and cache-write counters are unasserted because the Responses envelope has no field for them.
 - Browser execution was re-checked in Chrome only (16 checks). Firefox is not installed on this host and Safari cannot be driven headlessly, so both remain unverified.
 - Linux execution is covered by CI, not by this macOS host.
+
+---
+
+## Phase 10: Release Candidate Hardening & Final Acceptance — Implemented
+
+The persistent ledger with per-task status, evidence and commits is
+[docs/phase-10-tasks.md](docs/phase-10-tasks.md). This section summarises what
+changed and what is still blocked.
+
+### Defects found and fixed
+
+| Defect | Severity | Regression test |
+| --- | --- | --- |
+| A stream that ended without the protocol's terminal frame was normalized into a clean `message_end` | release-blocking | `core/tests/stream_completion.rs`, `sdk/go/unified/stream_completion_test.go`, `sdk/typescript/tests/stream_completion.test.ts` |
+| Gemini recorded `finishReason` but never marked the stream terminal | release-blocking | same suites |
+| Bedrock's trailing `metadata` usage frame was dropped by the streaming reader | release-blocking | same suites |
+| An explicitly reported all-zero usage was suppressed | correctness | same suites |
+| Chat Completions reported `total_tokens` 0 when the provider omitted it | correctness | same suites |
+| The Gateway rate limiter's per-client table grew for the process lifetime | security | `gateway/ratelimit_test.go` |
+| The OpenCode importer wrote unredacted raw session records into a committed corpus | privacy | `conformance/replay/validate.py` privacy scan |
+| A corpus claimed `unicode_multibyte` with no non-ASCII content | evidence honesty | `conformance/replay/validate.py` capability check |
+| The Swift binding had no stream-normalization entry point | API completeness | `conformance/replay/bindings/Dump.swift` |
+
+### Corpus and evidence
+
+Nine corpora, 50 turns. Real Gemini traffic came from the Antigravity CLI's
+plain-JSON transcripts after its protobuf trajectory database proved
+undecodable, and real Chat Completions traffic from a relay's session store.
+`anthropic` / `anthropic_messages` is `replay_verified`; `openai` /
+`openai_responses` is `session_replay_verified`; `openai_chat_completions` stays
+`mock_tested` and no other OpenAI-compatible provider was promoted.
+
+### Acceptance added
+
+- `scripts/verify-distribution.sh` installs every candidate artifact into an
+  empty project and runs eight public-API checks plus a downstream agent loop.
+- `scripts/agent-load.sh` measures 1 / 8 / 32 / 128 concurrency with a raw HTTP
+  baseline, so SDK overhead is a difference rather than an assumption.
+- `scripts/verify-release-metadata.py` gates version consistency, licence
+  declarations, artifact checksums and a CycloneDX SBOM.
+- `cross-platform.yml` adds Linux arm64, Windows x86_64 and a three-engine
+  browser matrix; Chromium and WebKit pass 17 checks each on the build host.
+
+### Superseded from Phase 8
+
+- "Browser execution beyond Chrome" is now Chromium plus Playwright WebKit;
+  native Safari is still unverified and Firefox could not run on the macOS build
+  host, so it is covered by the Linux matrix.
+- The Phase 8 artifact checks were manual and covered two calls per language;
+  `scripts/verify-distribution.sh` replaces them with eight automated checks.
+
+### Still blocked
+
+- Credentialed provider verification: no key was available, so `live_verified`
+  remains 0 and nothing may be promoted on live evidence.
+- Ollama, Vertex AI, Bedrock, Azure OpenAI and Cohere have no real corpus: no
+  harness on the build host speaks them.
+- Multimodal replay: Antigravity's attachments are local files that cannot be
+  redistributed.
+- Native Safari, Firefox on macOS arm64, and Windows arm64.
+- Linux-host RSS and production TLS latency.
+
+### Not included
+
+No formal Release, no publication to a public package registry and no
+production cutover. Those require explicit approval.

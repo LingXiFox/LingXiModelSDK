@@ -23,9 +23,71 @@ LingXiModelSDK provides three independent, parallel entry points:
    - Optional HTTP Gateway: [gateway/](gateway/README.md), [specs/gateway-v1.md](specs/gateway-v1.md)
    - Benchmarks & Security Audit: [docs/performance-security-audit.md](docs/performance-security-audit.md)
    - Support Evidence Matrix: [docs/support-matrix.md](docs/support-matrix.md)
-   - Local verification: `./scripts/test-all.sh`, [Phase 7 audit](docs/phase-7-audit.md) and the [Phase 8 roadmap section](ROADMAP.md)
+   - Local verification: `scripts/test-all.sh`, [Phase 7 audit](docs/phase-7-audit.md) and the [Phase 8 roadmap section](ROADMAP.md)
+   - Real-world replay acceptance: [docs/replay-qualification.md](docs/replay-qualification.md)
+   - Platform and browser acceptance: [docs/platform-acceptance.md](docs/platform-acceptance.md)
+   - Known limitations: [docs/known-limitations.md](docs/known-limitations.md)
+   - Swift 0.1.x to 2.0 migration: [docs/migration-swift-1-to-2.md](docs/migration-swift-1-to-2.md)
+   - Changelog: [CHANGELOG.md](CHANGELOG.md)
 
 See [ROADMAP.md](ROADMAP.md) and [specs/architecture-v2.md](specs/architecture-v2.md) for full details.
+
+---
+
+## Quick start (2.0.0-alpha.1)
+
+The three entry points are independent; use only the one you need.
+
+**Model Catalog** - no key, no runtime, no Rust core:
+
+```swift
+import LingXiModelSDK
+let catalog = try await LingXiModelCatalog.load()
+print(catalog.model(provider: "deepseek", id: "deepseek-v4-flash")?.name ?? "")
+```
+
+**Native Provider** - the provider's own wire protocol, payloads and stream frames:
+
+```ts
+import { NativeClient } from "@lingxifox/model-sdk/native";
+const raw = await new NativeClient().anthropicMessages(
+  { baseURL: "https://api.anthropic.com", apiKey: process.env.ANTHROPIC_API_KEY! },
+  { model: "claude-sonnet-4-5", messages: [{ role: "user", content: "hi" }] },
+);
+```
+
+**Unified Provider** - one normalized protocol across providers, with explicit
+errors for anything a provider cannot express:
+
+```python
+from lingxi_model_sdk.unified import UnifiedClient
+
+response = UnifiedClient().complete(
+    "anthropic_messages",
+    "https://api.anthropic.com",
+    api_key,
+    {"model": "claude-sonnet-4-5",
+     "messages": [{"role": "user", "content": [{"type": "text", "text": "hi"}]}]},
+)
+print(response["content"])
+```
+
+The Native and Unified paths need the Rust core, and the published packages do
+not bundle it:
+
+```sh
+cargo build --release --manifest-path core/Cargo.toml
+export LINGXI_CORE_LIB="$PWD/core/target/release/liblingxi_core.dylib"   # .so on Linux, .dll on Windows
+```
+
+Verify an install the way the release does - build the artifact, install it into
+an empty project and run the public-API checks against the offline replay
+upstream:
+
+```sh
+./scripts/verify-distribution.sh            # all ten languages
+./scripts/verify-distribution.sh --only go  # one language
+```
 
 ---
 

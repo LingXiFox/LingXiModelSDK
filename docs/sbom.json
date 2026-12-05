@@ -1,0 +1,262 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-05T06:23:52Z",
+    "component": {
+      "type": "application",
+      "name": "LingXiModelSDK",
+      "version": "2.0.0-alpha.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "name": "lingxi-core",
+      "version": "2.0.0-alpha.1",
+      "purl": "pkg:generic/lingxi-core@2.0.0-alpha.1",
+      "bom-ref": "lingxi-core@2.0.0-alpha.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lingxi:manifest",
+          "value": "core/Cargo.toml"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "reqwest",
+      "bom-ref": "reqwest",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lingxi:declared-by",
+          "value": "lingxi-core"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "serde",
+      "bom-ref": "serde",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lingxi:declared-by",
+          "value": "lingxi-core"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tokio",
+      "bom-ref": "tokio",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lingxi:declared-by",
+          "value": "lingxi-core"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lingxi-model-sdk",
+      "version": "2.0.0-alpha.1",
+      "purl": "pkg:generic/lingxi-model-sdk@2.0.0-alpha.1",
+      "bom-ref": "lingxi-model-sdk@2.0.0-alpha.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lingxi:manifest",
+          "value": "sdk/rust/Cargo.toml"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "reqwest",
+      "bom-ref": "reqwest",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lingxi:declared-by",
+          "value": "lingxi-model-sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "serde",
+      "bom-ref": "serde",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lingxi:declared-by",
+          "value": "lingxi-model-sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "tokio",
+      "bom-ref": "tokio",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lingxi:declared-by",
+          "value": "lingxi-model-sdk"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "@lingxifox/model-sdk",
+      "version": "2.0.0-alpha.1",
+      "purl": "pkg:generic/@lingxifox/model-sdk@2.0.0-alpha.1",
+      "bom-ref": "@lingxifox/model-sdk@2.0.0-alpha.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lingxi:manifest",
+          "value": "sdk/typescript/package.json"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lingxi-model-sdk-python",
+      "version": "2.0.0a1",
+      "purl": "pkg:generic/lingxi-model-sdk-python@2.0.0a1",
+      "bom-ref": "lingxi-model-sdk-python@2.0.0a1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lingxi:manifest",
+          "value": "sdk/python/pyproject.toml"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "lingxi_model_sdk",
+      "version": "2.0.0-alpha.1",
+      "purl": "pkg:generic/lingxi_model_sdk@2.0.0-alpha.1",
+      "bom-ref": "lingxi_model_sdk@2.0.0-alpha.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lingxi:manifest",
+          "value": "sdk/dart/pubspec.yaml"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cn.lingxifox:lingxi-model-sdk",
+      "version": "2.0.0-alpha.1",
+      "purl": "pkg:generic/cn.lingxifox:lingxi-model-sdk@2.0.0-alpha.1",
+      "bom-ref": "cn.lingxifox:lingxi-model-sdk@2.0.0-alpha.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lingxi:manifest",
+          "value": "sdk/java/pom.xml"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "LingXiModelSDK",
+      "version": "2.0.0-alpha.1",
+      "purl": "pkg:generic/LingXiModelSDK@2.0.0-alpha.1",
+      "bom-ref": "LingXiModelSDK@2.0.0-alpha.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lingxi:manifest",
+          "value": "sdk/csharp/LingXiModelSDK/LingXiModelSDK.csproj"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cn.lingxifox:lingxi-model-sdk-kotlin",
+      "version": "2.0.0-alpha.1",
+      "purl": "pkg:generic/cn.lingxifox:lingxi-model-sdk-kotlin@2.0.0-alpha.1",
+      "bom-ref": "cn.lingxifox:lingxi-model-sdk-kotlin@2.0.0-alpha.1",
+      "scope": "required",
+      "properties": [
+        {
+          "name": "lingxi:manifest",
+          "value": "sdk/kotlin/VERSION"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    }
+  ]
+}

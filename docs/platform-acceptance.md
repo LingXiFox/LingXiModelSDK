@@ -3,6 +3,31 @@
 What was actually executed, on which host, and what remains covered only by CI.
 Nothing here is inferred from a green run on a different commit or host.
 
+## Language and platform support
+
+Minimum versions and runtime requirements come from the manifests; the
+"verified" column says where the artifact was actually installed and run (see
+[the consumer checks](../conformance/consumer/README.md)).
+
+| Language | Minimum | Runtime dependency | Install route | Verified |
+| --- | --- | --- | --- | --- |
+| Swift | Swift 6 tools, macOS 13 | `liblingxi_core` | Swift Package Manager (path or git tag) | macOS arm64 |
+| Rust | edition 2021 | none for `lingxi-model-sdk`; `lingxi-core` needs reqwest/serde/tokio | `cargo` | macOS arm64 |
+| Go | 1.23 | none | module proxy or git tag | macOS arm64; Linux arm64 in CI |
+| TypeScript / JavaScript | Node 20 | none at runtime; the Native/Unified paths need `liblingxi_core` | npm | macOS arm64, Node 24 and 26; Chromium and WebKit |
+| Python | 3.10 | `liblingxi_core` through ctypes | wheel | macOS arm64 |
+| Java | JDK 22 (FFM) | `liblingxi_core` | JAR / Maven | macOS arm64 |
+| Kotlin | JVM target 22 | `liblingxi_core` | JAR | macOS arm64 |
+| C# | .NET 8 | `lingxi_core` through P/Invoke | NuGet (prerelease) | macOS arm64; Windows x86_64 in CI |
+| C++20 | C++20 compiler | `liblingxi_core`; the SDK ships no HTTP client, so the host injects a transport | CMake package | macOS arm64 |
+| Dart | 3.0 | `liblingxi_core` through dart:ffi | pub | macOS arm64 |
+
+**The published packages do not bundle the Rust core.** Every language that
+binds to it must build or obtain `liblingxi_core` and point `LINGXI_CORE_LIB`
+at it (or place it where the binding's search order finds it). That is the
+alpha's real install story, and it is the main gap between this candidate and a
+turnkey distribution.
+
 ## Hosts
 
 | Platform | Status | How it is covered |
