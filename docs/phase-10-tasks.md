@@ -51,18 +51,18 @@ Base commit: `a16f46d` (Phase 9).
 
 | # | Task | Status | Evidence | Commit |
 | --- | --- | --- | --- | --- |
-| P2.1 | Arbitrary byte fragmentation: SSE, NDJSON, Amazon Event Stream | TODO | | |
-| P2.2 | UTF-8 multi-byte across fragments | TODO | | |
-| P2.3 | Streamed tool-argument assembly and tool-call id correspondence | TODO | | |
-| P2.4 | Multi-turn reasoning / signature / opaque-state roundtrip | TODO | | |
-| P2.5 | Missing vs null vs zero vs empty-string semantics | TODO | | |
-| P2.6 | Unknown event types, new fields, provider extension fields | TODO | | |
-| P2.7 | Timeout, active cancel, connection reset, abnormal EOF | TODO | | |
-| P2.8 | Concurrency, streaming backpressure, slow consumer | TODO | | |
-| P2.9 | FFI handle double-free, invalid handle, cancel/free race | TODO | | |
-| P2.10 | HTTP 400/401/403/429/500/502/503 classification | TODO | | |
-| P2.11 | No protocol may treat a truncated stream as a clean completion | TODO | | |
-| P2.12 | Equivalent results across Rust / Go / TS / bindings; independent reference stays independent | TODO | | |
+| P2.1 | Arbitrary byte fragmentation: SSE, NDJSON, Amazon Event Stream | DONE | `core/tests/robustness.rs` drives 1-3 byte NDJSON chunks and 5-byte Event Stream chunks; `core/tests/replay.rs` drives seeded SSE chunks | pending |
+| P2.2 | UTF-8 multi-byte across fragments | DONE | `sse_parser_reassembles_utf8_split_across_chunks` plus the replay server's `--truncate-mid-byte` | pending |
+| P2.3 | Streamed tool-argument assembly and tool-call id correspondence | DONE | `streamed_tool_arguments_assemble_with_their_call_id` in all three implementations | pending |
+| P2.4 | Multi-turn reasoning / signature / opaque-state roundtrip | DONE | `anthropic_signature_survives_after_thinking_text`, the replay corpora's `opaque_state_roundtrip` capability, and the Antigravity/Codex encrypted-reasoning corpora | pending |
+| P2.5 | Missing vs null vs zero vs empty-string semantics | DONE | `null_zero_and_absent_stay_distinct`; the explicit-zero usage defect it found is fixed | pending |
+| P2.6 | Unknown event types, new fields, provider extension fields | DONE | `unknown_events_and_extension_fields_are_tolerated` | pending |
+| P2.7 | Timeout, active cancel, connection reset, abnormal EOF | DONE | `stream_incremental.rs` covers idle timeout, cancel and truncated bodies; `robustness.rs` covers close-while-blocked | pending |
+| P2.8 | Concurrency, streaming backpressure, slow consumer | DONE | `a_slow_consumer_still_receives_every_event_in_order` (40 frames, 1 ms between reads) and `concurrent_streams_stay_independent` | pending |
+| P2.9 | FFI handle double-free, invalid handle, cancel/free race | DONE | `forged_and_stale_handles_are_rejected_without_dereferencing`, `close_while_a_read_is_blocked_is_safe`, and the existing idempotent-close coverage | pending |
+| P2.10 | HTTP 400/401/403/429/500/502/503 classification | DONE | `core/tests/error_classification.rs`, grounded in the 41 real upstream errors | pending |
+| P2.11 | No protocol may treat a truncated stream as a clean completion | DONE | `every_protocol_reports_a_truncated_stream` for all nine protocols | pending |
+| P2.12 | Equivalent results across Rust / Go / TS / bindings; independent reference stays independent | DONE | mirrored suites in Rust, Go and TypeScript; seven bindings through one shared driver; the reference shares no code with the implementations | pending |
 
 ## P3 — Cross-platform and browser acceptance
 
