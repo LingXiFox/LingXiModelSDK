@@ -298,9 +298,28 @@ pub extern "C" fn lingxi_stream_next(ptr: *mut LingxiStream, timeout_ms: u64) ->
             None => body.next().await,
         }
     });
+    // A read that was already in flight when the caller closed or cancelled
+    // the handle must never be reported as a clean end: the underlying body can
+    // resolve to "no more events" once cancellation tears the connection down,
+    // and an agent would otherwise treat a cancelled stream as a completed one.
+    let closed = stream.closed.load(Ordering::SeqCst);
+    let cancelled = stream.cancel.load(Ordering::SeqCst);
     match outcome {
-        Ok(Some(event)) => to_c_json(json!({"ok": true, "event": event})),
-        Ok(None) => to_c_json(json!({"ok": true, "done": true})),
+        Ok(Some(event)) => {
+            if closed {
+                return error_envelope("invalid_handle", "stream handle is closed");
+            }
+            to_c_json(json!({"ok": true, "event": event}))
+        }
+        Ok(None) => {
+            if closed {
+                return error_envelope("invalid_handle", "stream handle is closed");
+            }
+            if cancelled {
+                return error_envelope("cancelled", "stream cancelled");
+            }
+            to_c_json(json!({"ok": true, "done": true}))
+        }
         Err(message) => {
             stream.record_error(message.clone());
             // Release the upstream connection immediately on failure.
