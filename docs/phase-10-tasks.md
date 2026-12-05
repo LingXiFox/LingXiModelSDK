@@ -96,8 +96,8 @@ Base commit: `a16f46d` (Phase 9).
 | P5.1 | Build candidate artifacts for all ten languages | DONE | `scripts/verify-distribution.sh` builds the npm tarball, wheel, Go module, Rust crates, Swift package, Java and Kotlin JARs, NuGet package, Dart path package and CMake consumer | pending |
 | P5.2 | Install, import and run in an empty project: catalog load, provider query, native request, unified request, streaming, tool calls, errors, cancel | DONE | eight checks per language in `conformance/consumer`; all ten languages pass | pending |
 | P5.3 | Rust-core-dependent languages obtain, locate and load the platform library by documented means | DONE | **Finding**: the published packages do not bundle the core; a consumer must build or obtain `liblingxi_core` and set `LINGXI_CORE_LIB`. Documented in `conformance/consumer/README.md`, and the cross-platform workflow asserts an out-of-repo absolute-path load | pending |
-| P5.4 | Platform support matrix, minimum language versions, runtime deps, install methods | WIP | `docs/platform-acceptance.md` covers hosts and browsers; per-language minimum versions still need a single table | |
-| P5.5 | Release build flow, version consistency, SHA-256 checksums, licence check, SBOM | TODO | | |
+| P5.4 | Platform support matrix, minimum language versions, runtime deps, install methods | DONE | language and platform table in `docs/platform-acceptance.md`, including minimum versions, runtime dependencies, install route and where each artifact was verified | pending |
+| P5.5 | Release build flow, version consistency, SHA-256 checksums, licence check, SBOM | DONE | `scripts/verify-release-metadata.py` gates every manifest's version, the licence declarations, artifact SHA-256 and a CycloneDX SBOM; it found that Kotlin declared no version, now `sdk/kotlin/VERSION` | pending |
 
 ## P6 — Real downstream usage acceptance
 
@@ -118,13 +118,13 @@ corpus (the model answers with text and the loop stops). Both are part of
 
 | # | Task | Status | Evidence | Commit |
 | --- | --- | --- | --- | --- |
-| P7.1 | Version unification `2.0.0-alpha.1` across all packages | TODO | | |
-| P7.2 | README, Quick Start, per-language examples, API docs | TODO | | |
-| P7.3 | Support matrix, perf/security audit, known limits, CHANGELOG | TODO | | |
-| P7.4 | Swift 1.x → 2.0 migration guide | TODO | | |
-| P7.5 | Release and deployment notes | TODO | | |
-| P7.6 | ROADMAP items marked completed or superseded | TODO | | |
-| P7.7 | Verified vs experimental capability labelling | TODO | | |
+| P7.1 | Version unification `2.0.0-alpha.1` across all packages | DONE | `scripts/verify-release-metadata.py` enforces it; Python's PEP 440 `2.0.0a1` is accepted as the same release | pending |
+| P7.2 | README, Quick Start, per-language examples, API docs | DONE | README quick start for the three entry points and the core-library install route; per-language usage lives in each SDK README and the consumer programs | pending |
+| P7.3 | Support matrix, perf/security audit, known limits, CHANGELOG | DONE | `docs/support-matrix.md` (generated), `docs/performance-security-audit.md`, `docs/known-limitations.md`, `CHANGELOG.md` | pending |
+| P7.4 | Swift 1.x → 2.0 migration guide | DONE | `docs/migration-swift-1-to-2.md`, including the prerelease resolution caveat | pending |
+| P7.5 | Release and deployment notes | DONE | `docs/release-2.0.0-alpha.1.md` and `docs/publishing.md` | pending |
+| P7.6 | ROADMAP items marked completed or superseded | DONE | Phase 10 section records what it supersedes from Phase 8 | pending |
+| P7.7 | Verified vs experimental capability labelling | DONE | evidence tiers in the support matrix, `docs/known-limitations.md`, and the platform table's "verified" column | pending |
 
 ## Hard completion conditions
 
